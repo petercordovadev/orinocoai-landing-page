@@ -12,10 +12,15 @@ export default defineConfig({
     csp: {
       algorithm: 'SHA-256',
       scriptDirective: {
-        resources: ["'self'", 'https://cal.com'],
+        resources: [
+          "'self'",
+          'https://cal.com',
+          'https://app.cal.com',
+          'https://static.cloudflareinsights.com',
+        ],
       },
       styleDirective: {
-        resources: ["'self'", "'unsafe-inline'", 'https://cal.com'],
+        resources: ["'self'", "'unsafe-inline'", 'https://cal.com', 'https://app.cal.com'],
       },
     },
   },

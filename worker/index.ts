@@ -20,7 +20,15 @@ interface KVNamespace {
     options?: { metadata?: Record<string, unknown>; expirationTtl?: number },
   ): Promise<void>;
   get(key: string, type: 'json'): Promise<unknown>;
-  list(options?: { prefix?: string; limit?: number }): Promise<{ keys: Array<{ name: string }> }>;
+  list(options?: {
+    prefix?: string;
+    limit?: number;
+    cursor?: string;
+  }): Promise<{
+    keys: Array<{ name: string }>;
+    list_complete?: boolean;
+    cursor?: string;
+  }>;
 }
 
 interface ExecutionContext {
@@ -74,6 +82,25 @@ function read(value: unknown): string {
   return typeof value === 'string' ? value.trim() : '';
 }
 
+function sanitizeLine(value: string): string {
+  return value.replace(/[\r\n]+/g, ' ').trim();
+}
+
+async function constantTimeEqual(a: string, b: string): Promise<boolean> {
+  const encoder = new TextEncoder();
+  const [hashA, hashB] = await Promise.all([
+    crypto.subtle.digest('SHA-256', encoder.encode(a)),
+    crypto.subtle.digest('SHA-256', encoder.encode(b)),
+  ]);
+  const bytesA = new Uint8Array(hashA);
+  const bytesB = new Uint8Array(hashB);
+  let diff = 0;
+  for (let i = 0; i < bytesA.length; i++) {
+    diff |= bytesA[i]! ^ bytesB[i]!;
+  }
+  return diff === 0;
+}
+
 export default {
   async fetch(request: Request, env: Env, ctx?: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
@@ -102,8 +129,15 @@ async function handleContact(
     return json(415, { ok: false, error: 'content-type' });
   }
 
+  const contentLength = Number(request.headers.get('Content-Length') ?? '0');
+  if (Number.isFinite(contentLength) && contentLength > MAX_BODY_BYTES) {
+    return json(413, { ok: false, error: 'too-large' });
+  }
+
   const raw = await request.text();
-  if (raw.length > MAX_BODY_BYTES) return json(413, { ok: false, error: 'too-large' });
+  if (new TextEncoder().encode(raw).byteLength > MAX_BODY_BYTES) {
+    return json(413, { ok: false, error: 'too-large' });
+  }
 
   let data: Record<string, unknown>;
   try {
@@ -142,17 +176,24 @@ async function handleContact(
     return json(400, { ok: false, field: 'privacy' });
   }
 
-  const receivedAt = new Date().toISOString();
-  const key = `contact/${receivedAt}/${crypto.randomUUID()}`;
+  const nowMs = Date.now();
+  const receivedAt = new Date(nowMs).toISOString();
+  const reverseTs = String(Math.max(0, 9999999999999 - nowMs)).padStart(13, '0');
+  const key = `contact/${reverseTs}/${crypto.randomUUID()}`;
 
-  await env.ORINOCO_FORMS_QUEUE.put(
-    key,
-    JSON.stringify({ name, email, company, message, page, source, receivedAt }),
-    {
-      metadata: { name, email, receivedAt },
-      expirationTtl: RETENTION_SECONDS,
-    },
-  );
+  try {
+    await env.ORINOCO_FORMS_QUEUE.put(
+      key,
+      JSON.stringify({ name, email, company, message, page, source, receivedAt }),
+      {
+        metadata: { name, email, receivedAt },
+        expirationTtl: RETENTION_SECONDS,
+      },
+    );
+  } catch (error) {
+    console.error('KV put failed:', error);
+    return json(503, { ok: false, error: 'storage' });
+  }
 
   const submission: ContactSubmission = {
     key,
@@ -188,12 +229,12 @@ async function sendNotificationEmail(env: Env, submission: ContactSubmission): P
   const textLines = [
     `Nuevo mensaje desde el formulario de Orinoco AI Solutions`,
     ``,
-    `Nombre: ${submission.name}`,
-    `Correo: ${submission.email}`,
-    `Empresa: ${submission.company || 'No indicada'}`,
+    `Nombre: ${sanitizeLine(submission.name)}`,
+    `Correo: ${sanitizeLine(submission.email)}`,
+    `Empresa: ${sanitizeLine(submission.company) || 'No indicada'}`,
     `Fecha (UTC): ${submission.receivedAt}`,
-    `Página: ${submission.page || 'No indicada'}`,
-    `Origen: ${submission.source || 'No indicado'}`,
+    `Página: ${sanitizeLine(submission.page) || 'No indicada'}`,
+    `Origen: ${sanitizeLine(submission.source) || 'No indicado'}`,
     `Clave KV: ${submission.key}`,
     ``,
     `Mensaje:`,
@@ -229,7 +270,9 @@ async function handleAdmin(request: Request, env: Env): Promise<Response> {
   if (request.method !== 'GET') return json(405, { ok: false, error: 'method' });
 
   const authorization = request.headers.get('Authorization') ?? '';
-  if (!env.ADMIN_TOKEN || authorization !== `Bearer ${env.ADMIN_TOKEN}`) {
+  const authorized =
+    Boolean(env.ADMIN_TOKEN) && (await constantTimeEqual(authorization, `Bearer ${env.ADMIN_TOKEN}`));
+  if (!authorized) {
     return json(401, { ok: false, error: 'unauthorized' });
   }
 
@@ -238,8 +281,9 @@ async function handleAdmin(request: Request, env: Env): Promise<Response> {
   const limit = Number.isFinite(requested)
     ? Math.min(Math.max(Math.trunc(requested), 1), 100)
     : 25;
+  const cursor = url.searchParams.get('cursor') ?? undefined;
 
-  const list = await env.ORINOCO_FORMS_QUEUE.list({ prefix: 'contact/', limit });
+  const list = await env.ORINOCO_FORMS_QUEUE.list({ prefix: 'contact/', limit, cursor });
   const items = await Promise.all(
     list.keys.map(async (entry) => {
       const value = (await env.ORINOCO_FORMS_QUEUE.get(entry.name, 'json')) as Record<
@@ -250,5 +294,11 @@ async function handleAdmin(request: Request, env: Env): Promise<Response> {
     }),
   );
 
-  return json(200, { ok: true, count: items.length, items });
+  return json(200, {
+    ok: true,
+    count: items.length,
+    cursor: list.cursor ?? null,
+    listComplete: list.list_complete ?? true,
+    items,
+  });
 }

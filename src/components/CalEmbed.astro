@@ -168,7 +168,7 @@ const { autoLoad = true } = Astro.props;
       renderState();
     };
 
-    const installCalQueue = (script: string) => {
+    const installCalQueue = (script: string, onScriptError?: () => void) => {
       const w = window as unknown as { Cal?: CalFunction; document: Document };
       if (w.Cal) return w.Cal;
 
@@ -184,6 +184,9 @@ const { autoLoad = true } = Astro.props;
           const element = w.document.createElement('script');
           element.src = script;
           element.async = true;
+          if (onScriptError) {
+            element.addEventListener('error', onScriptError, { once: true });
+          }
           w.document.head.appendChild(element);
           current.loaded = true;
         }
@@ -215,8 +218,13 @@ const { autoLoad = true } = Astro.props;
       return cal;
     };
 
+    let autoLoadObserver: IntersectionObserver | null = null;
+
     const load = () => {
       if (getState() !== 'facade') return;
+
+      autoLoadObserver?.disconnect();
+      autoLoadObserver = null;
 
       if (!scriptUrl || !origin || !calLink) {
         dispatch({ type: 'CONFIG_MISSING' });
@@ -224,22 +232,6 @@ const { autoLoad = true } = Astro.props;
       }
 
       dispatch({ type: 'LOAD' });
-
-      try {
-        const Cal = installCalQueue(scriptUrl);
-        Cal('init', { origin });
-        Cal('inline', {
-          elementOrSelector: '#cal-inline',
-          calLink,
-          config: {
-            theme: 'dark',
-            layout: 'month_view',
-          },
-        });
-      } catch {
-        dispatch({ type: 'TIMEOUT' });
-        return;
-      }
 
       let timeoutId = 0;
       let intervalId = 0;
@@ -265,6 +257,22 @@ const { autoLoad = true } = Astro.props;
         dispatch({ type: 'TIMEOUT' });
       };
 
+      try {
+        const Cal = installCalQueue(scriptUrl, onTimeout);
+        Cal('init', { origin });
+        Cal('inline', {
+          elementOrSelector: '#cal-inline',
+          calLink,
+          config: {
+            theme: 'dark',
+            layout: 'month_view',
+          },
+        });
+      } catch {
+        onTimeout();
+        return;
+      }
+
       const check = () => {
         if (getState() !== 'loading') return;
         const frame = target?.querySelector('iframe');
@@ -287,16 +295,17 @@ const { autoLoad = true } = Astro.props;
     loadButton?.addEventListener('click', load);
 
     if (autoLoad && 'IntersectionObserver' in window) {
-      const observer = new IntersectionObserver(
+      autoLoadObserver = new IntersectionObserver(
         (entries) => {
           if (entries.some((entry) => entry.isIntersecting)) {
-            observer.disconnect();
+            autoLoadObserver?.disconnect();
+            autoLoadObserver = null;
             load();
           }
         },
         { rootMargin: '320px 0px' },
       );
-      observer.observe(root);
+      autoLoadObserver.observe(root);
     }
 
     renderState();

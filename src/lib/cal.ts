@@ -32,11 +32,13 @@ function buildCalConfig(): CalConfig {
     throw new Error('PUBLIC_CAL_URL debe incluir la ruta del evento de agenda.');
   }
 
+  const embedOrigin = url.hostname === 'cal.com' ? 'https://app.cal.com' : url.origin;
+
   return {
     href: url.href,
-    origin: url.origin,
+    origin: embedOrigin,
     path,
-    script: `${url.origin}/embed.js`,
+    script: `${embedOrigin}/embed/embed.js`,
     host: url.host,
   };
 }
