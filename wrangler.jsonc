@@ -12,5 +12,15 @@
   },
   "kv_namespaces": [
     { "binding": "ORINOCO_FORMS_QUEUE", "id": "6d6e123d2b664c9e82be6830e9b7328e" }
+  ],
+  "ratelimits": [
+    {
+      "name": "CONTACT_RATE_LIMITER",
+      "namespace_id": "1001",
+      "simple": {
+        "limit": 5,
+        "period": 60
+      }
+    }
   ]
 }

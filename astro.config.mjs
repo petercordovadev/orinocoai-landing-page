@@ -11,12 +11,16 @@ export default defineConfig({
   security: {
     csp: {
       algorithm: 'SHA-256',
+      directives: [
+        "frame-src 'self' https://cal.com https://app.cal.com https://challenges.cloudflare.com",
+      ],
       scriptDirective: {
         resources: [
           "'self'",
           'https://cal.com',
           'https://app.cal.com',
           'https://static.cloudflareinsights.com',
+          'https://challenges.cloudflare.com',
         ],
       },
       styleDirective: {

@@ -114,13 +114,23 @@ El slug sale del nombre del archivo. Usa kebab-case y sin guiones bajos.
 - La redirección posterior a la reserva se configura en Cal.com hacia `/gracias/`.
 - `/gracias/` no se indexa.
 
-### Formulario
+### Formulario y API del Worker
 
-- Endpoint: `PUBLIC_FORM_ENDPOINT`.
-- Método: `POST` JSON.
-- Campos: `name`, `email`, `company` (opcional), `message`, `privacy`, `source`, `page`, `sentAt`.
+- Endpoint: `PUBLIC_FORM_ENDPOINT` (`/api/contacto` en producción, mismo origen servido por `worker/index.ts`).
+- Método: `POST` JSON (`Content-Type: application/json`, máximo 16 KB UTF-8).
+- Campos: `name` (2–120), `email` (máx. 254), `company` (opcional, máx. 120), `message` (20–5000), `privacy` (`true`), `source`, `page`, `sentAt` y `turnstileToken` (cuando Cloudflare Turnstile está activo).
 - Honeypot: `website`.
-- El formulario no debe redirigir; muestra éxito o error en la misma página.
+- Protección contra abuso:
+  - Binding nativo `ratelimits` en `wrangler.jsonc` (`CONTACT_RATE_LIMITER`: 5 peticiones cada 60 s por `CF-Connecting-IP`; responde `429` JSON `{ ok: false, error, code: "RATE_LIMITED" }` con `Retry-After: 60`).
+  - **Cloudflare Turnstile** opcional: si `TURNSTILE_SECRET_KEY` está configurado en el Worker, `POST /api/contacto` valida `turnstileToken` contra `https://challenges.cloudflare.com/turnstile/v0/siteverify`; si `PUBLIC_TURNSTILE_SITE_KEY` está definido en build, `ContactForm.astro` renderiza el widget y envía `turnstileToken`. Sin esas variables, los envíos legítimos siguen funcionando sin bloqueo.
+- Persistencia y notificación:
+  - Namespace KV `ORINOCO_FORMS_QUEUE` con claves ordenadas más recientes primero (`contact/<reverseTs>/<uuid>`) y retención automática de 180 días (`expirationTtl`).
+  - Aviso por correo *best-effort* vía Resend en `ctx.waitUntil` cuando `RESEND_API_KEY` está definido (`NOTIFY_EMAIL` y `FROM_EMAIL` opcionales).
+- Administración (`/api/admin/messages`):
+  - Protegido con comparación en tiempo constante (`SHA-256`) de `Authorization: Bearer <ADMIN_TOKEN>`.
+  - `GET /api/admin/messages?limit=25&cursor=...`: lista mensajes paginados más recientes primero.
+  - `DELETE /api/admin/messages?key=contact/...` o `?email=...`: suprime un mensaje específico (validando estrictamente el prefijo `contact/`) o todos los mensajes de un correo (derecho de supresión de `/privacidad/`), devolviendo `{ ok: true, deleted, keys }`.
+- El formulario no debe redirigir; muestra éxito, errores de campo (`400`) o límite de intentos (`429`) en la misma página y reinicia a `idle` (`EDIT`) al editar después de `success` o `error`.
 - No pongas secretos en variables `PUBLIC_*`.
 - Si cambias el contrato del payload, actualiza `README.md`.
 
@@ -142,7 +152,7 @@ Para cada cambio:
    - `content: publica artículo sobre integraciones`
 5. **Push** al remoto configurado.
 
-No hagas commit ni push si el build falla. No hagas push a producción sin que el propietario lo haya pedido y sin un remoto configurado. En este repositorio no hay remoto ni despliegue todavía: no los crees por iniciativa propia.
+No hagas commit ni push si el build falla. El repositorio está conectado al remoto `origin` (`petercordovadev/orinocoai-landing-page`) y cuenta con CI en `.github/workflows/ci.yml` (`npm ci`, `npm run check`, `npm run build`). No hagas push a producción sin que el propietario lo haya pedido.
 
 ### Antes de cada commit
 
@@ -168,24 +178,33 @@ Comprueba además:
 
 ## 8. Despliegue
 
-- Cloudflare Pages, build `npm run build`, salida `dist/`.
-- Variables: `PUBLIC_CAL_URL`, `PUBLIC_FORM_ENDPOINT`.
+- **Cloudflare Workers + Static Assets** (no Cloudflare Pages), configurado en `wrangler.jsonc`:
+  - Build: `npm run build`, directorio de assets `./dist`, entrypoint API `worker/index.ts` con `run_worker_first: ["/api/*"]`.
+  - Bindings: KV `ORINOCO_FORMS_QUEUE` y rate limiter nativo `CONTACT_RATE_LIMITER` (`ratelimits`: 5 req / 60 s).
+- Variables de build (`Settings → Build → Build variables and secrets`):
+  - `PUBLIC_CAL_URL` (obligatoria)
+  - `PUBLIC_FORM_ENDPOINT=/api/contacto` (obligatoria)
+  - `PUBLIC_TURNSTILE_SITE_KEY` (opcional; activa el widget Turnstile en `ContactForm.astro`)
+- Secretos y variables de runtime del Worker (`Settings → Variables & Secrets`, o `.dev.vars` en local):
+  - `ADMIN_TOKEN` (obligatorio para `GET`/`DELETE /api/admin/messages`)
+  - `TURNSTILE_SECRET_KEY` (opcional; exige verificación Turnstile en `POST /api/contacto`)
+  - `RESEND_API_KEY`, `NOTIFY_EMAIL`, `FROM_EMAIL` (opcionales; aviso por correo vía Resend)
 - Node: `22.23.4` (`.nvmrc`); añadir `NODE_VERSION=22.23.4` si Cloudflare no respeta el archivo.
 - Cloudflare Web Analytics se activa desde el panel; no hay token en el código.
-- No despliegues ni conectes el repositorio sin autorización explícita.
+- No despliegues ni modifiques secretos en Cloudflare sin autorización explícita.
 
 ## 9. Checklist de calidad
 
-- [ ] `npm run check` sin errores.
-- [ ] `npm run build` sin errores.
-- [ ] Una sola `h1` por página.
-- [ ] Título y descripción únicos.
-- [ ] Canonical correcta y absoluta.
-- [ ] Open Graph con imagen y dimensiones.
-- [ ] Enlaces internos sin 404.
-- [ ] Imágenes con `alt`.
-- [ ] Formulario con etiquetas y errores accesibles.
-- [ ] Embed de Cal.com con fallback.
-- [ ] Contraste AA.
-- [ ] Sin datos inventados.
-- [ ] Sin secretos en el repositorio.
+- [x] `npm run check` sin errores.
+- [x] `npm run build` sin errores.
+- [x] Una sola `h1` por página.
+- [x] Título y descripción únicos.
+- [x] Canonical correcta y absoluta.
+- [x] Open Graph con imagen y dimensiones.
+- [x] Enlaces internos sin 404.
+- [x] Imágenes con `alt`.
+- [x] Formulario con etiquetas y errores accesibles.
+- [x] Embed de Cal.com con fallback.
+- [x] Contraste AA.
+- [x] Sin datos inventados.
+- [x] Sin secretos en el repositorio.

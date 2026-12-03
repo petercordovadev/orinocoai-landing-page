@@ -1,6 +1,8 @@
 ---
 import { PUBLIC_FORM_ENDPOINT } from 'astro:env/client';
 import { site } from '../data/site';
+
+const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY?.trim() ?? '';
 ---
 
 <form
@@ -9,6 +11,7 @@ import { site } from '../data/site';
   data-machine="contact-form"
   data-state="idle"
   data-endpoint={PUBLIC_FORM_ENDPOINT}
+  data-turnstile-site-key={turnstileSiteKey || undefined}
   novalidate
 >
   <div class="grid gap-5 sm:grid-cols-2">
@@ -19,6 +22,7 @@ import { site } from '../data/site';
         name="name"
         type="text"
         autocomplete="name"
+        maxlength="120"
         required
         aria-describedby="error-name"
         class="w-full rounded-xl border border-river/30 bg-night/60 px-4 py-3 text-sm text-ink placeholder:text-muted/80 transition-colors focus:border-cyan focus:outline-none focus:ring-2 focus:ring-cyan/20"
@@ -34,6 +38,7 @@ import { site } from '../data/site';
         name="email"
         type="email"
         autocomplete="email"
+        maxlength="254"
         required
         aria-describedby="error-email"
         class="w-full rounded-xl border border-river/30 bg-night/60 px-4 py-3 text-sm text-ink placeholder:text-muted/80 transition-colors focus:border-cyan focus:outline-none focus:ring-2 focus:ring-cyan/20"
@@ -50,9 +55,12 @@ import { site } from '../data/site';
       name="company"
       type="text"
       autocomplete="organization"
+      maxlength="120"
+      aria-describedby="error-company"
       class="w-full rounded-xl border border-river/30 bg-night/60 px-4 py-3 text-sm text-ink placeholder:text-muted/80 transition-colors focus:border-cyan focus:outline-none focus:ring-2 focus:ring-cyan/20"
       placeholder="Nombre de tu negocio"
     />
+    <p id="error-company" data-error-for="company" class="mt-2 hidden text-xs text-amber"></p>
   </div>
 
   <div class="mt-5">
@@ -61,6 +69,7 @@ import { site } from '../data/site';
       id="message"
       name="message"
       rows="5"
+      maxlength="5000"
       required
       aria-describedby="error-message"
       class="w-full resize-y rounded-xl border border-river/30 bg-night/60 px-4 py-3 text-sm text-ink placeholder:text-muted/80 transition-colors focus:border-cyan focus:outline-none focus:ring-2 focus:ring-cyan/20"
@@ -86,6 +95,20 @@ import { site } from '../data/site';
       <p id="error-privacy" data-error-for="privacy" class="mt-2 hidden text-xs text-amber"></p>
     </div>
   </div>
+
+  {
+    turnstileSiteKey && (
+      <div class="mt-6">
+        <div
+          class="cf-turnstile"
+          data-sitekey={turnstileSiteKey}
+          data-theme="dark"
+          data-language="es"
+        />
+        <p id="error-turnstile" data-error-for="turnstile" class="mt-2 hidden text-xs text-amber" />
+      </div>
+    )
+  }
 
   <div class="absolute -left-[9999px] top-auto h-px w-px overflow-hidden" aria-hidden="true">
     <label for="website">No rellenar este campo</label>
@@ -121,6 +144,12 @@ import { site } from '../data/site';
   </p>
 </form>
 
+{
+  turnstileSiteKey && (
+    <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer />
+  )
+}
+
 <noscript>
   <p class="mt-3 text-sm text-muted">
     El formulario necesita JavaScript. Si prefieres, escribe a
@@ -137,10 +166,24 @@ import { site } from '../data/site';
     type ContactFormState,
   } from '../lib/contact-form-machine';
 
+  type TurnstileGlobal = Window & {
+    turnstile?: {
+      reset?: () => void;
+    };
+  };
+
+  type ApiResponsePayload = {
+    ok?: boolean;
+    field?: string;
+    error?: string;
+    code?: string;
+  };
+
   const form = document.querySelector<HTMLFormElement>('[data-machine="contact-form"]');
 
   if (form) {
     const endpoint = form.dataset.endpoint?.trim();
+    const turnstileEnabled = Boolean(form.dataset.turnstileSiteKey?.trim());
     const submit = form.querySelector<HTMLButtonElement>('[data-submit]');
     const submitLabel = form.querySelector<HTMLElement>('[data-submit-label]');
     const status = form.querySelector<HTMLElement>('[data-status]');
@@ -158,8 +201,21 @@ import { site } from '../data/site';
       website: getField<HTMLInputElement>('website'),
     } as const;
 
+    const MAX_NAME = 120;
+    const MAX_EMAIL = 254;
+    const MAX_COMPANY = 120;
+    const MAX_MESSAGE = 5000;
     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
     const statusBaseClass = 'mt-5 hidden rounded-xl border px-4 py-3 text-sm';
+
+    const defaultFieldMessages: Record<string, string> = {
+      name: 'Escribe tu nombre (entre 2 y 120 caracteres).',
+      email: 'Escribe un correo válido, por ejemplo nombre@dominio.com.',
+      company: 'El nombre de la empresa no puede superar los 120 caracteres.',
+      message: 'Cuéntame un poco más: entre 20 y 5000 caracteres.',
+      privacy: 'Necesito tu aceptación para poder responderte.',
+      turnstile: 'Completa la verificación de seguridad antes de enviar.',
+    };
 
     let state: ContactFormState = initialContactFormState;
 
@@ -199,7 +255,7 @@ import { site } from '../data/site';
     };
 
     const clearAllErrors = () => {
-      (['name', 'email', 'message', 'privacy'] as const).forEach(clearError);
+      (['name', 'email', 'company', 'message', 'privacy', 'turnstile'] as const).forEach(clearError);
     };
 
     const clearStatus = () => {
@@ -223,6 +279,23 @@ import { site } from '../data/site';
       if (kind === 'error') fallback?.classList.remove('hidden');
     };
 
+    const getTurnstileToken = (): string => {
+      const tokenInput = form.querySelector<HTMLInputElement>('input[name="cf-turnstile-response"]');
+      return tokenInput?.value.trim() ?? '';
+    };
+
+    const resetTurnstile = () => {
+      if (!turnstileEnabled) return;
+      const api = (window as TurnstileGlobal).turnstile;
+      if (typeof api?.reset === 'function') {
+        try {
+          api.reset();
+        } catch {
+          // Si el widget aún no terminó de inicializarse, se ignora el reinicio.
+        }
+      }
+    };
+
     const resetFields = () => {
       form.reset();
       clearAllErrors();
@@ -233,20 +306,40 @@ import { site } from '../data/site';
       let valid = true;
       let firstInvalid: HTMLElement | null = null;
 
-      if (!fields.name || fields.name.value.trim().length < 2) {
-        setError('name', 'Escribe tu nombre (al menos 2 caracteres).');
+      const nameValue = fields.name?.value.trim() ?? '';
+      if (!fields.name || nameValue.length < 2 || nameValue.length > MAX_NAME) {
+        setError(
+          'name',
+          nameValue.length > MAX_NAME
+            ? `El nombre no puede superar los ${MAX_NAME} caracteres.`
+            : 'Escribe tu nombre (al menos 2 caracteres).',
+        );
         valid = false;
         firstInvalid = firstInvalid ?? fields.name;
       }
 
-      if (!fields.email || !emailPattern.test(fields.email.value.trim())) {
+      const emailValue = fields.email?.value.trim() ?? '';
+      if (!fields.email || emailValue.length > MAX_EMAIL || !emailPattern.test(emailValue)) {
         setError('email', 'Escribe un correo válido, por ejemplo nombre@dominio.com.');
         valid = false;
         firstInvalid = firstInvalid ?? fields.email;
       }
 
-      if (!fields.message || fields.message.value.trim().length < 20) {
-        setError('message', 'Cuéntame un poco más: al menos 20 caracteres.');
+      const companyValue = fields.company?.value.trim() ?? '';
+      if (companyValue.length > MAX_COMPANY) {
+        setError('company', `El nombre de la empresa no puede superar los ${MAX_COMPANY} caracteres.`);
+        valid = false;
+        firstInvalid = firstInvalid ?? fields.company;
+      }
+
+      const messageValue = fields.message?.value.trim() ?? '';
+      if (!fields.message || messageValue.length < 20 || messageValue.length > MAX_MESSAGE) {
+        setError(
+          'message',
+          messageValue.length > MAX_MESSAGE
+            ? `El mensaje no puede superar los ${MAX_MESSAGE} caracteres.`
+            : 'Cuéntame un poco más: al menos 20 caracteres.',
+        );
         valid = false;
         firstInvalid = firstInvalid ?? fields.message;
       }
@@ -257,14 +350,28 @@ import { site } from '../data/site';
         firstInvalid = firstInvalid ?? fields.privacy;
       }
 
+      if (turnstileEnabled && !getTurnstileToken()) {
+        setError('turnstile', defaultFieldMessages.turnstile);
+        valid = false;
+      }
+
       firstInvalid?.focus();
       return valid;
     };
 
     const handleFieldChange = (key: keyof typeof fields) => {
       clearError(key);
-      if (state === 'invalid' && form.querySelectorAll('[aria-invalid="true"]').length === 0) {
+      if (
+        state === 'invalid' &&
+        form.querySelectorAll('[aria-invalid="true"]').length === 0 &&
+        form.querySelectorAll('[data-error-for]:not(.hidden)').length === 0
+      ) {
         dispatch({ type: 'FIELD_FIXED' });
+        return;
+      }
+      if (state === 'success' || state === 'error') {
+        clearStatus();
+        dispatch({ type: 'EDIT' });
       }
     };
 
@@ -310,30 +417,72 @@ import { site } from '../data/site';
       const timeout = window.setTimeout(() => controller.abort(), 15000);
 
       try {
+        const turnstileToken = turnstileEnabled ? getTurnstileToken() : '';
+        const bodyPayload: Record<string, unknown> = {
+          name: fields.name?.value.trim(),
+          email: fields.email?.value.trim(),
+          company: fields.company?.value.trim() || null,
+          message: fields.message?.value.trim(),
+          privacy: true,
+          source: 'orinocoaisolutions.com/contacto',
+          page: window.location.href,
+          sentAt: new Date().toISOString(),
+        };
+        if (turnstileToken) {
+          bodyPayload.turnstileToken = turnstileToken;
+        }
+
         const response = await fetch(endpoint, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
             Accept: 'application/json',
           },
-          body: JSON.stringify({
-            name: fields.name?.value.trim(),
-            email: fields.email?.value.trim(),
-            company: fields.company?.value.trim() || null,
-            message: fields.message?.value.trim(),
-            privacy: true,
-            source: 'orinocoaisolutions.com/contacto',
-            page: window.location.href,
-            sentAt: new Date().toISOString(),
-          }),
+          body: JSON.stringify(bodyPayload),
           signal: controller.signal,
         });
 
+        const payload = (await response.json().catch(() => null)) as ApiResponsePayload | null;
+
+        if (response.status === 400 && payload?.field) {
+          const fieldName = payload.field;
+          const fieldMessage =
+            payload.error?.trim() ||
+            defaultFieldMessages[fieldName] ||
+            'Revisa este campo e inténtalo de nuevo.';
+          setError(fieldName, fieldMessage);
+          dispatch({ type: 'INVALID' });
+          const target = form.elements.namedItem(fieldName) as HTMLElement | null;
+          target?.focus();
+          resetTurnstile();
+          return;
+        }
+
+        if (response.status === 429) {
+          dispatch({ type: 'FAILURE' });
+          showStatus(
+            'error',
+            payload?.error?.trim() ||
+              'Demasiados intentos en poco tiempo. Espera un minuto e inténtalo de nuevo.',
+          );
+          resetTurnstile();
+          return;
+        }
+
         if (!response.ok) {
-          throw new Error(`HTTP ${response.status}`);
+          dispatch({ type: 'FAILURE' });
+          showStatus(
+            'error',
+            payload?.error && response.status >= 400 && response.status < 500
+              ? payload.error
+              : 'No pudimos enviar el mensaje en este momento. Inténtalo de nuevo o escríbenos directamente por correo.',
+          );
+          resetTurnstile();
+          return;
         }
 
         resetFields();
+        resetTurnstile();
         dispatch({ type: 'SUCCESS' });
         showStatus(
           'success',
@@ -345,6 +494,7 @@ import { site } from '../data/site';
           'error',
           'No pudimos enviar el mensaje. Revisa tu conexión o escríbenos directamente por correo.',
         );
+        resetTurnstile();
       } finally {
         window.clearTimeout(timeout);
         if (submitLabel) submitLabel.textContent = originalLabel;

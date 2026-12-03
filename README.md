@@ -32,7 +32,9 @@ Astro valida las variables públicas con `astro:env` y falla el build si faltan.
 | --- | --- | --- | --- |
 | `PUBLIC_CAL_URL` | Cliente (build) | Sí | URL completa del evento de Cal.com. Ejemplo: `https://cal.com/petercordovadev/auditoria` |
 | `PUBLIC_FORM_ENDPOINT` | Cliente (build) | Sí | Endpoint que recibe el formulario por `POST` en JSON. En producción: `/api/contacto` |
-| `ADMIN_TOKEN` | Worker (secreto runtime) | Sí | Token Bearer para consultar `/api/admin/messages` |
+| `PUBLIC_TURNSTILE_SITE_KEY` | Cliente (build) | No | Clave de sitio de Cloudflare Turnstile. Si se define, renderiza el widget y envía `turnstileToken` |
+| `ADMIN_TOKEN` | Worker (secreto runtime) | Sí | Token Bearer para consultar o suprimir mensajes en `/api/admin/messages` |
+| `TURNSTILE_SECRET_KEY` | Worker (secreto runtime) | No | Secreto de Cloudflare Turnstile para validar `turnstileToken` en `POST /api/contacto` |
 | `RESEND_API_KEY` | Worker (secreto runtime) | No | Clave de API de Resend para enviar aviso por correo en cada nuevo mensaje |
 | `NOTIFY_EMAIL` | Worker (runtime) | No | Correo que recibe el aviso (por defecto `hola@orinocoaisolutions.com`) |
 | `FROM_EMAIL` | Worker (runtime) | No | Remitente verificado en Resend (por defecto `Orinoco AI Solutions <notificaciones@orinocoaisolutions.com>`) |
@@ -175,7 +177,8 @@ Contrato del payload:
   "privacy": true,
   "source": "orinocoaisolutions.com/contacto",
   "page": "https://orinocoaisolutions.com/contacto/",
-  "sentAt": "2026-11-02T12:00:00.000Z"
+  "sentAt": "2026-11-02T12:00:00.000Z",
+  "turnstileToken": "Opcional, solo si PUBLIC_TURNSTILE_SITE_KEY está configurado"
 }
 ```
 
@@ -186,11 +189,16 @@ Requisitos del endpoint:
 - No redirigir la petición: el formulario muestra el éxito o el error en la misma página.
 - Responder en menos de 15 segundos (el cliente cancela la petición después).
 
-El endpoint de producción es `/api/contacto`, servido por el Worker del sitio (`worker/index.ts`). Al ser mismo origen, no hay preflight ni CORS. El Worker valida el payload, escribe en el KV `ORINOCO_FORMS_QUEUE` con una retención automática de **180 días** (`expirationTtl`) y responde JSON.
+El endpoint de producción es `/api/contacto`, servido por el Worker del sitio (`worker/index.ts`). Al ser mismo origen, no hay preflight ni CORS. El Worker aplica el límite de tasa nativo `CONTACT_RATE_LIMITER` (`5 req / 60 s` por `CF-Connecting-IP`, devolviendo `429` con `Retry-After: 60`), valida el payload (y opcionalmente el token de Cloudflare Turnstile si `TURNSTILE_SECRET_KEY` está configurado), escribe en el KV `ORINOCO_FORMS_QUEUE` con una retención automática de **180 días** (`expirationTtl`) y responde JSON.
 
 Si el secreto `RESEND_API_KEY` está configurado en el Worker, tras guardar el mensaje en KV se dispara en segundo plano (`ctx.waitUntil`) una notificación por correo mediante la API de Resend hacia `NOTIFY_EMAIL` (por defecto `hola@orinocoaisolutions.com`) con `Reply-To` al correo del remitente. Este envío es *best-effort*: cualquier fallo en Resend se registra en los logs del Worker pero nunca bloquea ni hace fallar la respuesta del formulario.
 
-La bandeja de lectura vive en `/api/admin/messages` y exige `Authorization: Bearer <ADMIN_TOKEN>`. `ADMIN_TOKEN` y `RESEND_API_KEY` son secretos del Worker, nunca variables `PUBLIC_*`.
+La administración de mensajes vive en `/api/admin/messages` y exige `Authorization: Bearer <ADMIN_TOKEN>` (comparado en tiempo constante):
+
+- `GET /api/admin/messages?limit=25&cursor=...`: lista los mensajes más recientes primero.
+- `DELETE /api/admin/messages?key=contact/...` o `?email=...`: elimina un mensaje concreto (validando el prefijo `contact/`) o todos los asociados a un correo para atender solicitudes de supresión.
+
+`ADMIN_TOKEN`, `TURNSTILE_SECRET_KEY` y `RESEND_API_KEY` son secretos del Worker, nunca variables `PUBLIC_*`.
 
 El formulario incluye un campo honeypot llamado `website`. Si llega con contenido, se ignora el envío. No sustituyas el honeypot por una validación que bloquee usuarios reales.
 

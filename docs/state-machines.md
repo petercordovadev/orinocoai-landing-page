@@ -35,12 +35,13 @@ No se usa una librería de máquinas de estado. Las dos máquinas con JavaScript
 
 | Desde | Evento | Hacia | Efecto |
 | --- | --- | --- | --- |
-| `idle`, `invalid`, `success`, `error`, `unconfigured` | `INVALID` | `invalid` | Muestra errores y enfoca el primer campo inválido. |
+| `idle`, `invalid`, `submitting`, `success`, `error`, `unconfigured` | `INVALID` | `invalid` | Muestra errores (cliente o HTTP `400` con `{ field }`) y enfoca el primer campo inválido. |
 | `idle`, `invalid`, `success`, `error`, `unconfigured` | `ENDPOINT_MISSING` | `unconfigured` | Muestra error y enlace de correo. |
 | `idle`, `invalid`, `success`, `error`, `unconfigured` | `SEND` | `submitting` | Deshabilita el botón, marca `aria-busy` y cambia la etiqueta a “Enviando…”. |
 | `submitting` | `SUCCESS` | `success` | Limpia campos y errores, y muestra la confirmación. |
-| `submitting` | `FAILURE` | `error` | Conserva los valores y muestra el error y el correo directo. |
-| `invalid` | `FIELD_FIXED` | `idle` | Solo cuando ya no queda ningún campo con `aria-invalid`. |
+| `submitting` | `FAILURE` | `error` | Conserva los valores y muestra el error (incluido `429`) y el correo directo. |
+| `invalid` | `FIELD_FIXED` | `idle` | Solo cuando ya no queda ningún campo con error o `aria-invalid`. |
+| `success`, `error` | `EDIT` | `idle` | Al editar cualquier campo después de un envío o fallo, limpia el estado previo y vuelve a `idle`. |
 | `idle`, `invalid`, `success`, `error`, `unconfigured` | `SPAM` | `success` | Honeypot: limpia el formulario y simula éxito. |
 | Cualquiera | `RESET` | `idle` | Vuelve al estado inicial. |
 
@@ -101,6 +102,7 @@ El estado real es el atributo nativo `open` de `<details>`; `data-state` solo lo
 
 - Cierre con `Escape` y foco de vuelta en `summary`.
 - Cierre al pulsar fuera del menú.
+- Cierre al salir el foco fuera del menú (`focusout`).
 - Cierre al cambiar a escritorio (`min-width: 1024px`).
 - Cierre al pulsar un enlace interno.
 

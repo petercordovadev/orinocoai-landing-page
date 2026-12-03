@@ -105,6 +105,14 @@ function isActive(href: string): boolean {
       if (target && !menu.contains(target)) menu.open = false;
     });
 
+    menu.addEventListener('focusout', (event) => {
+      if (!menu.open) return;
+      const relatedTarget = event.relatedTarget;
+      if (relatedTarget instanceof Node && !menu.contains(relatedTarget)) {
+        menu.open = false;
+      }
+    });
+
     menu.querySelectorAll('a').forEach((link) => {
       link.addEventListener('click', () => {
         menu.open = false;

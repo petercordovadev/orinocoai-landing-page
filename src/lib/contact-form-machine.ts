@@ -21,6 +21,7 @@ export type ContactFormEvent =
   | { type: 'SUCCESS' }
   | { type: 'FAILURE' }
   | { type: 'FIELD_FIXED' }
+  | { type: 'EDIT' }
   | { type: 'SPAM' }
   | { type: 'RESET' };
 
@@ -48,11 +49,13 @@ const transitions: Transitions = {
     RESET: 'idle',
   },
   submitting: {
+    INVALID: 'invalid',
     SUCCESS: 'success',
     FAILURE: 'error',
     RESET: 'idle',
   },
   success: {
+    EDIT: 'idle',
     INVALID: 'invalid',
     ENDPOINT_MISSING: 'unconfigured',
     SEND: 'submitting',
@@ -60,6 +63,7 @@ const transitions: Transitions = {
     RESET: 'idle',
   },
   error: {
+    EDIT: 'idle',
     INVALID: 'invalid',
     ENDPOINT_MISSING: 'unconfigured',
     SEND: 'submitting',
