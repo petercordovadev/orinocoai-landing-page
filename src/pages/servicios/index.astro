@@ -1,14 +1,17 @@
 ---
 import Button from '../../components/Button.astro';
 import CtaBanner from '../../components/CtaBanner.astro';
+import DemoVideoCard from '../../components/DemoVideoCard.astro';
 import PageHero from '../../components/PageHero.astro';
 import ServiceCard from '../../components/ServiceCard.astro';
+import { demoVideos } from '../../data/demos';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { cal } from '../../lib/cal';
 import { getServices } from '../../lib/content';
 import { absoluteUrl } from '../../lib/jsonld';
 
 const services = await getServices();
+const [featuredDemo, ...secondaryDemos] = demoVideos;
 
 const servicesJsonLd = {
   '@context': 'https://schema.org',
@@ -62,6 +65,26 @@ const steps = [
   <section class="container-page py-16 md:py-24">
     <div class="grid gap-5 md:grid-cols-3">
       {services.map((service, index) => <ServiceCard service={service} priority={index === 0} headingLevel={2} />)}
+    </div>
+  </section>
+
+  <section id="demos" class="border-t border-white/5 bg-night/45">
+    <div class="container-page py-20 md:py-24">
+      <div class="max-w-2xl">
+        <p class="eyebrow">Demostraciones funcionales</p>
+        <h2 class="mt-5 text-3xl font-semibold text-ink md:text-5xl">Tres flujos en entorno de pruebas.</h2>
+        <p class="mt-5 text-base leading-7 text-muted">
+          Capturas reales de ejecución con datos ficticios y subtítulos integrados para que veas el recorrido
+          completo entre WhatsApp, CRM, documentos y alertas en Telegram.
+        </p>
+      </div>
+
+      <div class="mt-10 space-y-6">
+        {featuredDemo && <DemoVideoCard demo={featuredDemo} featured={true} headingLevel={3} />}
+        <div class="grid gap-6 lg:grid-cols-2">
+          {secondaryDemos.map((demo) => <DemoVideoCard demo={demo} headingLevel={3} />)}
+        </div>
+      </div>
     </div>
   </section>
 

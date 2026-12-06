@@ -4,8 +4,10 @@ import heroImage from '../assets/hero/hero-orinoco.webp';
 import BlogCard from '../components/BlogCard.astro';
 import Button from '../components/Button.astro';
 import CtaBanner from '../components/CtaBanner.astro';
+import DemoVideoCard from '../components/DemoVideoCard.astro';
 import Faq from '../components/Faq.astro';
 import ServiceCard from '../components/ServiceCard.astro';
+import { demoVideos } from '../data/demos';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { cal } from '../lib/cal';
 import { getPublishedPosts, getServices } from '../lib/content';
@@ -13,6 +15,7 @@ import { faqSchema } from '../lib/jsonld';
 
 const services = await getServices();
 const posts = (await getPublishedPosts()).slice(0, 3);
+const [featuredDemo, ...secondaryDemos] = demoVideos;
 
 const faqs = [
   {
@@ -112,7 +115,7 @@ const steps = [
         </p>
         <div class="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
           <Button href={cal.href} size="lg">Agenda una llamada</Button>
-          <Button href="/servicios/" variant="secondary" size="lg">Ver servicios</Button>
+          <Button href="#demos" variant="secondary" size="lg">Ver demostraciones</Button>
         </div>
         <p class="mt-6 flex items-center gap-2 text-xs text-muted/85">
           <span class="h-1.5 w-1.5 rounded-full bg-river" aria-hidden="true"></span>
@@ -219,6 +222,32 @@ const steps = [
 
     <div class="mt-10 grid gap-5 md:grid-cols-3">
       {services.map((service, index) => <ServiceCard service={service} priority={index === 0} />)}
+    </div>
+  </section>
+
+  <section id="demos" class="border-t border-white/5 bg-night/45">
+    <div class="container-page py-20 md:py-28">
+      <div class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+        <div class="max-w-2xl">
+          <p class="eyebrow">Demostraciones funcionales</p>
+          <h2 class="mt-5 text-3xl font-semibold text-ink md:text-5xl">
+            Cómo se ven estos sistemas en marcha.
+          </h2>
+          <p class="mt-5 max-w-xl text-base leading-7 text-muted">
+            Tres flujos ejecutados en nuestro entorno de pruebas con datos ficticios. Cada demostración incluye
+            subtítulos integrados y muestra dónde entra la supervisión humana.
+          </p>
+        </div>
+        <Button href={cal.href} variant="ghost" size="md">Revisar tu caso</Button>
+      </div>
+
+      <div class="mt-10 space-y-6">
+        {featuredDemo && <DemoVideoCard demo={featuredDemo} featured={true} headingLevel={3} />}
+
+        <div class="grid gap-6 lg:grid-cols-2">
+          {secondaryDemos.map((demo) => <DemoVideoCard demo={demo} headingLevel={3} />)}
+        </div>
+      </div>
     </div>
   </section>
 
