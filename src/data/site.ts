@@ -33,7 +33,7 @@ export const site = {
     },
   ],
   // Cuando exista la página de empresa, añade aquí la URL y aparecerá en el footer y en sameAs.
-  linkedinCompany: null as string | null,
+  linkedinCompany: 'https://www.linkedin.com/company/orinoco-ai-solutions/' as string | null,
   nav: [
     { label: 'Inicio', href: '/' },
     { label: 'Servicios', href: '/servicios/' },
