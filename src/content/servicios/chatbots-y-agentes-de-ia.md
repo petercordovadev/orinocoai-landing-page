@@ -1,83 +1,68 @@
 ---
-title: "Chatbots y agentes de IA para negocios"
-shortTitle: "Chatbots y agentes de IA"
-description: "Creamos asistentes y agentes de IA que atienden consultas, califican oportunidades y apoyan a tu equipo con información confiable y límites claros."
-summary: "Atención más rápida sin respuestas inventadas. Diseñamos agentes con contexto, reglas, escalado humano y una forma clara de medir si están funcionando."
-keyword: "agentes de IA para negocios"
+title: "Sistemas agénticos de atención comercial en WhatsApp y CRM"
+shortTitle: "Sistemas agénticos B2B"
+description: "Responde y cualifica leads por WhatsApp en <15 segundos, genera cotizaciones en PDF y escala a tu equipo por Telegram sin respuestas inventadas."
+summary: "Respuesta y cualificación comercial en <15 segundos, generación de propuestas en PDF y escalado inmediato a tu equipo. Sin respuestas inventadas."
+keyword: "respuesta WhatsApp comercial"
 order: 2
 image: "../../assets/servicios/chatbots-y-agentes-de-ia.webp"
-imageAlt: "Ilustración abstracta de nodos y ondas que representan una conversación asistida por IA."
+imageAlt: "Ilustración abstracta de ondas conectadas que representan un sistema agéntico comercial con control humano."
 deliverables:
-  - "Definición de casos de uso, límites y tono del asistente antes de escribir una línea de código."
-  - "Base de conocimiento conectada a tus documentos, catálogo o preguntas frecuentes."
-  - "Agente implementado con reglas de escalado a una persona y registro de conversaciones."
-  - "Pruebas con preguntas reales, evaluación de respuestas y una guía para iterar."
+  - "Definición de reglas comerciales, criterios de cualificación y límites estrictos antes de construir."
+  - "Base operativa conectada a tu catálogo, tarifas vigentes y políticas aprobadas."
+  - "Sistema comercial en WhatsApp con respuesta <15 s, generación de propuesta en PDF y registro en CRM."
+  - "Escalado inmediato a dirección o ventas por Telegram cuando hay intención real de cierre."
 tools:
-  - "OpenAI"
-  - "Anthropic"
-  - "WhatsApp Business API"
-  - "Telegram"
-  - "n8n"
-  - "Bases vectoriales"
+  - "WhatsApp Business"
+  - "CRM comercial"
+  - "Catálogos y tarifas"
+  - "Propuestas PDF"
+  - "Calendario comercial"
+  - "Alertas en Telegram"
 faq:
-  - question: "¿Un chatbot y un agente de IA son lo mismo?"
-    answer: "No exactamente. Un chatbot suele seguir un árbol de opciones; un agente puede interpretar lenguaje natural, consultar información y ejecutar acciones dentro de límites definidos. Elegimos la solución más simple que resuelva el caso."
-  - question: "¿El agente puede responder cualquier pregunta?"
-    answer: "No debería. Un agente confiable responde con la información que tiene disponible, reconoce cuándo no sabe y escala a una persona cuando la consulta lo requiere. Los límites se definen antes de implementar."
-  - question: "¿Puede conectarse a WhatsApp?"
-    answer: "Sí, siempre que se use la API oficial de WhatsApp Business y la cuenta cumpla los requisitos de Meta. También podemos empezar por web, correo o un canal interno y ampliar después."
-  - question: "¿Cómo evitamos que invente respuestas?"
-    answer: "Trabajamos con instrucciones claras, una base de conocimiento acotada, validaciones y respuestas de respaldo. Además revisamos conversaciones reales para detectar huecos y ajustar el comportamiento."
-  - question: "¿Reemplaza a mi equipo de atención al cliente?"
-    answer: "Puede absorber consultas repetitivas y liberar tiempo para casos complejos, pero no sustituye el criterio humano. El diseño incluye rutas de escalado y una persona responsable de revisar lo que ocurre."
+  - question: "¿En qué se diferencia esto de un chatbot genérico?"
+    answer: "El 80% de los bots genéricos terminan apagados en menos de 30 días porque responden con menús rígidos o inventan datos. Un sistema agéntico B2B se conecta a tu catálogo real, consolida mensajes en ráfaga, cualifica según tus reglas y entrega el lead listo a tu equipo."
+  - question: "¿Cómo evitamos que la IA invente precios o prometa descuentos?"
+    answer: "Separamos conversación de cálculo. El sistema solo consulta tarifas y condiciones aprobadas con reglas deterministas. Si un prospecto pide un descuento especial o algo fuera de política, se detiene y escala a una persona."
+  - question: "¿Qué pasa cuando un cliente escribe cinco mensajes seguidos en WhatsApp?"
+    answer: "El sistema consolida la ráfaga completa antes de responder, evitando respuestas robóticas cortadas. Responde en menos de 15 segundos con contexto completo y natural."
+  - question: "¿Se integra con nuestro WhatsApp Business y CRM actual?"
+    answer: "Sí. Trabajamos sobre WhatsApp Business y conectamos directamente con tu CRM y calendario para que cada conversación, cualificación y propuesta PDF quede registrada sin copiar y pegar."
+  - question: "¿Reemplaza a mi equipo comercial?"
+    answer: "No. Evita que tu equipo pierda leads calientes por tardar horas en contestar o redactar propuestas estándar. El sistema atiende 24/7, filtra curiosos y pasa el balón servido a tu comercial para cerrar."
 ---
 
-## Un agente útil empieza por un alcance pequeño
+## Tu equipo comercial no necesita más leads: necesita responder antes de que se enfríen
 
-La IA generativa puede sonar convincente incluso cuando se equivoca. Por eso no empezamos pidiéndole que “atienda todo”. Empezamos definiendo un problema concreto: responder preguntas frecuentes, calificar una solicitud, ayudar a encontrar información interna o preparar una respuesta para que una persona la revise.
+Pagas por generar demanda, pero si un prospecto escribe por WhatsApp y tarda horas en recibir respuesta o una cotización formal, ya está hablando con tu competencia.
 
-Un buen agente no es el que habla más. Es el que resuelve el caso correcto, pide ayuda cuando no sabe y deja un registro que permite mejorarlo.
+La solución tampoco es instalar un chatbot decorativo que frustra al comprador con menús rígidos o inventa condiciones que tu empresa no puede cumplir.
 
-## Casos de uso que sí tienen sentido
+## Qué hace un sistema agéntico conectado a tu operación
 
-- **Atención de primer nivel:** responder dudas sobre horarios, servicios, estados de pedido o requisitos, con una ruta clara hacia una persona.
-- **Calificación de oportunidades:** recoger la información mínima para que ventas llegue mejor preparado a la conversación.
-- **Asistente interno:** responder preguntas sobre procesos, políticas o documentación de la empresa.
-- **Clasificación y enrutamiento:** identificar el tipo de solicitud y enviarla al equipo correcto con el contexto necesario.
-- **Apoyo a la creación de contenido:** preparar borradores a partir de información aprobada, siempre con revisión humana.
+- **Respuesta y cualificación en `<15 segundos` (24/7):** consolida mensajes en ráfaga, entiende qué necesita el prospecto y valida si cumple tus criterios de tamaño y urgencia.
+- **Generación automática de propuesta en PDF:** arma la cotización formal con tus tarifas aprobadas y la entrega en el momento de mayor intención de compra.
+- **Registro limpio en tu CRM:** cada conversación, dato clave y documento queda guardado sin que un comercial tenga que transcribir nada al final del día.
+- **Escalado humano con freno de mano:** en cuanto detecta intención de reunión o una pregunta compleja, detiene la automatización y avisa al ejecutivo responsable por Telegram con el resumen completo.
 
-También hay casos en los que un agente no es la respuesta. Si el problema se resuelve con un formulario bien diseñado, una regla simple o una mejor organización de la información, preferimos decirlo.
+## Cómo evitamos que el sistema falle en producción
 
-## Cómo diseñamos un agente confiable
+### Reglas antes que prompts
 
-### Contexto antes que modelo
+Antes de escribir una línea, definimos qué puede responder el sistema, qué precios y plazos están validados y qué temas requieren aprobación humana obligatoria.
 
-La calidad de un agente depende más de la información y las reglas que del modelo elegido. Definimos qué documentos puede consultar, qué tono debe usar, qué no puede prometer y cuándo debe derivar a una persona.
+### Límites explícitos y cero alucinaciones financieras
 
-### Límites explícitos
+El sistema nunca negocia fuera de margen ni confirma disponibilidad que no puede comprobar. Cuando algo se sale de guion, pide ayuda a una persona en lugar de improvisar.
 
-Un agente debe saber qué no hacer. No inventa precios, no confirma disponibilidad que no puede verificar y no toma decisiones sensibles sin autorización. Cuando el caso se sale del alcance, se detiene y escala.
+### Despliegue en `<14 días` y pruebas de estrés
 
-### Escalado humano
+Rompemos el sistema en pruebas con preguntas ambiguas, mensajes fragmentados y objeciones reales antes de conectarlo a tus clientes.
 
-La mejor conversación es la que termina en la persona correcta. Diseñamos rutas de derivación con el contexto de la conversación para que el equipo no tenga que empezar de cero.
+## Señales de que estás perdiendo caja aquí
 
-### Evaluación con casos reales
+- Tu tiempo medio de primera respuesta en WhatsApp supera los 15 minutos (o se acumula fuera de horario).
+- Tus comerciales dedican horas cada semana a responder las mismas preguntas básicas y armar presupuestos estándar.
+- Los prospectos llegan a la llamada sin cualificación previa.
 
-Antes de publicar, probamos el agente con preguntas frecuentes, preguntas ambiguas y casos límite. Después revisamos conversaciones y ajustamos. Un agente es un sistema que se mantiene, no un entregable que se abandona.
-
-## Lo que no prometemos
-
-No prometemos un agente que resuelva el 100 % de las consultas ni que sustituya a tu equipo. Tampoco garantizamos que una respuesta generada por IA sea correcta en todos los contextos. La IA se usa dentro de un sistema con información, validaciones y supervisión.
-
-Si buscas una demostración llamativa, hay muchas. Si buscas algo que tu equipo pueda operar y mejorar, podemos ayudarte a construirlo con un alcance realista.
-
-## Señales de que un agente puede ayudar
-
-- Recibes las mismas preguntas una y otra vez.
-- El equipo tarda en encontrar información que ya existe.
-- Las solicitudes llegan sin el contexto necesario para atenderlas.
-- Hay picos de demanda que saturan la atención.
-- Quieres atender mejor sin aumentar linealmente el equipo.
-
-El primer paso es una conversación sobre el caso concreto. Después definimos si conviene un agente, un chatbot más simple o una automatización sin IA.
+Solicita una **Auditoría de Cuellos de Botella Operativos (15 min)** y calculamos cuántos leads y horas comerciales estás dejando sobre la mesa hoy.

@@ -1,85 +1,65 @@
 ---
-title: "Integraciones entre herramientas para tu negocio"
-shortTitle: "Integraciones entre herramientas"
-description: "Conectamos CRM, hojas de cálculo, correo, facturación y otras herramientas para que los datos fluyan sin copiar y pegar ni depender de procesos manuales."
-summary: "Tus herramientas ya tienen la información; el problema es que no se hablan. Diseñamos integraciones confiables, con control de errores y visibilidad sobre lo que ocurre."
-keyword: "integraciones entre herramientas"
+title: "Conexión de sistemas y reactivación automática de CRM"
+shortTitle: "Conexión de sistemas y CRM"
+description: "Conecta CRM, WhatsApp y facturación en una fuente única de verdad. Reactiva presupuestos enfriados con reglas anti-spam y traspaso humano instantáneo."
+summary: "Conecta WhatsApp, CRM y facturación en una fuente única de verdad. Reactiva presupuestos enfriados sin spam y con traspaso humano al instante."
+keyword: "reactivación CRM"
 order: 3
 image: "../../assets/servicios/integraciones-entre-herramientas.webp"
-imageAlt: "Ilustración abstracta de nodos conectados que representan herramientas compartiendo datos."
+imageAlt: "Ilustración abstracta de sistemas conectados compartiendo una fuente única de verdad."
 deliverables:
-  - "Inventario de herramientas, datos y responsables, con el flujo de información actual."
-  - "Diseño de la integración: eventos, frecuencia, transformaciones y reglas de negocio."
-  - "Implementación con manejo de errores, reintentos y alertas cuando algo se detiene."
-  - "Documentación del mapa de datos y de los puntos que debe revisar tu equipo."
+  - "Mapa de datos y fuente única de verdad entre CRM, mensajería, facturación y operaciones."
+  - "Motor de reactivación de presupuestos sin actividad con reglas anti-spam y contexto real."
+  - "Detención automática inmediata al recibir respuesta del cliente y traspaso por Telegram al ejecutivo."
+  - "Monitoreo, reintentos, registro auditable y soporte asíncrono (SLA 24 h hábiles)."
 tools:
-  - "APIs REST"
-  - "Webhooks"
-  - "n8n"
-  - "Make"
-  - "Zapier"
-  - "Google Sheets"
-  - "CRM y ERP"
+  - "CRM (HubSpot, Pipedrive, Zoho)"
+  - "ERP y Facturación"
+  - "WhatsApp Business"
+  - "Correo y formularios"
+  - "Google Workspace"
+  - "Alertas en Telegram"
 faq:
-  - question: "¿Qué puedo integrar si mi herramienta no tiene API?"
-    answer: "Depende del caso. Algunas herramientas ofrecen webhooks, importación/exportación programada o una extensión. Si no existe una vía razonable, buscamos una alternativa o rediseñamos el flujo para no depender de esa conexión."
-  - question: "¿Conviene usar una herramienta de automatización o desarrollar a medida?"
-    answer: "Si el flujo es estándar y las herramientas ya se conectan, una plataforma de automatización suele ser suficiente. Si hay reglas complejas, volumen alto o requisitos de control, evaluamos una integración a medida."
-  - question: "¿Qué pasa cuando una integración falla?"
-    answer: "Debe avisar. Diseñamos reintentos, registros y alertas para que un fallo no pase desapercibido. También definimos qué hacer con los datos que quedaron a medio procesar."
-  - question: "¿Los datos quedan seguros?"
-    answer: "Trabajamos con los permisos mínimos necesarios, credenciales gestionadas fuera del código y conexiones cifradas. El nivel de seguridad requerido se define según el tipo de información y las herramientas implicadas."
-  - question: "¿Puedo empezar con una sola integración?"
-    answer: "Sí. De hecho, es lo recomendable. Empezar por el flujo con más fricción permite obtener valor pronto y aprender antes de conectar todo el ecosistema."
+  - question: "¿La reactivación de presupuestos suena a spam masivo?"
+    answer: "No. El sistema lee el contexto real de cada oportunidad en tu CRM (qué cotizó, cuándo y con quién) y envía un seguimiento breve y natural con límites estrictos de frecuencia. En cuanto el directivo contesta, el sistema se detiene al instante."
+  - question: "¿Qué pasa cuando un cliente responde al seguimiento automático?"
+    answer: "Actuamos con freno de mano humano: la secuencia automática se pausa de inmediato y el ejecutivo de cuenta recibe una alerta en Telegram con el historial completo para continuar la conversación."
+  - question: "¿Podemos conectar sistemas que hoy no se hablan entre sí?"
+    answer: "Sí. Partimos del stack que ya utilizas (CRM, facturación, hojas de cálculo, correo, WhatsApp) y creamos la conexión auditable sin obligarte a migrar de plataforma."
+  - question: "¿Qué ocurre si una conexión falla en mitad de una sincronización?"
+    answer: "Nunca falla en silencio. Diseñamos reintentos automáticos, registro de estado y alertas inmediatas para que ningún cliente, factura o presupuesto quede perdido en el camino."
+  - question: "¿Cuánto tarda en estar operativo?"
+    answer: "Una arquitectura acotada de conexión y reactivación de CRM entra en producción en menos de 14 días, con payback medible al recuperar presupuestos que ya habías dado por perdidos."
 ---
 
-## El pegamento invisible de la operación
+## El dinero más barato de ganar ya está dentro de tu CRM
 
-Las herramientas no son el problema. El problema aparece cuando cada una guarda una parte de la verdad y alguien tiene que unirlas a mano.
+Tu equipo ya invirtió tiempo en captar al prospecto, reunirse y enviar un presupuesto. Luego el día a día absorbe a todos, nadie hace el segundo o tercer seguimiento a tiempo y esa oportunidad muere en silencio.
 
-Un cliente se registra en el CRM, pero la factura vive en otra plataforma. El formulario llega al correo, pero el equipo de operaciones trabaja en una hoja de cálculo. El pago se confirma en un sistema, pero el acceso al servicio se activa en otro. Cada paso manual es una oportunidad para el error, el retraso y la pérdida de contexto.
+A eso se suma la fricción diaria de los silos: el cliente está en el CRM, la factura en otro sistema, los acuerdos en WhatsApp y el seguimiento en una hoja de cálculo desactualizada.
 
-Una integración bien hecha no se nota. Los datos aparecen donde deben aparecer, en el momento correcto y con el contexto necesario. Cuando algo falla, hay una alerta y un registro para entender qué pasó.
+## Qué conectamos y reactivamos
 
-## Qué conectamos
+- **Reactivación inteligente de presupuestos enfriados:** detecta oportunidades sin movimiento en tu CRM, envía un seguimiento breve con contexto real y pasa la conversación a tu comercial al instante si el cliente responde.
+- **Sincronización entre ventas, operaciones y finanzas:** cuando se cierra un trato, se actualizan los registros, se disparan las tareas de arranque y se prepara la facturación sin copiar y pegar.
+- **Fuente única de verdad bajo tu control:** eliminamos versiones duplicadas de clientes y pedidos entre áreas para que dirección decida sobre datos reales, no sobre intuición.
 
-Trabajamos con herramientas de uso común en ventas, operaciones, finanzas y atención al cliente:
+## Cómo construimos conexiones que no se rompen
 
-- CRM y plataformas de facturación.
-- Hojas de cálculo y bases de datos ligeras.
-- Correo, formularios y herramientas de mensajería.
-- Sistemas internos con API o webhooks.
-- Plataformas de e-commerce y gestión de pedidos.
-- Herramientas de automatización como n8n, Make o Zapier.
+### 1. Mapa de datos antes de conectar nada
 
-No imponemos un stack. Partimos de lo que ya usas y evaluamos qué conexión aporta más valor con el menor coste de mantenimiento.
+Definimos qué sistema manda en cada dato, cuándo se sincroniza y qué reglas evitan duplicados o bucles.
 
-## Cómo evitamos una integración frágil
+### 2. Reglas anti-spam y freno de mano humano
 
-### Un mapa antes de los cables
+En seguimientos comerciales, la reputación de tu marca es intocable. Aplicamos ventanas horarias, topes estrictos de contacto y detención instantánea en cuanto responde el interlocutor.
 
-Antes de conectar nada, documentamos qué dato se crea, dónde vive, quién lo modifica y qué debe ocurrir cuando cambia. Sin ese mapa, una integración puede duplicar registros o crear bucles difíciles de detectar.
+### 3. Observabilidad y cero cajas negras
 
-### Reglas de negocio explícitas
+Si algo se detiene, hay alerta y registro claro. Tu equipo nunca tiene que adivinar si un presupuesto se envió o si un dato llegó a facturación.
 
-Definimos qué se sincroniza, con qué frecuencia y qué hacer cuando hay conflictos. No todos los datos necesitan viajar en tiempo real. A veces una sincronización programada es más simple y más segura.
+## El resultado en tu operación
 
-### Manejo de errores desde el primer día
+Cero *"¿me pasas el Excel actualizado?"*. Cero presupuestos trabajados que se enfrían por falta de seguimiento. Cero fuga de tiempo copiando datos entre pestañas.
 
-Una integración que falla en silencio es peor que una tarea manual. Añadimos reintentos, registros, alertas y una ruta de recuperación para los casos que requieren intervención.
-
-### Observabilidad
-
-Dejamos visibilidad sobre el estado de la integración: qué se procesó, qué falló y qué quedó pendiente. Tu equipo no debería tener que adivinar si los datos están actualizados.
-
-## Cuándo no conviene integrar
-
-No todo merece una integración. Si dos herramientas se usan una vez al mes y el proceso es simple, quizá no compense el mantenimiento. Si los datos no están bien definidos, integrar solo propagará la confusión más rápido.
-
-También evaluamos el coste de las licencias, los límites de las APIs y la dependencia de proveedores. Una solución técnica puede ser posible y, aun así, no ser la mejor decisión para tu operación.
-
-## El resultado que buscamos
-
-Menos copiar y pegar. Menos “¿me pasas el archivo actualizado?”. Menos decisiones basadas en información que ya no es cierta.
-
-Buscamos una operación donde los datos fluyan de forma predecible y donde las personas se ocupen de lo que realmente requiere criterio. Si quieres revisar qué se puede conectar en tu negocio, empecemos por una conversación.
+Solicita una **Auditoría de Cuellos de Botella Operativos (15 min)** y revisamos cuántos presupuestos estancados y horas de sincronización manual puedes recuperar este trimestre.

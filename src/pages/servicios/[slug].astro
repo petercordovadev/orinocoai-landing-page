@@ -64,8 +64,8 @@ const jsonLd = [
     ]}
   >
     <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-      <Button href={cal.href} size="lg">Agenda una llamada</Button>
-      <Button href="/contacto/" variant="secondary" size="lg">Hacer una consulta</Button>
+      <Button href={cal.href} size="lg">Solicitar Auditoría de Cuellos de Botella Operativos (15 min)</Button>
+      <Button href="/contacto/" variant="secondary" size="lg">Escribir contexto</Button>
     </div>
   </PageHero>
 
@@ -116,7 +116,7 @@ const jsonLd = [
           </div>
 
           <div class="card p-6">
-            <h2 class="font-display text-sm font-medium uppercase tracking-[0.14em] text-cyan">Herramientas</h2>
+            <h2 class="font-display text-sm font-medium uppercase tracking-[0.14em] text-cyan">Ecosistema que conectamos</h2>
             <ul class="mt-4 flex flex-wrap gap-2">
               {
                 service.data.tools.map((tool) => (
@@ -129,11 +129,14 @@ const jsonLd = [
           </div>
 
           <div class="rounded-2xl border border-amber/30 bg-amber/5 p-6">
-            <h2 class="font-display text-lg font-semibold text-ink">¿Lo vemos en una llamada?</h2>
+            <h2 class="font-display text-lg font-semibold text-ink">¿Auditamos tus números?</h2>
             <p class="mt-2 text-sm leading-6 text-muted">
-              Revisamos tu caso y te decimos si este servicio encaja o si conviene otro enfoque.
+              En 15 minutos cuantificamos tu coste de inacción y te decimos si este sistema tiene payback real en
+              tu operación.
             </p>
-            <Button href={cal.href} size="md" class="mt-5 w-full">Agenda una llamada</Button>
+            <Button href={cal.href} size="md" class="mt-5 w-full text-center">
+              Solicitar Auditoría de Cuellos de Botella Operativos (15 min)
+            </Button>
           </div>
         </div>
       </aside>
@@ -174,7 +177,7 @@ const jsonLd = [
 
   <CtaBanner
     eyebrow="Siguiente paso"
-    title="Empecemos por el proceso real."
-    text="En una conversación corta revisamos qué está pasando, qué herramientas usas y si hay una forma razonable de mejorarlo."
+    title="Empecemos por el coste real de tu cuello de botella."
+    text="En 15 minutos revisamos tu operación actual, proyectamos tu payback en EUR o USD y confirmamos si conviene desplegar este sistema en <14 días."
   />
 </BaseLayout>

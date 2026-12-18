@@ -19,34 +19,34 @@ const [featuredDemo, ...secondaryDemos] = demoVideos;
 
 const faqs = [
   {
-    question: '¿Qué significa “IA aplicada” en Orinoco AI Solutions?',
+    question: '¿Cuánto tarda en estar funcionando el primer sistema?',
     answer:
-      'Significa usar IA para resolver un problema concreto del negocio, no para añadir una capa de moda. Puede ser un agente que responde consultas, una automatización que clasifica solicitudes o un asistente interno que encuentra información. Siempre con límites, supervisión y una forma de medir si aporta valor.',
+      'El primer sistema operativo entra en producción en menos de 14 días. Empezamos por un único cuello de botella con impacto directo en caja o tiempo, sin detener a tu equipo.',
   },
   {
-    question: '¿Qué procesos se pueden automatizar?',
+    question: '¿Cuál es el retorno esperado (Payback)?',
     answer:
-      'Tareas repetitivas y basadas en reglas: registrar datos, mover información entre herramientas, enviar recordatorios, generar reportes, clasificar solicitudes o preparar documentos. En el diagnóstico identificamos cuáles tienen más impacto y cuáles conviene dejar en manos de una persona.',
+      'Trabajamos con Precio Único Global en USD y EUR. En España, liberar 1 FTE (2.400 €/mes coste empresa) amortiza la implementación en ~1,9 meses. En LATAM, liberar 1,5 FTE amortiza la inversión en ~3,6 meses. Lo calculamos con tus números exactos en la auditoría de 15 min.',
   },
   {
-    question: '¿Necesito cambiar todas mis herramientas?',
+    question: '¿La IA puede inventar precios o aprobar un pago erróneo?',
     answer:
-      'No. Partimos de lo que ya usas y revisamos qué se puede conectar mediante API, webhooks o integraciones existentes. Solo proponemos un cambio cuando la herramienta actual impide resolver el problema de forma razonable.',
+      'Nunca. Separamos IA (lenguaje y contexto) de reglas deterministas (cálculos, tarifas y tolerancias). Si una factura desvía más de la tolerancia o un prospecto pide algo fuera de política, el sistema se bloquea y escala a tu equipo.',
   },
   {
-    question: '¿La IA va a reemplazar a mi equipo?',
+    question: '¿Tengo que cambiar mi CRM, ERP o WhatsApp actual?',
     answer:
-      'La IA puede absorber tareas repetitivas y dar mejor contexto a tu equipo, pero no sustituye el criterio humano. Diseñamos los flujos para que las decisiones importantes sigan teniendo un responsable y para que las excepciones escalen a una persona.',
+      'No. Nos integramos sobre las herramientas que tu equipo ya usa cada día. Solo proponemos cambiar una pieza si impide técnicamente resolver el problema.',
   },
   {
-    question: '¿Cuánto tarda una implementación?',
+    question: '¿Quedamos atados a Orinoco AI Solutions para siempre?',
     answer:
-      'Depende del alcance, de las herramientas implicadas y de la calidad de los datos. Un flujo acotado puede resolverse en pocas semanas; un proceso con varias áreas requiere más diagnóstico y pruebas. El rango se define después de entender el caso, sin prometer plazos antes de saber qué hay que construir.',
+      'No. Todo queda documentado, en infraestructura auditable y con datos bajo tu control. Puedes operar con nuestro soporte y evolución mensual o asumir el control interno cuando decidas.',
   },
   {
-    question: '¿Trabajan con negocios de Latinoamérica y España?',
+    question: '¿Esto reemplaza a mi equipo?',
     answer:
-      'Sí. Orinoco AI Solutions nace en Ciudad Bolívar, Venezuela, y trabaja de forma remota con negocios de Latinoamérica y España. Las reuniones y la documentación se hacen en español.',
+      'No. Libera a tu equipo de copiar datos, perseguir seguimientos y revisar PDFs repetitivos para que cierre más ventas y resuelva excepciones de alto valor.',
   },
 ];
 
@@ -54,18 +54,18 @@ const homeJsonLd = faqSchema(faqs);
 
 const problems = [
   {
-    title: 'Tareas que se repiten',
-    text: 'Tu equipo dedica horas a copiar datos, enviar recordatorios y armar reportes que podrían ocurrir solos.',
+    title: 'Leads que se enfrían en WhatsApp',
+    text: 'Tardar horas en responder o cotizar te hace regalar ventas que ya pagaste en captación. Un sistema conectado responde y cualifica en <15 s.',
     icon: 'repeat',
   },
   {
-    title: 'Datos en silos',
-    text: 'La información vive en herramientas que no se hablan. Cada consulta obliga a abrir tres pestañas y reconstruir el contexto.',
+    title: 'Sobrecostes invisibles en facturas',
+    text: 'Revisar PDFs a ojo entre administración y compras deja pasar desvíos de precio, pagos duplicados y horas hombre quemadas (28.800 €/año por FTE en España; $19.800 USD/año en LATAM).',
     icon: 'nodes',
   },
   {
-    title: 'Decisiones sin contexto',
-    text: 'Cuando los datos llegan tarde o incompletos, se decide con intuición. La operación avanza, pero no aprende.',
+    title: 'Presupuestos muertos en el CRM',
+    text: 'Oportunidades cotizadas que nadie vuelve a tocar porque el equipo comercial vive apagando fuegos. Dinero ya trabajado que se evapora en silencio.',
     icon: 'compass',
   },
 ];
@@ -73,31 +73,32 @@ const problems = [
 const steps = [
   {
     number: '01',
-    title: 'Diagnóstico',
-    text: 'Entendemos cómo funciona tu operación hoy, qué herramientas usas y dónde se pierde tiempo. Priorizamos por impacto real, no por tendencia.',
+    title: 'Auditoría de Cuellos de Botella (15 min)',
+    text: 'Cuantificamos cuánto te cuesta hoy el proceso lento en EUR o USD y proyectamos tu payback antes de tocar una línea de código.',
   },
   {
     number: '02',
-    title: 'Implementación',
-    text: 'Diseñamos y construimos el flujo, el agente o la integración. Probamos con casos reales, definimos errores y dejamos todo documentado.',
+    title: 'Construcción y pruebas de estrés (<14 días)',
+    text: 'Montamos el sistema sobre tus canales actuales (WhatsApp, CRM, ERP/facturación), lo rompemos en pruebas y fijamos alertas y freno de mano humano.',
   },
   {
     number: '03',
-    title: 'Soporte',
-    text: 'Acompañamos la puesta en marcha, revisamos que funcione y ajustamos lo necesario. La automatización se mantiene, no se abandona.',
+    title: 'Operación continua y evolución',
+    text: 'Acompañamos la salida a producción con soporte asíncrono (SLA 24 h hábiles), monitoreo y optimización mensual sin dependencia ciega.',
   },
 ];
 ---
 
 <BaseLayout
-  title="Automatización e IA aplicada para negocios | Orinoco AI Solutions"
-  description="Automatización e IA aplicada para negocios: diseñamos procesos, agentes e integraciones que reducen el trabajo manual y ordenan tu operación."
+  title="Automatización de operaciones B2B e IA aplicada | Orinoco AI Solutions"
+  description="Elimina cuellos de botella operativos en empresas B2B (15–150 empleados). Respuesta WhatsApp <15 s, conciliación de facturas y reactivación CRM. Despliegue <14 días."
   keywords={[
-    'automatización de procesos',
-    'IA aplicada a negocios',
-    'agentes de IA',
-    'integrar herramientas',
-    'automatización para pymes',
+    'automatización de operaciones B2B',
+    'cuellos de botella operativos',
+    'respuesta WhatsApp comercial',
+    'conciliación de facturas',
+    'reactivación CRM',
+    'margen EBITDA',
     'Orinoco AI Solutions',
   ]}
   jsonLd={homeJsonLd}
@@ -105,23 +106,24 @@ const steps = [
   <section class="relative overflow-hidden">
     <div class="container-page grid items-center gap-12 pb-16 pt-12 md:gap-16 md:pb-24 md:pt-20 lg:grid-cols-[1.08fr_0.92fr]">
       <div>
-        <p class="eyebrow">Automatización e IA aplicada · Latinoamérica y España</p>
+        <p class="eyebrow">Automatización de operaciones B2B · Empresas de 15 a 150 empleados (España y LATAM)</p>
         <h1 class="mt-6 max-w-3xl text-5xl font-semibold leading-[1.02] text-ink sm:text-6xl lg:text-7xl">
-          Menos trabajo manual. <span class="text-cyan">Más tiempo</span> para hacer crecer tu negocio.
+          Tu equipo no es lento. Está atrapado en procesos que te cuestan <span class="text-cyan">margen EBITDA</span>.
         </h1>
         <p class="mt-7 max-w-xl text-base leading-7 text-muted md:text-lg md:leading-8">
-          Diseño e implemento automatizaciones y agentes de IA que conectan tus herramientas, ordenan tu
-          operación y te devuelven claridad para decidir.
+          Diseñamos e instalamos sistemas operativos con IA que responden WhatsApp en &lt;15 segundos, concilian
+          facturas sin sobrecostes y reactivan presupuestos del CRM. Despliegue en &lt;14 días, con freno de mano
+          humano.
         </p>
         <div class="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
           <Button href={cal.href} size="lg" class="text-center">
-            Solicitar auditoría de cuellos de botella operativos
+            Solicitar Auditoría de Cuellos de Botella Operativos (15 min)
           </Button>
-          <Button href="#demos" variant="secondary" size="lg">Ver demostraciones</Button>
+          <Button href="#demos" variant="secondary" size="lg">Ver demos en vivo (58 s)</Button>
         </div>
         <p class="mt-6 flex items-center gap-2 text-xs text-muted/85">
           <span class="h-1.5 w-1.5 rounded-full bg-river" aria-hidden="true"></span>
-          Auditoría operativa con cualificación previa para identificar qué proceso conviene automatizar primero.
+          Solo para COOs, CFOs y CEOs con equipo activo (15–150 personas) y fricción operativa medible.
         </p>
       </div>
 
@@ -141,16 +143,16 @@ const steps = [
           <div class="absolute inset-x-5 bottom-5 rounded-2xl border border-white/10 bg-night/85 p-4 backdrop-blur-md">
             <div class="grid grid-cols-3 gap-2 text-center">
               <div>
-                <span class="block font-display text-xs font-medium text-cyan">Procesos</span>
-                <span class="mt-1 block text-[0.65rem] uppercase tracking-[0.12em] text-muted/80">orden</span>
+                <span class="block font-display text-xs font-medium text-cyan">FRT &lt;15 s</span>
+                <span class="mt-1 block text-[0.65rem] uppercase tracking-[0.12em] text-muted/80">respuesta</span>
               </div>
               <div class="border-x border-white/10">
-                <span class="block font-display text-xs font-medium text-cyan">Datos</span>
-                <span class="mt-1 block text-[0.65rem] uppercase tracking-[0.12em] text-muted/80">conexión</span>
+                <span class="block font-display text-xs font-medium text-cyan">&lt;14 días</span>
+                <span class="mt-1 block text-[0.65rem] uppercase tracking-[0.12em] text-muted/80">despliegue</span>
               </div>
               <div>
-                <span class="block font-display text-xs font-medium text-cyan">Decisiones</span>
-                <span class="mt-1 block text-[0.65rem] uppercase tracking-[0.12em] text-muted/80">claridad</span>
+                <span class="block font-display text-xs font-medium text-cyan">1,9–3,6 m</span>
+                <span class="mt-1 block text-[0.65rem] uppercase tracking-[0.12em] text-muted/80">payback</span>
               </div>
             </div>
           </div>
@@ -165,11 +167,11 @@ const steps = [
         <div>
           <p class="eyebrow">El punto de partida</p>
           <h2 class="mt-5 max-w-xl text-3xl font-semibold text-ink md:text-5xl">
-            La IA no arregla un proceso desordenado.
+            El 80% de los bots de IA terminan apagados en menos de 30 días.
           </h2>
           <p class="mt-5 max-w-md text-base leading-7 text-muted">
-            Automatizar sin entender la operación solo acelera el caos. Por eso empezamos por el proceso, las
-            personas y los datos; después elegimos la tecnología.
+            No porque la tecnología falle, sino porque se instalan juguetes sobre procesos rotos. Tu equipo no
+            necesita otro software: necesita dejar de perder caja cada semana en estas tres fugas.
           </p>
         </div>
 
@@ -213,10 +215,12 @@ const steps = [
     <div class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
       <div class="max-w-2xl">
         <p class="eyebrow">Servicios</p>
-        <h2 class="mt-5 text-3xl font-semibold text-ink md:text-5xl">Tres formas de destrabar tu operación.</h2>
+        <h2 class="mt-5 text-3xl font-semibold text-ink md:text-5xl">
+          No vendemos herramientas. Cerramos tres fugas concretas de caja y tiempo.
+        </h2>
         <p class="mt-5 max-w-xl text-base leading-7 text-muted">
-          No vendemos una herramienta única. Diseñamos la combinación que resuelve el cuello de botella real de
-          tu negocio.
+          Separamos lo que hace la IA (contexto y redacción) de lo que hace la lógica determinista (cálculos,
+          precios y conciliación). Si algo se sale de regla, se detiene y avisa a una persona.
         </p>
       </div>
       <Button href="/servicios/" variant="ghost" size="md">Ver todos los servicios</Button>
@@ -231,16 +235,16 @@ const steps = [
     <div class="container-page py-20 md:py-28">
       <div class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
         <div class="max-w-2xl">
-          <p class="eyebrow">Demostraciones funcionales</p>
+          <p class="eyebrow">Prueba tangible · Cero diapositivas</p>
           <h2 class="mt-5 text-3xl font-semibold text-ink md:text-5xl">
-            Cómo se ven estos sistemas en marcha.
+            58 segundos de operación real valen más que 40 diapositivas.
           </h2>
           <p class="mt-5 max-w-xl text-base leading-7 text-muted">
-            Tres flujos ejecutados en nuestro entorno de pruebas con datos ficticios. Cada demostración incluye
-            subtítulos integrados y muestra dónde entra la supervisión humana.
+            Sin promesas ni cajas negras. Así operan nuestros tres sistemas principales en tiempo real —con
+            subtítulos y el punto exacto donde entra el control humano.
           </p>
         </div>
-        <Button href={cal.href} variant="ghost" size="md">Revisar tu caso</Button>
+        <Button href={cal.href} variant="ghost" size="md">Solicitar Auditoría (15 min)</Button>
       </div>
 
       <div class="mt-10 space-y-6">
@@ -257,9 +261,12 @@ const steps = [
     <div class="container-page py-20 md:py-28">
       <div class="max-w-2xl">
         <p class="eyebrow">Cómo trabajamos</p>
-        <h2 class="mt-5 text-3xl font-semibold text-ink md:text-5xl">De la fricción al flujo, en tres pasos.</h2>
+        <h2 class="mt-5 text-3xl font-semibold text-ink md:text-5xl">
+          En producción en menos de 14 días. Sin parar tu operación.
+        </h2>
         <p class="mt-5 text-base leading-7 text-muted">
-          Un proceso corto y transparente. Sabes qué estamos haciendo, por qué y qué queda documentado al final.
+          Un proceso corto, auditable y enfocado en retorno. Sabes cuánto cuesta el problema, cuánto tarda el
+          payback y qué queda documentado al final.
         </p>
       </div>
 
@@ -275,6 +282,23 @@ const steps = [
           ))
         }
       </ol>
+
+      <div class="mt-8 grid gap-5 md:grid-cols-2">
+        <div class="rounded-2xl border border-river/30 bg-night/55 p-6">
+          <p class="font-display text-xs font-medium uppercase tracking-[0.16em] text-cyan">SÍ es para ti si</p>
+          <p class="mt-3 text-sm leading-6 text-muted">
+            Diriges una empresa B2B de 15 a 150 empleados, tu equipo comercial o administrativo dedica horas
+            diarias a copiar datos o responder tarde, y buscas payback medible en meses.
+          </p>
+        </div>
+        <div class="rounded-2xl border border-amber/25 bg-night/55 p-6">
+          <p class="font-display text-xs font-medium uppercase tracking-[0.16em] text-amber">NO es para ti si</p>
+          <p class="mt-3 text-sm leading-6 text-muted">
+            Buscas un "chatbot barato" de adorno, quieres probar IA por curiosidad sin dolor económico real o
+            esperas despedir a todo tu equipo mañana.
+          </p>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -302,25 +326,25 @@ const steps = [
       </div>
 
       <div class="flex flex-col justify-center rounded-3xl border border-white/5 bg-night/40 p-7 md:p-10">
-        <p class="eyebrow">El nombre</p>
-        <h2 class="mt-5 text-3xl font-semibold text-ink md:text-4xl">Un río, no una tubería.</h2>
+        <p class="eyebrow">Criterio de oficio</p>
+        <h2 class="mt-5 text-3xl font-semibold text-ink md:text-4xl">Pensamiento sistémico, no parches de moda.</h2>
         <div class="mt-5 space-y-4 text-base leading-7 text-muted">
           <p>
-            Orinoco AI Solutions nace en Ciudad Bolívar, a orillas del río Orinoco. El nombre no es solo un guiño
-            geográfico: es una forma de entender la operación de un negocio.
+            Soy Peter Córdova, fundador de Orinoco AI Solutions. Vengo de la Agroecología —una disciplina que
+            estudia cómo funcionan los sistemas vivos completos, no piezas sueltas— y de operar entornos de alta
+            velocidad.
           </p>
           <p>
-            Un río no funciona por partes aisladas. Conecta afluentes, distribuye caudal y encuentra su cauce.
-            Cuando las herramientas, los datos y las personas están conectados, el trabajo fluye. Cuando no, se
-            estanca.
+            Esa base define mi regla de oficio: nunca vendo un sistema que no haya probado, roto y calibrado antes
+            en casa.
           </p>
           <p>
-            Por eso no empezamos instalando IA. Empezamos entendiendo qué se está estancando y qué necesita
-            moverse para que el negocio avance.
+            Cuando conectamos tu WhatsApp, tu CRM y tus facturas, diseñamos un sistema con límites claros,
+            propiedad de tus datos y retorno medible.
           </p>
         </div>
         <div class="mt-8">
-          <Button href="/sobre-orinoco/" variant="ghost" size="md">Conoce Orinoco</Button>
+          <Button href="/sobre-orinoco/" variant="ghost" size="md">Conoce cómo trabajamos</Button>
         </div>
       </div>
     </div>

@@ -1,84 +1,72 @@
 ---
-title: "Automatización de procesos para negocios"
-shortTitle: "Automatización de procesos"
-description: "Diseñamos automatizaciones que eliminan tareas repetitivas, reducen errores y liberan tiempo de tu equipo para trabajo de mayor valor."
-summary: "Menos copiar y pegar, menos seguimiento manual y menos tareas que dependen de que alguien se acuerde. Automatizamos el flujo completo, con control y documentación."
-keyword: "automatización de procesos"
+title: "Automatización de operaciones B2B y conciliación de facturas"
+shortTitle: "Automatización de operaciones"
+description: "Elimina errores manuales y sobrecostes en facturas con validación determinista y control humano. Despliegue en <14 días para empresas B2B en España y LATAM."
+summary: "Elimina el copiar-pegar entre PDFs, correo y ERP. Validación determinista que bloquea sobrecostes y libera horas hombre cada semana."
+keyword: "automatización de operaciones B2B"
 order: 1
 image: "../../assets/servicios/automatizacion-de-procesos.webp"
-imageAlt: "Ilustración abstracta de líneas de río que representan un proceso fluyendo."
+imageAlt: "Ilustración abstracta de líneas de río que representan una operación conectada y auditable."
 deliverables:
-  - "Mapa del proceso actual, con entradas, responsables, herramientas y puntos de fricción."
-  - "Diseño del flujo automatizado y definición de qué decisiones siguen siendo humanas."
-  - "Implementación, pruebas con casos reales y documentación para tu equipo."
-  - "Monitoreo, alertas y una guía de mantenimiento para que la automatización no se vuelva una caja negra."
+  - "Mapa del cuello de botella actual con cuantificación de horas hombre y coste de inacción."
+  - "Arquitectura que separa IA (lectura y contexto) de lógica determinista (cálculos, precios y tolerancias)."
+  - "Despliegue en <14 días sobre tus canales actuales, con pruebas de estrés y freno de mano humano."
+  - "Alertas ejecutivas en Telegram ante desvíos, documentación operativa y soporte asíncrono (SLA 24 h hábiles)."
 tools:
-  - "n8n"
-  - "Make"
-  - "Zapier"
+  - "ERP y Facturación"
+  - "Documentos PDF"
+  - "Correo corporativo"
   - "Google Workspace"
-  - "Airtable"
-  - "APIs y webhooks"
+  - "Hojas de control"
+  - "Alertas en Telegram"
 faq:
-  - question: "¿Qué tipo de tareas se pueden automatizar?"
-    answer: "Tareas repetitivas y basadas en reglas: registrar datos, mover información entre herramientas, generar reportes, enviar recordatorios, clasificar solicitudes o preparar documentos. Si una tarea requiere criterio complejo, diseñamos un punto de revisión humana."
-  - question: "¿Tengo que cambiar las herramientas que ya uso?"
-    answer: "No necesariamente. Primero revisamos qué herramientas tienen API, webhooks o alguna forma de integración. En muchos casos se puede automatizar sobre lo que ya existe; si una pieza no se puede conectar, buscamos la alternativa más simple."
-  - question: "¿Cómo sé si un proceso vale la pena automatizar?"
-    answer: "Buscamos procesos frecuentes, con pasos manuales claros y un costo visible cuando fallan. En el diagnóstico priorizamos por impacto y esfuerzo, no por lo que suene más innovador."
-  - question: "¿La automatización reemplaza a mi equipo?"
-    answer: "La automatización se lleva la carga repetitiva para que tu equipo dedique tiempo a decisiones, relaciones y trabajo que sí requiere criterio. También definimos qué excepciones deben escalar a una persona."
-  - question: "¿Cuánto tarda una implementación?"
-    answer: "Depende del alcance y de las herramientas implicadas. Un flujo acotado puede resolverse en pocas semanas; un proceso con varias áreas requiere más trabajo de mapeo y pruebas. El rango se define después del diagnóstico."
+  - question: "¿Puede la IA aprobar un pago o factura con un error de precio?"
+    answer: "Nunca. La IA lee y estructura el documento, pero las sumas, precios unitarios y márgenes de tolerancia se validan con lógica determinista. Si una factura supera la tolerancia definida (por ejemplo, >2%), el sistema bloquea el pago y alerta al CFO por Telegram."
+  - question: "¿Tengo que cambiar mi ERP o las herramientas que ya usa administración?"
+    answer: "No. Nos conectamos sobre los sistemas que tu equipo ya utiliza cada día (correo, carpetas compartidas, ERP, hojas de control). Solo proponemos cambiar una pieza si impide técnicamente operar con fiabilidad."
+  - question: "¿Cuánto tarda en entrar en producción y cuál es el retorno?"
+    answer: "El primer sistema entra en producción en menos de 14 días. En España, liberar 1 FTE (2.400 €/mes coste empresa) amortiza la implementación en ~1,9 meses; en LATAM, liberar 1,5 FTE la amortiza en ~3,6 meses. Lo proyectamos con tus cifras en la auditoría de 15 min."
+  - question: "¿La automatización reemplaza a mi equipo administrativo?"
+    answer: "No. Elimina el trabajo mecánico de picar datos y cruzar líneas repetitivas para que tu equipo se enfoque en negociar con proveedores, resolver excepciones y controlar el margen EBITDA."
+  - question: "¿Qué pasa si una factura viene mal escaneada o incompleta?"
+    answer: "El sistema nunca improvisa. Detecta campos faltantes o ilegibles, detiene el registro automático y escala el documento con contexto claro a la persona responsable."
 ---
 
-## El problema no es la falta de herramientas
+## El problema no es la falta de manos: es el coste oculto de revisar a ojo
 
-La mayoría de los negocios no necesita otra aplicación. Necesita que la información deje de saltar de una herramienta a otra y que las tareas repetitivas dejen de ocupar la agenda del equipo.
+Cuando administración y compras revisan decenas de facturas en PDF, correos y hojas de cálculo cada semana, ocurren dos fugas silenciosas:
 
-Cuando un proceso vive en la cabeza de una persona, en una hoja de cálculo y en tres bandejas de correo, aparecen los mismos síntomas: seguimientos que se olvidan, datos que se duplican, reportes que llegan tarde y decisiones tomadas con información incompleta.
+1. **Horas hombre quemadas en trabajo mecánico:** En España, un puesto dedicado a tareas repetitivas cuesta `28.800 €/año` (`2.400 €/mes` coste empresa). En LATAM, `19.800 USD/año` (`1,5 FTE`).
+2. **Sobrecostes y pagos duplicados que pasan desapercibidos:** Basta un desvío de precio del `+12%` en una sola factura de proveedor para borrar el margen de toda una semana.
 
-Ahí es donde una automatización bien diseñada cambia la operación. No se trata de mover cajas por mover cajas, sino de construir un flujo predecible, observable y fácil de mantener.
+Tu equipo no es lento. Está atrapado en un proceso manual que se rompe en cuanto sube el volumen.
 
-## Qué automatizamos
+## Qué automatizamos con validación determinista
 
-Trabajamos con procesos administrativos, comerciales y de atención al cliente. Algunos ejemplos habituales:
+Construimos sistemas operativos con reglas explícitas y trazabilidad completa:
 
-- Registrar solicitudes y asignarlas a la persona o equipo correcto.
-- Enviar recordatorios y secuencias de seguimiento sin depender de la memoria.
-- Sincronizar datos entre CRM, hojas de cálculo, correo y herramientas internas.
-- Generar reportes periódicos con la información ya consolidada.
-- Clasificar mensajes o documentos antes de que lleguen a una persona.
-- Preparar documentos y propuestas a partir de plantillas y datos existentes.
+- **Conciliación de facturas contra órdenes de compra:** lectura línea por línea, cruce de SKU y cantidades, aprobación automática dentro de tolerancia y bloqueo inmediato ante cualquier desvío.
+- **Clasificación y registro documental:** recepción automática desde correo o carpetas, extracción estructurada y carga en tu ERP o sistema contable.
+- **Reportes ejecutivos sin armado manual:** consolidación periódica de indicadores operativos para dirección y finanzas sin perseguir hojas de cálculo.
+- **Flujos de aprobación con freno de mano humano:** alertas directas al móvil del CFO o COO por Telegram únicamente cuando existe una excepción real.
 
-No empezamos por la herramienta. Empezamos por entender qué ocurre hoy, quién interviene y dónde se pierde tiempo o calidad.
+## Cómo lo desplegamos en menos de 14 días
 
-## Cómo trabajamos
+### 1. Auditoría de Cuellos de Botella Operativos (15 min)
 
-### 1. Diagnóstico
+Cuantificamos cuánto te cuesta hoy el proceso manual en EUR o USD, revisamos muestras anonimizadas de tus documentos y proyectamos tu payback real antes de construir nada.
 
-Mapeamos el proceso actual, identificamos los puntos de fricción y separamos lo que es una regla de lo que requiere criterio humano. También revisamos qué herramientas ya tienes y qué se puede conectar sin comprar nada nuevo.
+### 2. Construcción y pruebas de estrés
 
-### 2. Diseño e implementación
+Separamos explícitamente lo que hace la IA (lectura y contexto) de lo que hace la lógica determinista (cálculos y reglas de negocio). Probamos el sistema con casos rotos, desvíos de precio y documentos ambiguos antes de pasar a producción.
 
-Construimos el flujo, lo probamos con casos reales y definimos qué pasa cuando algo falla. Una automatización útil no solo funciona en el camino feliz: también avisa, reintenta y deja rastro cuando algo se sale de lo previsto.
+### 3. Operación continua sin secuestro técnico
 
-### 3. Transferencia y soporte
+Entregamos el sistema documentado, con alertas activas y propiedad total de tus datos. Acompañamos la operación con soporte asíncrono (SLA 24 h hábiles) y evolución mensual controlada.
 
-Documentamos el flujo, explicamos cómo revisarlo y dejamos alertas para detectar problemas. La meta es que tu equipo pueda operar la automatización sin depender de nosotros para cada cambio menor.
+## Para quién SÍ y para quién NO
 
-## Lo que una automatización no arregla
+- **SÍ encaja si** diriges una empresa B2B de 15 a 150 empleados donde administración o compras dedica horas semanales a revisar PDFs, conciliar pedidos o mover datos entre sistemas.
+- **NO encaja si** buscas un experimento barato sin volumen real o quieres que una IA apruebe movimientos financieros sin control humano.
 
-Automatizar un proceso desordenado solo hace que el desorden ocurra más rápido. Por eso dedicamos tiempo al diagnóstico y preferimos decir que no a un flujo que no tiene sentido.
-
-Tampoco prometemos eliminar todos los errores ni reemplazar el criterio de tu equipo. La automatización reduce la carga operativa; las decisiones importantes siguen necesitando contexto y responsabilidad humana.
-
-## Señales de que es buen momento para empezar
-
-- Tu equipo dedica horas cada semana a tareas que siguen siempre los mismos pasos.
-- La información se copia manualmente entre dos o más herramientas.
-- Los errores aparecen por cansancio, no por falta de conocimiento.
-- Nadie sabe con certeza en qué estado está un proceso hasta que pregunta.
-- El volumen creció y la operación ya no cabe en el método anterior.
-
-Si te reconoces en alguna de estas señales, una conversación corta puede ayudarte a decidir por dónde empezar. No hace falta automatizar todo de una vez.
+Si quieres ver tu caso con números reales, solicita una **Auditoría de Cuellos de Botella Operativos (15 min)** y revisamos incluso un par de facturas anonimizadas de tu operación.

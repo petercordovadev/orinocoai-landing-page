@@ -3,7 +3,7 @@ export const site = {
   shortName: 'Orinoco AI',
   url: 'https://orinocoaisolutions.com',
   description:
-    'Automatización e IA aplicada a negocios. Diseñamos procesos, agentes e integraciones que reducen el trabajo manual y ordenan tu operación.',
+    'Automatización de operaciones B2B e IA aplicada para empresas de 15 a 150 empleados en España y LATAM. Respuesta WhatsApp <15 s, conciliación de facturas y reactivación CRM.',
   email: 'hola@orinocoaisolutions.com',
   founder: 'Peter Córdova',
   locale: 'es_ES',
@@ -11,16 +11,6 @@ export const site = {
   location: 'Ciudad Bolívar, Venezuela',
   serviceArea: ['Latinoamérica', 'España'],
   socials: [
-    {
-      name: 'Instagram',
-      handle: '@petercordovadev',
-      url: 'https://www.instagram.com/petercordovadev/',
-    },
-    {
-      name: 'Threads',
-      handle: '@petercordovadev',
-      url: 'https://www.threads.net/@petercordovadev',
-    },
     {
       name: 'X',
       handle: '@petercordovadev',

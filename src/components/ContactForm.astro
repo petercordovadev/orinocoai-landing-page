@@ -73,7 +73,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY?.trim() ?? ''
       required
       aria-describedby="error-message"
       class="w-full resize-y rounded-xl border border-river/30 bg-night/60 px-4 py-3 text-sm text-ink placeholder:text-muted/80 transition-colors focus:border-cyan focus:outline-none focus:ring-2 focus:ring-cyan/20"
-      placeholder="Cuéntame brevemente qué proceso, herramienta o tarea te está consumiendo tiempo."
+      placeholder="Indica el tamaño aproximado de tu equipo, qué herramientas usas hoy (ej. WhatsApp, CRM, ERP) y qué proceso manual te está frenando."
     ></textarea>
     <p id="error-message" data-error-for="message" class="mt-2 hidden text-xs text-amber"></p>
   </div>
@@ -120,7 +120,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY?.trim() ?? ''
     data-submit
     class="group mt-7 inline-flex w-full items-center justify-center gap-2 rounded-full bg-amber px-6 py-3.5 text-sm font-medium text-night transition-colors hover:bg-[#f2b65b] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
   >
-    <span data-submit-label>Enviar mensaje</span>
+    <span data-submit-label>Enviar contexto operativo</span>
     <svg class="h-4 w-4 transition-transform group-hover:translate-x-0.5" viewBox="0 0 16 16" fill="none" aria-hidden="true">
       <path d="M3 8h9.5M8.5 3.5 13 8l-4.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
     </svg>
@@ -410,7 +410,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY?.trim() ?? ''
       }
 
       dispatch({ type: 'SEND' });
-      const originalLabel = submitLabel?.textContent ?? 'Enviar mensaje';
+      const originalLabel = submitLabel?.textContent ?? 'Enviar contexto operativo';
       if (submitLabel) submitLabel.textContent = 'Enviando…';
 
       const controller = new AbortController();

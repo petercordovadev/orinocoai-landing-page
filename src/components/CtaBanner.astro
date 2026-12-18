@@ -10,8 +10,8 @@ interface Props {
 }
 
 const {
-  title = '¿Listo para que tu operación fluya?',
-  text = 'Solicita una auditoría de cuellos de botella operativos para revisar dónde se está yendo tu tiempo y qué conviene automatizar primero.',
+  title = 'Cada semana con procesos manuales te cuesta margen EBITDA.',
+  text = 'En 15 minutos cuantificamos el coste real de tu cuello de botella, ves el sistema en marcha y decides con números en la mano.',
   eyebrow = 'Siguiente paso',
 } = Astro.props;
 ---
@@ -34,7 +34,7 @@ const {
       <p class="mt-5 max-w-xl text-base leading-7 text-muted md:text-lg">{text}</p>
       <div class="mt-8 flex flex-wrap items-center gap-3">
         <Button href={cal.href} size="lg" class="text-center">
-          Solicitar auditoría de cuellos de botella operativos
+          Solicitar Auditoría de Cuellos de Botella Operativos (15 min)
         </Button>
         <Button href={`mailto:${site.email}`} variant="secondary" size="lg" showArrow={false}>
           Escríbenos

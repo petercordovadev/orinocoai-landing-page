@@ -28,37 +28,43 @@ const servicesJsonLd = {
 const steps = [
   {
     number: '01',
-    title: 'Diagnóstico',
-    text: 'Revisamos el proceso, las herramientas y los datos. Identificamos qué está frenando la operación y qué merece la pena resolver primero.',
+    title: 'Auditoría (15 min)',
+    text: 'Cuantificamos el coste de inacción de tu operación en EUR o USD y proyectamos tu payback antes de construir nada.',
   },
   {
     number: '02',
-    title: 'Implementación',
-    text: 'Construimos la automatización, el agente o la integración. Probamos con casos reales y dejamos el flujo documentado.',
+    title: 'Implementación (<14 días)',
+    text: 'Construimos el sistema sobre tus canales actuales, lo sometemos a pruebas de estrés y fijamos alertas y freno humano.',
   },
   {
     number: '03',
-    title: 'Soporte',
-    text: 'Acompañamos la puesta en marcha, revisamos el comportamiento y ajustamos lo necesario para que siga funcionando.',
+    title: 'Operación y soporte',
+    text: 'Acompañamos la salida a producción con soporte asíncrono (SLA 24 h hábiles), monitoreo y evolución mensual.',
   },
 ];
 ---
 
 <BaseLayout
-  title="Servicios de automatización e IA para negocios | Orinoco AI Solutions"
-  description="Automatización de procesos, agentes de IA e integraciones entre herramientas. Soluciones concretas para reducir trabajo manual y ordenar tu operación."
-  keywords={['servicios de automatización', 'agentes de IA', 'integraciones de herramientas', 'IA para negocios']}
+  title="Servicios de automatización B2B, WhatsApp y CRM | Orinoco AI Solutions"
+  description="Sistemas operativos con IA para COOs y CFOs en España y LATAM: respuesta comercial <15 s, auditoría de facturas y reactivación CRM con control humano."
+  keywords={[
+    'automatización de operaciones B2B',
+    'respuesta WhatsApp comercial',
+    'conciliación de facturas',
+    'reactivación CRM',
+    'cuellos de botella operativos',
+  ]}
   jsonLd={servicesJsonLd}
 >
   <PageHero
     eyebrow="Servicios"
-    title="Automatización e IA aplicada, sin humo."
-    description="Tres formas de resolver cuellos de botella reales. Empezamos por entender tu operación y elegimos la tecnología después, no al revés."
+    title="Sistemas operativos con IA diseñados para proteger tu margen."
+    description="Tres arquitecturas probadas en producción para eliminar cuellos de botella en ventas, finanzas y operaciones B2B. Despliegue en <14 días."
     breadcrumbs={[{ label: 'Inicio', href: '/' }, { label: 'Servicios' }]}
   >
     <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-      <Button href={cal.href} size="lg">Agenda una llamada</Button>
-      <Button href="/contacto/" variant="secondary" size="lg">Hablar del caso</Button>
+      <Button href={cal.href} size="lg">Solicitar Auditoría de Cuellos de Botella Operativos (15 min)</Button>
+      <Button href="#demos" variant="secondary" size="lg">Ver demos en vivo (58 s)</Button>
     </div>
   </PageHero>
 
@@ -71,11 +77,13 @@ const steps = [
   <section id="demos" class="border-t border-white/5 bg-night/45">
     <div class="container-page py-20 md:py-24">
       <div class="max-w-2xl">
-        <p class="eyebrow">Demostraciones funcionales</p>
-        <h2 class="mt-5 text-3xl font-semibold text-ink md:text-5xl">Tres flujos en entorno de pruebas.</h2>
+        <p class="eyebrow">Prueba tangible · Cero diapositivas</p>
+        <h2 class="mt-5 text-3xl font-semibold text-ink md:text-5xl">
+          58 segundos de operación real por cada arquitectura.
+        </h2>
         <p class="mt-5 text-base leading-7 text-muted">
-          Capturas reales de ejecución con datos ficticios y subtítulos integrados para que veas el recorrido
-          completo entre WhatsApp, CRM, documentos y alertas en Telegram.
+          Capturas reales de ejecución con subtítulos integrados para que veas el recorrido completo entre
+          WhatsApp, CRM, facturas y alertas ejecutivas en Telegram.
         </p>
       </div>
 
@@ -101,38 +109,38 @@ const steps = [
 
       <div class="mt-10 grid gap-4 md:grid-cols-3">
         <article class="rounded-2xl border border-white/8 bg-night/45 p-6">
-          <span class="font-display text-xs uppercase tracking-[0.16em] text-amber">Si falta tiempo</span>
-          <h3 class="mt-4 font-display text-xl font-semibold text-ink">Automatización de procesos</h3>
+          <span class="font-display text-xs uppercase tracking-[0.16em] text-amber">Si administración se ahoga en PDFs</span>
+          <h3 class="mt-4 font-display text-xl font-semibold text-ink">Automatización de operaciones</h3>
           <p class="mt-3 text-sm leading-6 text-muted">
-            Hay tareas repetitivas, seguimientos manuales o reportes que consumen horas. El proceso existe, pero
-            depende de que alguien se acuerde de ejecutarlo.
+            Facturas revisadas a ojo, sobrecostes que pasan desapercibidos y horas hombre quemadas copiando datos
+            entre documentos y ERP. Validación determinista con alerta al CFO.
           </p>
           <a href="/servicios/automatizacion-de-procesos/" class="mt-5 inline-flex text-sm font-medium text-cyan hover:underline">
-            Ver automatización
+            Ver automatización de operaciones
           </a>
         </article>
 
         <article class="rounded-2xl border border-white/8 bg-night/45 p-6">
-          <span class="font-display text-xs uppercase tracking-[0.16em] text-amber">Si falta atención</span>
-          <h3 class="mt-4 font-display text-xl font-semibold text-ink">Agentes de IA</h3>
+          <span class="font-display text-xs uppercase tracking-[0.16em] text-amber">Si pierdes leads por tardar</span>
+          <h3 class="mt-4 font-display text-xl font-semibold text-ink">Sistemas agénticos B2B</h3>
           <p class="mt-3 text-sm leading-6 text-muted">
-            Las mismas preguntas llegan una y otra vez, o el equipo pierde tiempo buscando información que ya
-            existe en documentos y conversaciones.
+            Prospectos en WhatsApp esperando horas por una respuesta o una cotización. Respuesta y cualificación
+            en &lt;15 s, propuesta en PDF y escalado inmediato a tu equipo comercial.
           </p>
           <a href="/servicios/chatbots-y-agentes-de-ia/" class="mt-5 inline-flex text-sm font-medium text-cyan hover:underline">
-            Ver agentes de IA
+            Ver sistemas agénticos B2B
           </a>
         </article>
 
         <article class="rounded-2xl border border-white/8 bg-night/45 p-6">
-          <span class="font-display text-xs uppercase tracking-[0.16em] text-amber">Si faltan datos</span>
-          <h3 class="mt-4 font-display text-xl font-semibold text-ink">Integraciones</h3>
+          <span class="font-display text-xs uppercase tracking-[0.16em] text-amber">Si el CRM tiene presupuestos muertos</span>
+          <h3 class="mt-4 font-display text-xl font-semibold text-ink">Conexión de sistemas y CRM</h3>
           <p class="mt-3 text-sm leading-6 text-muted">
-            La información se copia a mano entre herramientas o cada área trabaja con una versión distinta de la
-            verdad. El problema no es la IA: es la conexión.
+            Oportunidades cotizadas que nadie vuelve a tocar y datos partidos entre áreas. Fuente única de verdad
+            y reactivación automática con freno humano al instante.
           </p>
           <a href="/servicios/integraciones-entre-herramientas/" class="mt-5 inline-flex text-sm font-medium text-cyan hover:underline">
-            Ver integraciones
+            Ver conexión de sistemas y CRM
           </a>
         </article>
       </div>
@@ -164,7 +172,7 @@ const steps = [
 
   <CtaBanner
     eyebrow="Siguiente paso"
-    title="No necesitas saber qué herramienta pedir."
-    text="Cuéntanos qué está frenando tu operación. En la primera conversación revisamos el caso y te decimos si tiene sentido automatizarlo, con qué enfoque y qué haría falta."
+    title="No necesitas elegir la arquitectura antes de ver tus números."
+    text="En 15 minutos cuantificamos qué cuello de botella te cuesta más margen EBITDA hoy y proyectamos tu payback real en EUR o USD."
   />
 </BaseLayout>
