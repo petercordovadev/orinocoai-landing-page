@@ -31,7 +31,29 @@ export default defineConfig({
   integrations: [
     mdx(),
     sitemap({
-      filter: (page) => !page.includes('/gracias') && !page.includes('/404'),
+      filter: (page) =>
+        !page.includes('/gracias') && !page.includes('/404') && !page.includes('/api/'),
+      serialize(item) {
+        const lastmod = new Date().toISOString();
+        const pathname = new URL(item.url).pathname;
+
+        if (pathname === '/') {
+          return { ...item, lastmod, changefreq: 'weekly', priority: 1.0 };
+        }
+        if (pathname === '/servicios/' || pathname.startsWith('/servicios/')) {
+          return { ...item, lastmod, changefreq: 'weekly', priority: 0.9 };
+        }
+        if (pathname === '/contacto/' || pathname === '/sobre-orinoco/') {
+          return { ...item, lastmod, changefreq: 'monthly', priority: 0.8 };
+        }
+        if (pathname === '/blog/' || pathname.startsWith('/blog/')) {
+          return { ...item, lastmod, changefreq: 'monthly', priority: 0.7 };
+        }
+        if (pathname === '/privacidad/' || pathname === '/terminos/') {
+          return { ...item, lastmod, changefreq: 'yearly', priority: 0.3 };
+        }
+        return { ...item, lastmod, changefreq: 'monthly', priority: 0.6 };
+      },
     }),
   ],
   vite: {

@@ -27,14 +27,59 @@ export function organizationSchema() {
     founder: {
       '@type': 'Person',
       name: site.founder,
+      jobTitle: 'Fundador y Arquitecto de Automatización e IA',
+      url: absoluteUrl('/sobre-orinoco/'),
+      sameAs: site.socials.map((social) => social.url),
     },
     contactPoint: {
       '@type': 'ContactPoint',
-      contactType: 'customer support',
+      contactType: 'sales',
       email: site.email,
       availableLanguage: ['es'],
+      areaServed: site.serviceArea,
     },
-    areaServed: site.serviceArea,
+    areaServed: site.serviceArea.map((area) => ({
+      '@type': 'Place',
+      name: area,
+    })),
+    knowsAbout: [
+      'Automatización de operaciones B2B',
+      'n8n self-hosted',
+      'Agentes de IA para WhatsApp y CRM',
+      'Conciliación automatizada de facturas y ERP',
+      'Reactivación de pipeline CRM',
+      'Ingeniería de procesos con control humano',
+    ],
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'Sistemas Operativos con IA — Orinoco AI Solutions',
+      itemListElement: [
+        {
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: 'Agente Comercial y Soporte 24/7 (WhatsApp + CRM + PDF)',
+            url: absoluteUrl('/servicios/chatbots-y-agentes-de-ia/'),
+          },
+        },
+        {
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: 'Operador Documental y Conciliación de Facturas → ERP',
+            url: absoluteUrl('/servicios/automatizacion-de-procesos/'),
+          },
+        },
+        {
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: 'Motor de Reactivación de Pipeline y Conexión de Sistemas CRM',
+            url: absoluteUrl('/servicios/integraciones-entre-herramientas/'),
+          },
+        },
+      ],
+    },
     sameAs: socialLinks.map((social) => social.url),
   };
 }
@@ -92,10 +137,24 @@ export function serviceSchema(input: {
     name: input.name,
     description: input.description,
     serviceType: input.name,
+    category: 'Automatización de operaciones B2B e IA aplicada',
     url: absoluteUrl(input.url),
     ...(input.image ? { image: absoluteUrl(input.image) } : {}),
     provider: { '@id': organizationId },
-    areaServed: site.serviceArea,
+    areaServed: site.serviceArea.map((area) => ({
+      '@type': 'Place',
+      name: area,
+    })),
+    audience: {
+      '@type': 'BusinessAudience',
+      audienceType: 'Empresas B2B de 15 a 150 empleados (COOs, CFOs y CEOs)',
+    },
+    offers: {
+      '@type': 'Offer',
+      url: absoluteUrl('/contacto/'),
+      availability: 'https://schema.org/InStock',
+      eligibleRegion: site.serviceArea,
+    },
     availableLanguage: 'es',
   };
 }

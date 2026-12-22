@@ -8,7 +8,7 @@ import { demoVideos } from '../../data/demos';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { cal } from '../../lib/cal';
 import { getServices } from '../../lib/content';
-import { absoluteUrl } from '../../lib/jsonld';
+import { absoluteUrl, serviceSchema } from '../../lib/jsonld';
 
 const services = await getServices();
 const [featuredDemo, ...secondaryDemos] = demoVideos;
@@ -22,6 +22,12 @@ const servicesJsonLd = {
     position: index + 1,
     name: service.data.title,
     url: absoluteUrl(`/servicios/${service.id}/`),
+    item: serviceSchema({
+      name: service.data.title,
+      description: service.data.description,
+      url: `/servicios/${service.id}/`,
+      image: service.data.image.src,
+    }),
   })),
 };
 
