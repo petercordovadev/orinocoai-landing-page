@@ -68,15 +68,31 @@ const steps = [
     description="Tres arquitecturas probadas en producción para eliminar cuellos de botella en ventas, finanzas y operaciones B2B. Despliegue en <14 días."
     breadcrumbs={[{ label: 'Inicio', href: '/' }, { label: 'Servicios' }]}
   >
-    <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-      <Button href={cal.href} size="lg">Solicitar Auditoría de Cuellos de Botella Operativos (15 min)</Button>
-      <Button href="#demos" variant="secondary" size="lg">Ver demos en vivo (58 s)</Button>
+    <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+      <Button href={cal.href} size="lg" class="whitespace-nowrap">Solicitar auditoría operativa (15 min)</Button>
+      <Button href="#demos" variant="secondary" size="lg" class="whitespace-nowrap">Ver demos en vivo (58 s)</Button>
     </div>
   </PageHero>
 
   <section class="container-page py-16 md:py-24">
     <div class="grid gap-5 md:grid-cols-3">
       {services.map((service, index) => <ServiceCard service={service} priority={index === 0} headingLevel={2} />)}
+    </div>
+
+    <div class="card mt-8 flex flex-col gap-4 p-6 md:flex-row md:items-center md:justify-between md:p-7">
+      <div>
+        <p class="font-display text-xs uppercase tracking-[0.16em] text-amber">Infraestructura soberana</p>
+        <h2 class="mt-2 font-display text-xl font-semibold text-ink">
+          ¿Buscas una agencia especializada en n8n 3.0 self-hosted?
+        </h2>
+        <p class="mt-1.5 text-sm leading-6 text-muted">
+          Compara costes frente a Make/Zapier, conoce el protocolo Modo Sombra (48 h / 20 casos) y revisa cómo
+          desplegamos en Docker sin peajes por ejecución.
+        </p>
+      </div>
+      <Button href="/agencia-automatizacion-n8n/" variant="secondary" size="md" class="whitespace-nowrap">
+        Ver arquitectura n8n
+      </Button>
     </div>
   </section>
 

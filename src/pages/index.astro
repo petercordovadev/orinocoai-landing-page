@@ -104,9 +104,16 @@ const steps = [
   jsonLd={homeJsonLd}
 >
   <section class="relative overflow-hidden">
-    <div class="container-page grid items-center gap-12 pb-16 pt-12 md:gap-16 md:pb-24 md:pt-20 lg:grid-cols-[1.08fr_0.92fr]">
+    <div class="bg-orinoco-grid pointer-events-none absolute inset-0" aria-hidden="true"></div>
+    <div class="container-page relative grid items-center gap-12 pb-16 pt-12 md:gap-16 md:pb-24 md:pt-20 lg:grid-cols-[1.08fr_0.92fr]">
       <div>
-        <p class="eyebrow">Automatización de operaciones B2B · Empresas de 15 a 150 empleados (España y LATAM)</p>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <span class="status-pill">
+            <span class="h-1.5 w-1.5 rounded-full bg-amber" aria-hidden="true"></span>
+            Modo Sombra 48 h · 20 casos reales
+          </span>
+          <span class="text-xs font-medium text-muted">Empresas B2B · 15–150 personas</span>
+        </div>
         <h1 class="mt-6 max-w-3xl text-5xl font-semibold leading-[1.02] text-ink sm:text-6xl lg:text-7xl">
           Tu equipo no es lento. Está atrapado en procesos que te cuestan <span class="text-cyan">margen EBITDA</span>.
         </h1>
@@ -116,10 +123,10 @@ const steps = [
           humano.
         </p>
         <div class="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-          <Button href={cal.href} size="lg" class="text-center">
-            Solicitar Auditoría de Cuellos de Botella Operativos (15 min)
+          <Button href={cal.href} size="lg" class="whitespace-nowrap text-center">
+            Solicitar auditoría operativa (15 min)
           </Button>
-          <Button href="#demos" variant="secondary" size="lg">Ver demos en vivo (58 s)</Button>
+          <Button href="#demos" variant="secondary" size="lg" class="whitespace-nowrap">Ver demos en vivo (58 s)</Button>
         </div>
         <p class="mt-6 flex items-center gap-2 text-xs text-muted/85">
           <span class="h-1.5 w-1.5 rounded-full bg-river" aria-hidden="true"></span>

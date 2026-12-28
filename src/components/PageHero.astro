@@ -17,8 +17,35 @@ interface Props {
 const { eyebrow, title, description, breadcrumbs = [], align = 'left' } = Astro.props;
 ---
 
-<section class="border-b border-white/5">
-  <div class="container-page pb-14 pt-10 md:pb-20 md:pt-14">
+<section class="relative overflow-hidden border-b border-river/20">
+  <div class="bg-orinoco-grid pointer-events-none absolute inset-0" aria-hidden="true"></div>
+  <svg
+    class="pointer-events-none absolute -right-24 top-0 h-full w-[38rem] opacity-40"
+    viewBox="0 0 600 420"
+    fill="none"
+    aria-hidden="true"
+  >
+    <path
+      d="M-40 310C120 250 180 350 320 280s190-55 340-175"
+      stroke="#1E7F6B"
+      stroke-opacity="0.55"
+      stroke-width="2"
+    />
+    <path
+      d="M-40 345C120 285 180 385 320 315s190-55 340-175"
+      stroke="#4FB3C8"
+      stroke-opacity="0.35"
+      stroke-width="1.5"
+    />
+    <path
+      d="M-40 380C120 320 180 420 320 350s190-55 340-175"
+      stroke="#E8A33D"
+      stroke-opacity="0.25"
+      stroke-width="1.25"
+    />
+  </svg>
+
+  <div class="container-page relative pb-14 pt-10 md:pb-20 md:pt-14">
     {breadcrumbs.length > 0 && <Breadcrumbs items={breadcrumbs} />}
     <div class:list={['mt-10 max-w-3xl', align === 'center' && 'mx-auto text-center']}>
       {eyebrow && <p class="eyebrow">{eyebrow}</p>}

@@ -63,9 +63,9 @@ const jsonLd = [
       { label: service.data.shortTitle },
     ]}
   >
-    <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-      <Button href={cal.href} size="lg">Solicitar Auditoría de Cuellos de Botella Operativos (15 min)</Button>
-      <Button href="/contacto/" variant="secondary" size="lg">Escribir contexto</Button>
+    <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+      <Button href={cal.href} size="lg" class="whitespace-nowrap">Solicitar auditoría operativa (15 min)</Button>
+      <Button href="/contacto/" variant="secondary" size="lg" class="whitespace-nowrap">Escribir contexto</Button>
     </div>
   </PageHero>
 
@@ -135,7 +135,7 @@ const jsonLd = [
               tu operación.
             </p>
             <Button href={cal.href} size="md" class="mt-5 w-full text-center">
-              Solicitar Auditoría de Cuellos de Botella Operativos (15 min)
+              Solicitar auditoría (15 min)
             </Button>
           </div>
         </div>

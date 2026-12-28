@@ -31,8 +31,9 @@
     overflow-x: clip;
     background-color: var(--color-night);
     background-image:
-      radial-gradient(ellipse 80% 50% at 50% -10%, color-mix(in srgb, #1e7f6b 18%, transparent), transparent),
-      radial-gradient(ellipse 40% 30% at 100% 10%, color-mix(in srgb, #4fb3c8 7%, transparent), transparent);
+      radial-gradient(ellipse 75% 48% at 50% -12%, color-mix(in srgb, #1e7f6b 22%, transparent), transparent),
+      radial-gradient(ellipse 42% 32% at 96% 8%, color-mix(in srgb, #4fb3c8 9%, transparent), transparent),
+      radial-gradient(ellipse 35% 28% at 4% 26%, color-mix(in srgb, #e8a33d 5%, transparent), transparent);
     background-repeat: no-repeat;
     color: var(--color-ink);
     font-family: var(--font-sans);
@@ -121,23 +122,82 @@
     content: "";
   }
 
+  .bg-orinoco-grid {
+    background-image:
+      linear-gradient(to right, color-mix(in srgb, var(--color-cyan) 7%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in srgb, var(--color-cyan) 7%, transparent) 1px, transparent 1px);
+    background-size: 3.5rem 3.5rem;
+    mask-image: radial-gradient(ellipse 85% 75% at 50% 20%, #000 35%, transparent 100%);
+  }
+
   .card {
-    border: 1px solid color-mix(in srgb, var(--color-river) 24%, transparent);
-    border-radius: 1rem;
-    background-color: color-mix(in srgb, var(--color-surface) 82%, transparent);
+    border: 1px solid color-mix(in srgb, var(--color-river) 30%, transparent);
+    border-radius: 1.15rem;
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--color-surface) 90%, transparent) 0%,
+      color-mix(in srgb, var(--color-night) 82%, transparent) 100%
+    );
+    box-shadow: inset 0 1px 0 color-mix(in srgb, var(--color-ink) 7%, transparent);
   }
 
   .card-interactive {
     transition:
       border-color 180ms ease,
-      background-color 180ms ease,
+      box-shadow 180ms ease,
       transform 180ms ease;
   }
 
   .card-interactive:hover {
-    border-color: color-mix(in srgb, var(--color-cyan) 45%, transparent);
-    background-color: var(--color-surface);
+    border-color: color-mix(in srgb, var(--color-cyan) 50%, transparent);
+    box-shadow:
+      inset 0 1px 0 color-mix(in srgb, var(--color-cyan) 18%, transparent),
+      0 18px 40px -28px color-mix(in srgb, var(--color-cyan) 45%, transparent);
     transform: translateY(-2px);
+  }
+
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border: 1px solid color-mix(in srgb, var(--color-river) 42%, transparent);
+    border-radius: 9999px;
+    background-color: color-mix(in srgb, var(--color-surface) 75%, transparent);
+    padding: 0.35rem 0.85rem;
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: var(--color-ink);
+  }
+
+  .table-orinoco {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+  }
+
+  .table-orinoco th {
+    border-bottom: 1px solid color-mix(in srgb, var(--color-river) 45%, transparent);
+    padding: 0.9rem 1rem;
+    text-align: left;
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-cyan);
+  }
+
+  .table-orinoco td {
+    border-bottom: 1px solid color-mix(in srgb, var(--color-ink) 7%, transparent);
+    padding: 0.95rem 1rem;
+    vertical-align: top;
+    color: var(--color-muted);
+  }
+
+  .table-orinoco tr:last-child td {
+    border-bottom: 0;
   }
 
   .link-inline {

@@ -40,7 +40,11 @@ export default defineConfig({
         if (pathname === '/') {
           return { ...item, lastmod, changefreq: 'weekly', priority: 1.0 };
         }
-        if (pathname === '/servicios/' || pathname.startsWith('/servicios/')) {
+        if (
+          pathname === '/servicios/' ||
+          pathname.startsWith('/servicios/') ||
+          pathname === '/agencia-automatizacion-n8n/'
+        ) {
           return { ...item, lastmod, changefreq: 'weekly', priority: 0.9 };
         }
         if (pathname === '/contacto/' || pathname === '/sobre-orinoco/') {

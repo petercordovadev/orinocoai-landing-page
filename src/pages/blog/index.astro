@@ -21,18 +21,10 @@ const [featured, ...rest] = posts;
     description="Artículos sobre automatización, IA aplicada e integraciones, escritos para decidir mejor, no para repetir titulares."
     breadcrumbs={[{ label: 'Inicio', href: '/' }, { label: 'Blog' }]}
   >
-    <div class="mt-8 flex flex-wrap items-center gap-3">
-      <a
-        href="/rss.xml"
-        class="inline-flex items-center gap-2 rounded-full border border-cyan/40 px-4 py-2 text-sm text-ink transition-colors hover:border-cyan hover:bg-cyan/5"
-      >
-        <svg class="h-4 w-4 text-cyan" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-          <circle cx="5" cy="15" r="1.5" fill="currentColor" />
-          <path d="M4 10a6 6 0 0 1 6 6M4 5a11 11 0 0 1 11 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
-        </svg>
-        Suscribirse por RSS
-      </a>
-      <span class="text-xs text-muted">{posts.length} artículos publicados</span>
+    <div class="mt-6 flex flex-wrap items-center gap-3">
+      <span class="rounded-full border border-river/30 bg-surface/50 px-3.5 py-1.5 text-xs text-muted">
+        {posts.length} {posts.length === 1 ? 'artículo publicado' : 'artículos publicados'}
+      </span>
     </div>
   </PageHero>
 

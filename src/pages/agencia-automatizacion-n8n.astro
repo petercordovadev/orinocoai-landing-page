@@ -1,0 +1,295 @@
+---
+import Button from '../components/Button.astro';
+import CtaBanner from '../components/CtaBanner.astro';
+import Faq from '../components/Faq.astro';
+import PageHero from '../components/PageHero.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { cal } from '../lib/cal';
+import { breadcrumbSchema, faqSchema, serviceSchema } from '../lib/jsonld';
+
+const comparisonRows = [
+  {
+    criterion: 'Coste a 50.000+ ejecuciones/mes',
+    n8n: 'Coste plano en servidor propio (sin peaje por tarea ni sorpresas al escalar).',
+    makeZapier: 'Facturación variable por operación/tarea que se dispara al crecer tu volumen.',
+  },
+  {
+    criterion: 'Soberanía de datos y RGPD',
+    n8n: '100 % en infraestructura aislada bajo tu control (Docker + cifrado + Zero Trust).',
+    makeZapier: 'Datos de clientes, facturas y WhatsApp pasan por servidores cloud de terceros.',
+  },
+  {
+    criterion: 'Propiedad del activo',
+    n8n: 'Flujos exportables, documentados y auditables sin vendor lock-in.',
+    makeZapier: 'Dependencia total de la suscripción y límites de la plataforma SaaS.',
+  },
+  {
+    criterion: 'Arquitecturas multi-agente e IA',
+    n8n: 'Lógica determinista + memoria propia + control de gasto por modelo (OpenAI/Claude/Gemini).',
+    makeZapier: 'Flujos lineales rígidos y costosos para ciclos con memoria o validación de errores.',
+  },
+];
+
+const architectures = [
+  {
+    tag: 'MVP 1 · Ventas y Soporte',
+    title: 'Agente Comercial 24/7 (WhatsApp + CRM + PDF)',
+    metric: 'FRT <15 s · +25–40 % agendamientos',
+    text: 'Responde texto y voz en WhatsApp, consulta tarifas reales en base de datos, cualifica al prospecto, actualiza el CRM y genera presupuestos en PDF al instante.',
+    href: '/servicios/chatbots-y-agentes-de-ia/',
+  },
+  {
+    tag: 'MVP 2 · Administración y Finanzas',
+    title: 'Operador Documental y Conciliación (Facturas → ERP)',
+    metric: '85 % menos carga manual · tolerancia 2 %',
+    text: 'Extrae datos estructurados de facturas y albaranes PDF, cruza importes contra órdenes de compra y dispara alerta ejecutiva por WhatsApp/Telegram ante cualquier sobrecoste.',
+    href: '/servicios/automatizacion-de-procesos/',
+  },
+  {
+    tag: 'MVP 3 · Pipeline Comercial',
+    title: 'Motor de Reactivación de Presupuestos CRM',
+    metric: 'Recupera 10–18 % de propuestas dormidas',
+    text: 'Detecta oportunidades sin respuesta tras 7 días, redacta seguimientos breves (<45 palabras) con bloqueo anti-spam y avisa al comercial solo cuando el cliente contesta.',
+    href: '/servicios/integraciones-entre-herramientas/',
+  },
+];
+
+const faqs = [
+  {
+    question: '¿Por qué implementar n8n self-hosted en lugar de usar Make o Zapier?',
+    answer:
+      'En empresas B2B de 15 a 150 empleados, Make y Zapier penalizan el crecimiento cobrando por cada operación. Con n8n self-hosted en Docker pagas una infraestructura plana, mantienes la soberanía de tus datos (RGPD) y puedes combinar IA con validación determinista sin límites artificiales.',
+  },
+  {
+    question: '¿Cuánto tarda el despliegue de una automatización en n8n?',
+    answer:
+      'Nuestro primer sistema productivo entra en marcha en menos de 14 días. Incluye aprovisionamiento en servidor aislado, integración con tu WhatsApp/CRM/ERP actual y validación en Modo Sombra durante 48 horas sobre 20 casos reales.',
+  },
+  {
+    question: '¿Qué es la Garantía Condicional en Modo Sombra (48 h / 20 casos)?',
+    answer:
+      'Antes de activar el sistema de cara a clientes o proveedores, lo corremos en paralelo durante 48 horas evaluando 20 casos reales (12 normales, 5 límite/ruidosos y 3 adversos). Solo pasa a producción si cumple el 100 % de las reglas duras de seguridad/datos y ≥90 % de calidad operativa.',
+  },
+  {
+    question: '¿También auditan o migran automatizaciones antiguas a n8n 3.0 en Docker?',
+    answer:
+      'Sí. Con el fin de soporte de la línea 1.x y el estándar Docker obligatorio de n8n 3.0, auditamos flujos existentes, blindamos credenciales/políticas de seguridad y migramos operaciones críticas sin detener tu negocio.',
+  },
+  {
+    question: '¿Cuál es el retorno de inversión (Payback) habitual?',
+    answer:
+      'Operamos bajo Precio Único Global en USD y EUR. En España, liberar 1 FTE (2.400 €/mes coste empresa) amortiza la implementación en ~1,9 meses. En Latinoamérica, liberar 1,5 FTE amortiza la inversión en ~3,6 meses. Lo calculamos con tus números exactos en la auditoría de 15 minutos.',
+  },
+];
+
+const jsonLd = [
+  serviceSchema({
+    name: 'Agencia de Automatización con n8n Self-Hosted para Empresas B2B',
+    description:
+      'Implementación, auditoría y operación continua de sistemas agénticos en n8n 3.0 self-hosted (Docker) para empresas B2B de 15 a 150 empleados en España y Latinoamérica.',
+    url: '/agencia-automatizacion-n8n/',
+  }),
+  breadcrumbSchema([
+    { name: 'Inicio', url: '/' },
+    { name: 'Servicios', url: '/servicios/' },
+    { name: 'Agencia de Automatización n8n', url: '/agencia-automatizacion-n8n/' },
+  ]),
+  faqSchema(faqs),
+];
+---
+
+<BaseLayout
+  title="Agencia de Automatización n8n Self-Hosted B2B | Orinoco AI Solutions"
+  description="Implementación de n8n 3.0 self-hosted en Docker para empresas B2B (15–150 empleados) en España y LATAM. Coste plano, despliegue <14 días y validación Modo Sombra 48 h."
+  keywords={[
+    'agencia automatización n8n',
+    'implementación n8n self-hosted empresas',
+    'consultora n8n España LATAM',
+    'migración n8n 3.0 Docker',
+    'automatización operaciones B2B n8n',
+  ]}
+  jsonLd={jsonLd}
+>
+  <PageHero
+    eyebrow="Agencia de Automatización n8n · Infraestructura Soberana"
+    title="Automatización B2B con n8n self-hosted: coste plano, datos tuyos y despliegue en <14 días."
+    description="Diseñamos, desplegamos y operamos sistemas agénticos sobre n8n 3.0 en Docker para empresas de 15 a 150 empleados en España y Latinoamérica. Sin peajes por tarea ni cajas negras."
+    breadcrumbs={[
+      { label: 'Inicio', href: '/' },
+      { label: 'Servicios', href: '/servicios/' },
+      { label: 'Agencia n8n' },
+    ]}
+  >
+    <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+      <Button href={cal.href} size="lg" class="whitespace-nowrap">
+        Solicitar auditoría operativa (15 min)
+      </Button>
+      <Button href="#comparativa" variant="secondary" size="lg" class="whitespace-nowrap">
+        Ver comparativa n8n vs. Make/Zapier
+      </Button>
+    </div>
+
+    <div class="mt-10 grid gap-3 sm:grid-cols-3">
+      <div class="card p-4">
+        <p class="font-display text-xs uppercase tracking-[0.14em] text-cyan">Infraestructura</p>
+        <p class="mt-1.5 font-display text-lg font-semibold text-ink">n8n 3.0 en Docker</p>
+        <p class="mt-1 text-xs leading-5 text-muted">Coste plano sin cobro por ejecución.</p>
+      </div>
+      <div class="card p-4">
+        <p class="font-display text-xs uppercase tracking-[0.14em] text-cyan">Garantía de QA</p>
+        <p class="mt-1.5 font-display text-lg font-semibold text-ink">Modo Sombra 48 h</p>
+        <p class="mt-1 text-xs leading-5 text-muted">20 casos reales antes de tocar producción.</p>
+      </div>
+      <div class="card p-4">
+        <p class="font-display text-xs uppercase tracking-[0.14em] text-cyan">Retorno proyectado</p>
+        <p class="mt-1.5 font-display text-lg font-semibold text-ink">Payback 1,9–3,6 m</p>
+        <p class="mt-1 text-xs leading-5 text-muted">España (~1,9 m) · LATAM (~3,6 m).</p>
+      </div>
+    </div>
+  </PageHero>
+
+  <section class="container-page py-16 md:py-24">
+    <div class="grid gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-start lg:gap-16">
+      <div>
+        <p class="eyebrow">Criterio de ingeniería</p>
+        <h2 class="mt-5 text-3xl font-semibold text-ink md:text-4xl">
+          Por qué una agencia especializada en n8n self-hosted protege mejor tu margen EBITDA.
+        </h2>
+        <p class="mt-5 text-base leading-7 text-muted">
+          Orinoco AI Solutions implementa <strong>n8n self-hosted en entornos Docker aislados</strong> para empresas
+          B2B que ya superaron la fase de experimentos. En lugar de conectar nodos frágiles que se rompen un lunes por
+          la mañana, separamos lo que hace la IA (contexto y redacción) de lo que ejecuta la lógica determinista
+          (tarifas, cálculos contables y reglas de aprobación).
+        </p>
+        <p class="mt-4 text-base leading-7 text-muted">
+          Además, si tu empresa ya montó flujos en versiones anteriores de n8n (línea 1.x sin soporte oficial) o en
+          plataformas que hoy devoran tu presupuesto mensual, ejecutamos <strong>auditoría, blindaje de seguridad y
+          migración controlada a n8n 3.0</strong> sin detener tu operación comercial.
+        </p>
+      </div>
+
+      <div class="card p-6 md:p-8">
+        <p class="font-display text-xs uppercase tracking-[0.16em] text-amber">
+          Protocolo Modo Sombra (48 h · Matriz 12–5–3)
+        </p>
+        <h3 class="mt-3 font-display text-2xl font-semibold text-ink">
+          Cero confianza ciega: validamos 20 casos reales antes de activar.
+        </h3>
+        <p class="mt-3 text-sm leading-6 text-muted">
+          Ningún sistema sale a producción sin superar una batería binaria (PASS/FAIL) en entorno aislado:
+        </p>
+        <ul class="mt-5 space-y-3 text-sm text-muted">
+          <li class="flex gap-3">
+            <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-cyan" aria-hidden="true"></span>
+            <span><strong class="text-ink">12 casos normales (60 %):</strong> consultas habituales, facturas estándar y seguimiento real de oportunidades.</span>
+          </li>
+          <li class="flex gap-3">
+            <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-cyan" aria-hidden="true"></span>
+            <span><strong class="text-ink">5 casos límite (25 %):</strong> audios con ruido, mensajes partidos en varias burbujas o PDFs mal escaneados.</span>
+          </li>
+          <li class="flex gap-3">
+            <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-amber" aria-hidden="true"></span>
+            <span><strong class="text-ink">3 casos adversos (15 %):</strong> intentos de manipulación, productos inexistentes o sobrecostes &gt;2 % que deben bloquearse y escalar a humano.</span>
+          </li>
+        </ul>
+        <p class="mt-5 border-t border-white/10 pt-4 text-xs leading-5 text-muted/90">
+          Umbral Go/No-Go: <strong>100 % en seguridad y exactitud de datos</strong> + ≥90 % en calidad operativa. Si no
+          pasa, ajustamos sin coste adicional hasta cumplir los criterios del kickoff.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="comparativa" class="border-y border-white/5 bg-surface/30">
+    <div class="container-page py-16 md:py-24">
+      <div class="max-w-2xl">
+        <p class="eyebrow">Comparativa financiera y operativa</p>
+        <h2 class="mt-5 text-3xl font-semibold text-ink md:text-5xl">
+          n8n Self-Hosted vs. Make y Zapier en operaciones B2B reales.
+        </h2>
+        <p class="mt-4 text-base leading-7 text-muted">
+          Make y Zapier son útiles para prototipos iniciales. Cuando procesas miles de mensajes de WhatsApp, facturas y
+          actualizaciones de CRM cada mes, el modelo de cobro por operación castiga tu crecimiento.
+        </p>
+      </div>
+
+      <div class="card mt-10 overflow-x-auto p-2 md:p-4">
+        <table class="table-orinoco min-w-[640px]">
+          <thead>
+            <tr>
+              <th scope="col">Criterio directivo</th>
+              <th scope="col">n8n Self-Hosted (Orinoco AI)</th>
+              <th scope="col">Make / Zapier (SaaS por tarea)</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              comparisonRows.map((row) => (
+                <tr>
+                  <td class="font-display font-medium text-ink">{row.criterion}</td>
+                  <td class="text-ink/90">{row.n8n}</td>
+                  <td>{row.makeZapier}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="container-page py-16 md:py-24">
+    <div class="max-w-2xl">
+      <p class="eyebrow">Sistemas productizados</p>
+      <h2 class="mt-5 text-3xl font-semibold text-ink md:text-5xl">
+        Tres arquitecturas listas para desplegar sobre n8n en &lt;14 días.
+      </h2>
+      <p class="mt-4 text-base leading-7 text-muted">
+        No improvisamos desde cero con tu presupuesto. Adaptamos arquitecturas probadas a tus reglas de negocio, tu CRM
+        y tus canales actuales.
+      </p>
+    </div>
+
+    <div class="mt-10 grid gap-5 md:grid-cols-3">
+      {
+        architectures.map((item) => (
+          <article class="card card-interactive flex flex-col justify-between p-6">
+            <div>
+              <span class="font-display text-xs uppercase tracking-[0.15em] text-amber">{item.tag}</span>
+              <h3 class="mt-3 font-display text-xl font-semibold text-ink">{item.title}</h3>
+              <p class="mt-2 font-display text-xs font-medium text-cyan">{item.metric}</p>
+              <p class="mt-3 text-sm leading-6 text-muted">{item.text}</p>
+            </div>
+            <a href={item.href} class="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-cyan hover:underline">
+              Ver arquitectura y demo
+              <span aria-hidden="true">→</span>
+            </a>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="border-y border-white/5 bg-surface/35">
+    <div class="container-page py-16 md:py-24">
+      <div class="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+        <div>
+          <p class="eyebrow">Preguntas frecuentes</p>
+          <h2 class="mt-5 text-3xl font-semibold text-ink md:text-4xl">
+            Dudas habituales sobre implementar n8n en tu empresa.
+          </h2>
+          <p class="mt-4 text-sm leading-7 text-muted">
+            Respuestas claras sobre costes, seguridad, migración a n8n 3.0 y tiempos reales de despliegue.
+          </p>
+        </div>
+        <Faq items={faqs} />
+      </div>
+    </div>
+  </section>
+
+  <CtaBanner
+    eyebrow="Auditoría operativa · 15 minutos"
+    title="Antes de automatizar, cuantifiquemos cuánto margen estás perdiendo hoy."
+    text="Revisamos tu operación actual, proyectamos tu payback real en EUR o USD con n8n self-hosted y confirmamos si conviene desplegar en <14 días."
+  />
+</BaseLayout>

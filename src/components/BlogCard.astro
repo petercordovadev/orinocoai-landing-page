@@ -14,8 +14,12 @@ const Heading = headingLevel === 2 ? 'h2' : 'h3';
 const postUrl = `/blog/${post.id}/`;
 ---
 
-<article class:list={['card card-interactive group overflow-hidden', featured && 'md:grid md:grid-cols-2']}>
-  <a href={postUrl} class="flex h-full flex-col" aria-label={`Leer artículo: ${post.data.title}`}>
+<article class="card card-interactive group overflow-hidden">
+  <a
+    href={postUrl}
+    class:list={['h-full', featured ? 'grid md:grid-cols-2' : 'flex flex-col']}
+    aria-label={`Leer artículo: ${post.data.title}`}
+  >
     <div class:list={['relative overflow-hidden border-b border-white/5', featured && 'md:border-b-0 md:border-r']}>
       <Image
         src={post.data.image}
@@ -26,7 +30,7 @@ const postUrl = `/blog/${post.id}/`;
         loading={featured ? 'eager' : 'lazy'}
         class:list={[
           'w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]',
-          featured ? 'h-56 md:h-full' : 'h-44',
+          featured ? 'h-56 md:h-full md:min-h-[20rem]' : 'h-44',
         ]}
       />
     </div>
