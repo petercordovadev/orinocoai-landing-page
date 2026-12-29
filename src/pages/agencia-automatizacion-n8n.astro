@@ -32,21 +32,21 @@ const comparisonRows = [
 
 const architectures = [
   {
-    tag: 'MVP 1 · Ventas y Soporte',
+    tag: 'Ventas y Soporte',
     title: 'Agente Comercial 24/7 (WhatsApp + CRM + PDF)',
     metric: 'FRT <15 s · +25–40 % agendamientos',
     text: 'Responde texto y voz en WhatsApp, consulta tarifas reales en base de datos, cualifica al prospecto, actualiza el CRM y genera presupuestos en PDF al instante.',
     href: '/servicios/chatbots-y-agentes-de-ia/',
   },
   {
-    tag: 'MVP 2 · Administración y Finanzas',
+    tag: 'Administración y Finanzas',
     title: 'Operador Documental y Conciliación (Facturas → ERP)',
     metric: '85 % menos carga manual · tolerancia 2 %',
     text: 'Extrae datos estructurados de facturas y albaranes PDF, cruza importes contra órdenes de compra y dispara alerta ejecutiva por WhatsApp/Telegram ante cualquier sobrecoste.',
     href: '/servicios/automatizacion-de-procesos/',
   },
   {
-    tag: 'MVP 3 · Pipeline Comercial',
+    tag: 'Pipeline Comercial',
     title: 'Motor de Reactivación de Presupuestos CRM',
     metric: 'Recupera 10–18 % de propuestas dormidas',
     text: 'Detecta oportunidades sin respuesta tras 7 días, redacta seguimientos breves (<45 palabras) con bloqueo anti-spam y avisa al comercial solo cuando el cliente contesta.',
@@ -124,8 +124,8 @@ const jsonLd = [
       <Button href={cal.href} size="lg" class="whitespace-nowrap">
         Solicitar auditoría operativa (15 min)
       </Button>
-      <Button href="#comparativa" variant="secondary" size="lg" class="whitespace-nowrap">
-        Ver comparativa n8n vs. Make/Zapier
+      <Button href="/calculadora-roi/" variant="secondary" size="lg" class="whitespace-nowrap">
+        Calcular mi payback (60 s)
       </Button>
     </div>
 
@@ -151,20 +151,19 @@ const jsonLd = [
   <section class="container-page py-16 md:py-24">
     <div class="grid gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-start lg:gap-16">
       <div>
-        <p class="eyebrow">Criterio de ingeniería</p>
+        <p class="eyebrow">Sin peajes ni cajas negras</p>
         <h2 class="mt-5 text-3xl font-semibold text-ink md:text-4xl">
-          Por qué una agencia especializada en n8n self-hosted protege mejor tu margen EBITDA.
+          Make y Zapier son baratos hasta que tu negocio funciona de verdad.
         </h2>
         <p class="mt-5 text-base leading-7 text-muted">
-          Orinoco AI Solutions implementa <strong>n8n self-hosted en entornos Docker aislados</strong> para empresas
-          B2B que ya superaron la fase de experimentos. En lugar de conectar nodos frágiles que se rompen un lunes por
-          la mañana, separamos lo que hace la IA (contexto y redacción) de lo que ejecuta la lógica determinista
-          (tarifas, cálculos contables y reglas de aprobación).
+          Ahí es cuando te cobran peaje por cada mensaje, factura o clic que crece en tu operación. Por eso en Orinoco AI
+          montamos <strong>n8n self-hosted en tu propio entorno Docker</strong>: coste plano, datos bajo tu techo y cero
+          flujos frágiles que se rompen un lunes a las 9 de la mañana.
         </p>
         <p class="mt-4 text-base leading-7 text-muted">
-          Además, si tu empresa ya montó flujos en versiones anteriores de n8n (línea 1.x sin soporte oficial) o en
-          plataformas que hoy devoran tu presupuesto mensual, ejecutamos <strong>auditoría, blindaje de seguridad y
-          migración controlada a n8n 3.0</strong> sin detener tu operación comercial.
+          La regla es simple: la IA se encarga del lenguaje y el contexto; las reglas matemáticas se encargan de tus
+          tarifas, márgenes y conciliaciones. Y si ya tienes flujos antiguos en n8n 1.x o en plataformas que hoy se
+          comen tu presupuesto, los <strong>auditamos y migramos a n8n 3.0</strong> sin parar a tu equipo.
         </p>
       </div>
 
