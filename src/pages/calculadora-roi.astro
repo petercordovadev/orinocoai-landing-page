@@ -375,242 +375,274 @@ const calcJsonLd = {
       </a>
     </div>
   </div>
-</BaseLayout>
 
-<script>
-  const PRICING = {
-    ES: {
-      symbol: '€',
-      setupStd: 3606.68,
-      setupFounder: 1341.96,
-      mrr: 515.09,
-      defaultSalary: 2400,
-    },
-    LATAM: {
-      symbol: '$',
-      setupStd: 3895.22,
-      setupFounder: 1449.32,
-      mrr: 556.30,
-      defaultSalary: 1100,
-    },
-  } as const;
+  <script>
+    function initCalculator() {
+      const PRICING = {
+        ES: {
+          symbol: '€',
+          setupStd: 3606.68,
+          setupFounder: 1341.96,
+          mrr: 515.09,
+          defaultSalary: 2400,
+        },
+        LATAM: {
+          symbol: '$',
+          setupStd: 3895.22,
+          setupFounder: 1449.32,
+          mrr: 556.30,
+          defaultSalary: 1100,
+        },
+      } as const;
 
-  const AREAS = {
-    whatsapp: {
-      title: 'Sistema Comercial y Soporte 24/7 en tu WhatsApp + CRM',
-      desc: 'Responde y cualifica en menos de 15 segundos a cualquier hora, actualiza tu CRM y evita que se enfríen ventas que ya pagaste.',
-    },
-    facturas: {
-      title: 'Conciliación Automática de Facturas y Control de Sobrecostes',
-      desc: 'Lee facturas y albaranes PDF, cruza importes contra tus órdenes de compra (tolerancia 2 %) y te avisa por WhatsApp antes de pagar de más.',
-    },
-    crm: {
-      title: 'Sistema de Reactivación de Presupuestos Dormidos en tu CRM',
-      desc: 'Detecta presupuestos olvidados hace más de 7 días, escribe un seguimiento breve que parece humano y avisa al comercial solo cuando contestan.',
-    },
-  } as const;
+      const AREAS = {
+        whatsapp: {
+          title: 'Sistema Comercial y Soporte 24/7 en tu WhatsApp + CRM',
+          desc: 'Responde y cualifica en menos de 15 segundos a cualquier hora, actualiza tu CRM y evita que se enfríen ventas que ya pagaste.',
+        },
+        facturas: {
+          title: 'Conciliación Automática de Facturas y Control de Sobrecostes',
+          desc: 'Lee facturas y albaranes PDF, cruza importes contra tus órdenes de compra (tolerancia 2 %) y te avisa por WhatsApp antes de pagar de más.',
+        },
+        crm: {
+          title: 'Sistema de Reactivación de Presupuestos Dormidos en tu CRM',
+          desc: 'Detecta presupuestos olvidados hace más de 7 días, escribe un seguimiento breve que parece humano y avisa al comercial solo cuando contestan.',
+        },
+      } as const;
 
-  type RegionKey = keyof typeof PRICING;
-  type AreaKey = keyof typeof AREAS;
+      type RegionKey = keyof typeof PRICING;
+      type AreaKey = keyof typeof AREAS;
 
-  let region: RegionKey = 'ES';
-  let area: AreaKey = 'whatsapp';
+      let region: RegionKey = 'ES';
+      let area: AreaKey = 'whatsapp';
 
-  const params = new URLSearchParams(window.location.search);
-  const founderModeUnlocked = params.get('fundador') === '1';
+      const params = new URLSearchParams(window.location.search);
+      const founderModeUnlocked = params.get('fundador') === '1';
 
-  const peopleEl = document.getElementById('input-people') as HTMLInputElement;
-  const hoursEl = document.getElementById('input-hours') as HTMLInputElement;
-  const salaryEl = document.getElementById('input-salary') as HTMLInputElement;
-  const effEl = document.getElementById('input-efficiency') as HTMLSelectElement;
-  const founderBanner = document.getElementById('founder-banner')!;
-  const founderEl = document.getElementById('input-founder') as HTMLInputElement;
+      const peopleEl = document.getElementById('input-people') as HTMLInputElement | null;
+      const hoursEl = document.getElementById('input-hours') as HTMLInputElement | null;
+      const salaryEl = document.getElementById('input-salary') as HTMLInputElement | null;
+      const effEl = document.getElementById('input-efficiency') as HTMLSelectElement | null;
+      const founderBanner = document.getElementById('founder-banner');
+      const founderEl = document.getElementById('input-founder') as HTMLInputElement | null;
 
-  if (founderModeUnlocked) {
-    founderBanner.classList.remove('hidden');
-    founderBanner.classList.add('flex');
-    founderEl.checked = true;
-  }
+      if (!peopleEl || !hoursEl || !salaryEl || !effEl) return;
 
-  const valPeople = document.getElementById('val-people')!;
-  const valHours = document.getElementById('val-hours')!;
-  const currencyPrefix = document.getElementById('currency-prefix')!;
-  const severityBadge = document.getElementById('severity-badge')!;
-  const outAnnualLeak = document.getElementById('out-annual-leak')!;
-  const outFteNote = document.getElementById('out-fte-note')!;
-  const outPayback = document.getElementById('out-payback')!;
-  const outSetupNote = document.getElementById('out-setup-note')!;
-  const outNetYear1 = document.getElementById('out-net-year1')!;
-  const outRoi = document.getElementById('out-roi')!;
-  const outSolTitle = document.getElementById('out-sol-title')!;
-  const outSolDesc = document.getElementById('out-sol-desc')!;
-  const outPricingFootnote = document.getElementById('out-pricing-footnote')!;
-  const barLeak = document.getElementById('bar-leak') as HTMLDivElement;
-  const barCost = document.getElementById('bar-cost') as HTMLDivElement;
-  const barLeakLabel = document.getElementById('bar-leak-label')!;
-  const barCostLabel = document.getElementById('bar-cost-label')!;
-  const mobLeak = document.getElementById('mob-leak')!;
-  const mobPayback = document.getElementById('mob-payback')!;
-  const copyBtn = document.getElementById('btn-copy-summary')!;
-  const copyFeedback = document.getElementById('copy-feedback')!;
-
-  let lastSummaryText = '';
-
-  function fmtMoney(amount: number, reg: RegionKey): string {
-    const rounded = Math.round(amount);
-    const formatted = Math.abs(rounded).toLocaleString('es-ES');
-    const sign = rounded < 0 ? '-' : '';
-    return reg === 'ES' ? `${sign}${formatted} €` : `${sign}$${formatted} USD`;
-  }
-
-  function fteHumanLabel(fte: number): string {
-    if (fte < 0.45) return 'casi medio sueldo a tiempo completo';
-    if (fte < 0.85) return 'más de medio sueldo a tiempo completo';
-    if (fte < 1.15) return 'casi 1 sueldo completo al mes';
-    return `equivale a ${fte.toFixed(1).replace('.', ',')} sueldos completos`;
-  }
-
-  function update() {
-    const cfg = PRICING[region];
-    const people = Number(peopleEl.value) || 1;
-    const hoursPerPersonWeek = Number(hoursEl.value) || 1;
-    const salary = Math.max(200, Number(salaryEl.value) || cfg.defaultSalary);
-    const eff = Number(effEl.value) || 0.8;
-    const isFounder = founderModeUnlocked && founderEl.checked;
-
-    valPeople.textContent = people === 1 ? '1 persona' : `${people} personas`;
-    valHours.textContent = `${hoursPerPersonWeek} h/sem`;
-    currencyPrefix.textContent = cfg.symbol;
-
-    const monthlyManualHours = people * hoursPerPersonWeek * 4.33;
-    const hourlyCost = salary / 160;
-    const monthlyLeak = monthlyManualHours * hourlyCost;
-    const annualLeak = monthlyLeak * 12;
-    const fteEq = monthlyManualHours / 160;
-
-    const grossMonthlySavings = monthlyLeak * eff;
-    const netMonthlySavings = grossMonthlySavings - cfg.mrr;
-    const setup = isFounder ? cfg.setupFounder : cfg.setupStd;
-    const totalYear1Cost = setup + cfg.mrr * 12;
-    const annualGrossSavings = grossMonthlySavings * 12;
-    const netYear1Savings = annualGrossSavings - totalYear1Cost;
-    const roiYear1 = (netYear1Savings / totalYear1Cost) * 100;
-
-    const leakStr = fmtMoney(annualLeak, region);
-    const costStr = fmtMoney(totalYear1Cost, region);
-
-    outAnnualLeak.textContent = leakStr;
-    mobLeak.textContent = leakStr;
-    outFteNote.innerHTML = `Son <strong class="text-ink">${Math.round(monthlyManualHours)} horas al mes</strong> en tareas repetitivas (<strong class="text-ink">${fteHumanLabel(fteEq)}</strong>).`;
-
-    // Visual 2-second bar comparison
-    const maxVal = Math.max(annualLeak, totalYear1Cost, 1);
-    barLeak.style.width = `${Math.max(8, Math.round((annualLeak / maxVal) * 100))}%`;
-    barCost.style.width = `${Math.max(8, Math.round((totalYear1Cost / maxVal) * 100))}%`;
-    barLeakLabel.textContent = leakStr;
-    barCostLabel.textContent = costStr;
-
-    if (netMonthlySavings <= 0) {
-      outPayback.textContent = '>12 meses';
-      mobPayback.textContent = '>12 meses';
-      outPayback.className = 'mt-1.5 font-display text-2xl font-bold text-amber';
-      severityBadge.textContent = 'Aún no te compensa automatizar';
-      severityBadge.className = 'rounded-full border border-white/15 bg-night/80 px-3 py-1 text-xs font-semibold text-muted';
-    } else {
-      const paybackMonths = setup / netMonthlySavings;
-      const pbStr = `${paybackMonths.toFixed(1).replace('.', ',')} meses`;
-      outPayback.textContent = pbStr;
-      mobPayback.textContent = pbStr;
-      outPayback.className = 'mt-1.5 font-display text-2xl font-bold text-cyan';
-
-      if (paybackMonths <= 2.5) {
-        severityBadge.textContent = 'Fuga Crítica · Retorno Muy Rápido';
-        severityBadge.className = 'rounded-full border border-red-400/40 bg-red-500/15 px-3 py-1 text-xs font-semibold text-red-300';
-      } else if (paybackMonths <= 5) {
-        severityBadge.textContent = 'Fuga Alta de Margen';
-        severityBadge.className = 'rounded-full border border-amber/40 bg-amber/15 px-3 py-1 text-xs font-semibold text-amber';
-      } else {
-        severityBadge.textContent = 'Fuga Moderada · Revisar prioridad';
-        severityBadge.className = 'rounded-full border border-cyan/40 bg-cyan/15 px-3 py-1 text-xs font-semibold text-cyan';
+      if (founderModeUnlocked && founderBanner && founderEl) {
+        founderBanner.classList.remove('hidden');
+        founderBanner.classList.add('flex');
+        founderEl.checked = true;
       }
+
+      const valPeople = document.getElementById('val-people');
+      const valHours = document.getElementById('val-hours');
+      const currencyPrefix = document.getElementById('currency-prefix');
+      const severityBadge = document.getElementById('severity-badge');
+      const outAnnualLeak = document.getElementById('out-annual-leak');
+      const outFteNote = document.getElementById('out-fte-note');
+      const outPayback = document.getElementById('out-payback');
+      const outSetupNote = document.getElementById('out-setup-note');
+      const outNetYear1 = document.getElementById('out-net-year1');
+      const outRoi = document.getElementById('out-roi');
+      const outSolTitle = document.getElementById('out-sol-title');
+      const outSolDesc = document.getElementById('out-sol-desc');
+      const outPricingFootnote = document.getElementById('out-pricing-footnote');
+      const barLeak = document.getElementById('bar-leak') as HTMLDivElement | null;
+      const barCost = document.getElementById('bar-cost') as HTMLDivElement | null;
+      const barLeakLabel = document.getElementById('bar-leak-label');
+      const barCostLabel = document.getElementById('bar-cost-label');
+      const mobLeak = document.getElementById('mob-leak');
+      const mobPayback = document.getElementById('mob-payback');
+      const copyBtn = document.getElementById('btn-copy-summary');
+      const copyFeedback = document.getElementById('copy-feedback');
+
+      let lastSummaryText = '';
+
+      function fmtMoney(amount: number, reg: RegionKey): string {
+        const rounded = Math.round(amount);
+        const formatted = Math.abs(rounded).toLocaleString('es-ES');
+        const sign = rounded < 0 ? '-' : '';
+        return reg === 'ES' ? `${sign}${formatted} €` : `${sign}$${formatted} USD`;
+      }
+
+      function fteHumanLabel(fte: number): string {
+        if (fte < 0.45) return 'casi medio sueldo a tiempo completo';
+        if (fte < 0.85) return 'más de medio sueldo a tiempo completo';
+        if (fte < 1.15) return 'casi 1 sueldo completo al mes';
+        return `equivale a ${fte.toFixed(1).replace('.', ',')} sueldos completos`;
+      }
+
+      function update() {
+        const cfg = PRICING[region];
+        const people = Number(peopleEl!.value) || 1;
+        const hoursPerPersonWeek = Number(hoursEl!.value) || 1;
+        const salary = Math.max(200, Number(salaryEl!.value) || cfg.defaultSalary);
+        const eff = Number(effEl!.value) || 0.8;
+        const isFounder = founderModeUnlocked && Boolean(founderEl?.checked);
+
+        if (valPeople) valPeople.textContent = people === 1 ? '1 persona' : `${people} personas`;
+        if (valHours) valHours.textContent = `${hoursPerPersonWeek} h/sem`;
+        if (currencyPrefix) currencyPrefix.textContent = cfg.symbol;
+
+        const monthlyManualHours = people * hoursPerPersonWeek * 4.33;
+        const hourlyCost = salary / 160;
+        const monthlyLeak = monthlyManualHours * hourlyCost;
+        const annualLeak = monthlyLeak * 12;
+        const fteEq = monthlyManualHours / 160;
+
+        const grossMonthlySavings = monthlyLeak * eff;
+        const netMonthlySavings = grossMonthlySavings - cfg.mrr;
+        const setup = isFounder ? cfg.setupFounder : cfg.setupStd;
+        const totalYear1Cost = setup + cfg.mrr * 12;
+        const annualGrossSavings = grossMonthlySavings * 12;
+        const netYear1Savings = annualGrossSavings - totalYear1Cost;
+        const roiYear1 = (netYear1Savings / totalYear1Cost) * 100;
+
+        const leakStr = fmtMoney(annualLeak, region);
+        const costStr = fmtMoney(totalYear1Cost, region);
+
+        if (outAnnualLeak) outAnnualLeak.textContent = leakStr;
+        if (mobLeak) mobLeak.textContent = leakStr;
+        if (outFteNote) {
+          outFteNote.innerHTML = `Son <strong class="text-ink">${Math.round(monthlyManualHours)} horas al mes</strong> en tareas repetitivas (<strong class="text-ink">${fteHumanLabel(fteEq)}</strong>).`;
+        }
+
+        const maxVal = Math.max(annualLeak, totalYear1Cost, 1);
+        if (barLeak) barLeak.style.width = `${Math.max(8, Math.round((annualLeak / maxVal) * 100))}%`;
+        if (barCost) barCost.style.width = `${Math.max(8, Math.round((totalYear1Cost / maxVal) * 100))}%`;
+        if (barLeakLabel) barLeakLabel.textContent = leakStr;
+        if (barCostLabel) barCostLabel.textContent = costStr;
+
+        let pbText = '>12 meses';
+        if (netMonthlySavings <= 0) {
+          if (outPayback) {
+            outPayback.textContent = pbText;
+            outPayback.className = 'mt-1.5 font-display text-2xl font-bold text-amber';
+          }
+          if (mobPayback) mobPayback.textContent = pbText;
+          if (severityBadge) {
+            severityBadge.textContent = 'Aún no te compensa automatizar';
+            severityBadge.className = 'rounded-full border border-white/15 bg-night/80 px-3 py-1 text-xs font-semibold text-muted';
+          }
+        } else {
+          const paybackMonths = setup / netMonthlySavings;
+          pbText = `${paybackMonths.toFixed(1).replace('.', ',')} meses`;
+          if (outPayback) {
+            outPayback.textContent = pbText;
+            outPayback.className = 'mt-1.5 font-display text-2xl font-bold text-cyan';
+          }
+          if (mobPayback) mobPayback.textContent = pbText;
+
+          if (severityBadge) {
+            if (paybackMonths <= 2.5) {
+              severityBadge.textContent = 'Fuga Crítica · Retorno Muy Rápido';
+              severityBadge.className = 'rounded-full border border-red-400/40 bg-red-500/15 px-3 py-1 text-xs font-semibold text-red-300';
+            } else if (paybackMonths <= 5) {
+              severityBadge.textContent = 'Fuga Alta de Margen';
+              severityBadge.className = 'rounded-full border border-amber/40 bg-amber/15 px-3 py-1 text-xs font-semibold text-amber';
+            } else {
+              severityBadge.textContent = 'Fuga Moderada · Revisar prioridad';
+              severityBadge.className = 'rounded-full border border-cyan/40 bg-cyan/15 px-3 py-1 text-xs font-semibold text-cyan';
+            }
+          }
+        }
+
+        const netStr = `${netYear1Savings >= 0 ? '+' : ''}${fmtMoney(netYear1Savings, region)}`;
+        if (outSetupNote) outSetupNote.textContent = isFounder ? 'Cupo Cliente Fundador' : 'Tarifa estándar';
+        if (outNetYear1) outNetYear1.textContent = netStr;
+        if (outRoi) {
+          outRoi.textContent = `${Math.round(roiYear1)} %`;
+          outRoi.className = roiYear1 >= 0
+            ? 'mt-1.5 font-display text-2xl font-bold text-emerald-400'
+            : 'mt-1.5 font-display text-2xl font-bold text-red-300';
+        }
+
+        if (outSolTitle) outSolTitle.textContent = AREAS[area].title;
+        if (outSolDesc) outSolDesc.textContent = AREAS[area].desc;
+
+        if (outPricingFootnote) {
+          if (region === 'ES') {
+            outPricingFootnote.textContent = isFounder
+              ? 'Calculado con Cupo Cliente Fundador (1.341,96 € de montaje + 515,09 €/mes de continuidad y evolución, sujeto a caso de estudio). Si en tu caso no da retorno claro, te lo digo en los primeros 5 minutos.'
+              : 'Usamos nuestro Precio Único Global: 3.606,68 € de montaje único + 515,09 €/mes de continuidad y evolución (sobre 160 h/mes por persona). Si en tu caso no da retorno claro, te lo digo en los primeros 5 minutos y no gastas un euro.';
+          } else {
+            outPricingFootnote.textContent = isFounder
+              ? 'Calculado con Cupo Cliente Fundador ($1.449,32 USD de montaje + $556,30/mes de continuidad y evolución, sujeto a caso de estudio). Si en tu caso no da retorno claro, te lo digo en los primeros 5 minutos.'
+              : 'Usamos nuestro Precio Único Global: $3.895,22 USD de montaje único + $556,30 USD/mes de continuidad y evolución (sobre 160 h/mes por persona). Si en tu caso no da retorno claro, te lo digo en los primeros 5 minutos y no gastas un dólar.';
+          }
+        }
+
+        lastSummaryText = [
+          `Resumen de Fuga Operativa — Orinoco AI Solutions`,
+          `• Proceso: ${AREAS[area].title}`,
+          `• Carga manual hoy: ${Math.round(monthlyManualHours)} h/mes (${people} pers. × ${hoursPerPersonWeek} h/sem) → ${leakStr}/año`,
+          `• Se paga solo en: ${pbText} | Te queda libre Año 1: ${netStr} (ROI ${Math.round(roiYear1)} %)`,
+          `• Haz tu propia prueba en 60s: https://orinocoaisolutions.com/calculadora-roi/`,
+        ].join('\n');
+      }
+
+      document.querySelectorAll<HTMLButtonElement>('.region-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const next = btn.dataset.region as RegionKey;
+          if (!next || next === region) return;
+          region = next;
+          salaryEl.value = String(PRICING[region].defaultSalary);
+          document.querySelectorAll<HTMLButtonElement>('.region-btn').forEach((b) => {
+            const active = b.dataset.region === region;
+            b.className = active
+              ? 'region-btn rounded-full bg-amber px-4 py-1.5 text-xs font-semibold text-night transition-colors'
+              : 'region-btn rounded-full px-4 py-1.5 text-xs font-semibold text-muted transition-colors hover:text-ink';
+          });
+          update();
+        });
+      });
+
+      document.querySelectorAll<HTMLButtonElement>('.area-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const next = btn.dataset.area as AreaKey;
+          if (!next) return;
+          area = next;
+          document.querySelectorAll<HTMLButtonElement>('.area-btn').forEach((b) => {
+            const active = b.dataset.area === area;
+            b.className = active
+              ? 'area-btn rounded-xl border border-cyan/60 bg-cyan/10 p-3.5 text-left transition-all'
+              : 'area-btn rounded-xl border border-white/10 bg-night/50 p-3.5 text-left transition-all hover:border-river/50';
+            const tag = b.querySelector('span');
+            if (tag) tag.className = active ? 'block text-xs font-semibold text-cyan' : 'block text-xs font-semibold text-muted';
+          });
+          update();
+        });
+      });
+
+      [peopleEl, hoursEl, salaryEl, effEl, founderEl].forEach((el) => {
+        if (!el) return;
+        el.addEventListener('input', update);
+        el.addEventListener('change', update);
+      });
+
+      copyBtn?.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(lastSummaryText);
+          if (copyFeedback) {
+            copyFeedback.textContent = 'Listo. Resumen copiado para enviar por WhatsApp, Slack o DM.';
+            setTimeout(() => {
+              copyFeedback.textContent = '';
+            }, 3500);
+          }
+        } catch {
+          if (copyFeedback) {
+            copyFeedback.textContent = 'No se pudo copiar automáticamente; selecciona el resultado en pantalla.';
+          }
+        }
+      });
+
+      update();
     }
 
-    outSetupNote.textContent = isFounder ? 'Cupo Cliente Fundador' : 'Tarifa estándar';
-    outNetYear1.textContent = `${netYear1Savings >= 0 ? '+' : ''}${fmtMoney(netYear1Savings, region)}`;
-    outRoi.textContent = `${Math.round(roiYear1)} %`;
-    outRoi.className = roiYear1 >= 0
-      ? 'mt-1.5 font-display text-2xl font-bold text-emerald-400'
-      : 'mt-1.5 font-display text-2xl font-bold text-red-300';
-
-    outSolTitle.textContent = AREAS[area].title;
-    outSolDesc.textContent = AREAS[area].desc;
-
-    if (region === 'ES') {
-      outPricingFootnote.textContent = isFounder
-        ? 'Calculado con Cupo Cliente Fundador (1.341,96 € de montaje + 515,09 €/mes de continuidad y evolución, sujeto a caso de estudio). Si en tu caso no da retorno claro, te lo digo en los primeros 5 minutos.'
-        : 'Usamos nuestro Precio Único Global: 3.606,68 € de montaje único + 515,09 €/mes de continuidad y evolución (sobre 160 h/mes por persona). Si en tu caso no da retorno claro, te lo digo en los primeros 5 minutos y no gastas un euro.';
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initCalculator);
     } else {
-      outPricingFootnote.textContent = isFounder
-        ? 'Calculado con Cupo Cliente Fundador ($1.449,32 USD de montaje + $556,30/mes de continuidad y evolución, sujeto a caso de estudio). Si en tu caso no da retorno claro, te lo digo en los primeros 5 minutos.'
-        : 'Usamos nuestro Precio Único Global: $3.895,22 USD de montaje único + $556,30 USD/mes de continuidad y evolución (sobre 160 h/mes por persona). Si en tu caso no da retorno claro, te lo digo en los primeros 5 minutos y no gastas un dólar.';
+      initCalculator();
     }
-
-    lastSummaryText = [
-      `Resumen de Fuga Operativa — Orinoco AI Solutions`,
-      `• Proceso: ${AREAS[area].title}`,
-      `• Carga manual hoy: ${Math.round(monthlyManualHours)} h/mes (${people} pers. × ${hoursPerPersonWeek} h/sem) → ${leakStr}/año`,
-      `• Se paga solo en: ${outPayback.textContent} | Te queda libre Año 1: ${outNetYear1.textContent} (ROI ${Math.round(roiYear1)} %)`,
-      `• Haz tu propia prueba en 60s: https://orinocoaisolutions.com/calculadora-roi/`,
-    ].join('\n');
-  }
-
-  document.querySelectorAll<HTMLButtonElement>('.region-btn').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const next = btn.dataset.region as RegionKey;
-      if (next === region) return;
-      region = next;
-      salaryEl.value = String(PRICING[region].defaultSalary);
-      document.querySelectorAll<HTMLButtonElement>('.region-btn').forEach((b) => {
-        const active = b.dataset.region === region;
-        b.className = active
-          ? 'region-btn rounded-full bg-amber px-4 py-1.5 text-xs font-semibold text-night transition-colors'
-          : 'region-btn rounded-full px-4 py-1.5 text-xs font-semibold text-muted transition-colors hover:text-ink';
-      });
-      update();
-    });
-  });
-
-  document.querySelectorAll<HTMLButtonElement>('.area-btn').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      area = btn.dataset.area as AreaKey;
-      document.querySelectorAll<HTMLButtonElement>('.area-btn').forEach((b) => {
-        const active = b.dataset.area === area;
-        b.className = active
-          ? 'area-btn rounded-xl border border-cyan/60 bg-cyan/10 p-3.5 text-left transition-all'
-          : 'area-btn rounded-xl border border-white/10 bg-night/50 p-3.5 text-left transition-all hover:border-river/50';
-        const tag = b.querySelector('span');
-        if (tag) tag.className = active ? 'block text-xs font-semibold text-cyan' : 'block text-xs font-semibold text-muted';
-      });
-      update();
-    });
-  });
-
-  [peopleEl, hoursEl, salaryEl, effEl, founderEl].forEach((el) => {
-    el.addEventListener('input', update);
-    el.addEventListener('change', update);
-  });
-
-  copyBtn.addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText(lastSummaryText);
-      copyFeedback.textContent = 'Listo. Resumen copiado para enviar por WhatsApp, Slack o DM.';
-      setTimeout(() => {
-        copyFeedback.textContent = '';
-      }, 3500);
-    } catch {
-      copyFeedback.textContent = 'No se pudo copiar automáticamente; selecciona el resultado en pantalla.';
-    }
-  });
-
-  update();
-</script>
+  </script>
+</BaseLayout>
