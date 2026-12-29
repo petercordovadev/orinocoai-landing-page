@@ -27,6 +27,7 @@ export const site = {
   nav: [
     { label: 'Inicio', href: '/' },
     { label: 'Servicios', href: '/servicios/' },
+    { label: 'Calculadora ROI', href: '/calculadora-roi/' },
     { label: 'Blog', href: '/blog/' },
     { label: 'Sobre Orinoco', href: '/sobre-orinoco/' },
     { label: 'Contacto', href: '/contacto/' },

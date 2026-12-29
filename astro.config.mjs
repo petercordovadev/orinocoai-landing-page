@@ -43,7 +43,8 @@ export default defineConfig({
         if (
           pathname === '/servicios/' ||
           pathname.startsWith('/servicios/') ||
-          pathname === '/agencia-automatizacion-n8n/'
+          pathname === '/agencia-automatizacion-n8n/' ||
+          pathname === '/calculadora-roi/'
         ) {
           return { ...item, lastmod, changefreq: 'weekly', priority: 0.9 };
         }

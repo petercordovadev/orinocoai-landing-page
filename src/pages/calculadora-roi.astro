@@ -1,0 +1,529 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import { cal } from '../lib/cal';
+import { absoluteUrl, organizationId } from '../lib/jsonld';
+
+const calcJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'Calculadora de Fuga Operativa y Payback IA (60s) | Orinoco AI Solutions',
+  url: absoluteUrl('/calculadora-roi/'),
+  applicationCategory: 'BusinessApplication',
+  operatingSystem: 'Web',
+  inLanguage: 'es',
+  offers: {
+    '@type': 'Offer',
+    price: '0',
+    priceCurrency: 'USD',
+  },
+  publisher: { '@id': organizationId },
+};
+---
+
+<BaseLayout
+  title="Calculadora de Fuga Operativa y Payback IA (60s) | Orinoco AI Solutions"
+  description="Calcula en 60 segundos cuánto dinero pierde tu empresa B2B en procesos manuales de WhatsApp, facturas o CRM, y en cuántos meses se paga un sistema agéntico."
+  keywords={[
+    'calculadora ROI automatización IA',
+    'payback automatización B2B',
+    'coste procesos manuales empresa',
+    'Orinoco AI Solutions',
+  ]}
+  jsonLd={calcJsonLd}
+>
+  <PageHero
+    eyebrow="Diagnóstico Interactivo · 60 segundos"
+    title="¿Cuánto margen pierde tu operación cada mes por procesos manuales?"
+    description="Ponle número exacto al coste de inacción en tu empresa B2B (España o LATAM) y calcula el payback real de automatizar tu cuello de botella #1 en menos de 14 días."
+    breadcrumbs={[{ label: 'Inicio', href: '/' }, { label: 'Calculadora ROI' }]}
+  />
+
+  <section class="container-page py-12 md:py-16">
+    <div class="grid gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-start">
+      <!-- PANEL IZQUIERDO: INPUTS -->
+      <div class="card p-6 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-white/8 pb-5">
+          <div>
+            <p class="font-display text-xs font-medium uppercase tracking-[0.16em] text-cyan">
+              Paso 1 · Tu operación actual
+            </p>
+            <h2 class="mt-1 font-display text-xl font-semibold text-ink">
+              Configura tu escenario real
+            </h2>
+          </div>
+
+          <!-- Toggle Mercado -->
+          <div
+            class="inline-flex rounded-full border border-river/35 bg-night/80 p-1"
+            role="group"
+            aria-label="Seleccionar mercado y moneda"
+          >
+            <button
+              type="button"
+              data-region="ES"
+              class="region-btn rounded-full bg-amber px-4 py-1.5 text-xs font-semibold text-night transition-colors"
+            >
+              España (EUR €)
+            </button>
+            <button
+              type="button"
+              data-region="LATAM"
+              class="region-btn rounded-full px-4 py-1.5 text-xs font-semibold text-muted transition-colors hover:text-ink"
+            >
+              LATAM (USD $)
+            </button>
+          </div>
+        </div>
+
+        <!-- Selector Cuello de Botella -->
+        <div class="mt-6">
+          <label class="block font-display text-xs font-medium uppercase tracking-[0.14em] text-muted">
+            1. ¿Dónde se escapa más tiempo o caja hoy?
+          </label>
+          <div class="mt-3 grid gap-2.5 sm:grid-cols-3" id="bottleneck-group">
+            <button
+              type="button"
+              data-mvp="mvp1"
+              class="mvp-btn rounded-xl border border-cyan/60 bg-cyan/10 p-3.5 text-left transition-all"
+            >
+              <span class="block text-xs font-semibold text-cyan">MVP 1</span>
+              <span class="mt-1 block text-sm font-medium text-ink">WhatsApp comercial lento</span>
+            </button>
+            <button
+              type="button"
+              data-mvp="mvp2"
+              class="mvp-btn rounded-xl border border-white/10 bg-night/50 p-3.5 text-left transition-all hover:border-river/50"
+            >
+              <span class="block text-xs font-semibold text-muted">MVP 2</span>
+              <span class="mt-1 block text-sm font-medium text-ink">Facturas y conciliación</span>
+            </button>
+            <button
+              type="button"
+              data-mvp="mvp3"
+              class="mvp-btn rounded-xl border border-white/10 bg-night/50 p-3.5 text-left transition-all hover:border-river/50"
+            >
+              <span class="block text-xs font-semibold text-muted">MVP 3</span>
+              <span class="mt-1 block text-sm font-medium text-ink">Presupuestos dormidos CRM</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Sliders -->
+        <div class="mt-7 space-y-6">
+          <div>
+            <div class="flex items-center justify-between gap-4">
+              <label for="input-people" class="text-sm font-medium text-ink">
+                2. Personas involucradas en tareas repetitivas
+              </label>
+              <span id="val-people" class="rounded-lg bg-night/80 px-3 py-1 font-display text-sm font-semibold text-amber">
+                3 personas
+              </span>
+            </div>
+            <input
+              id="input-people"
+              type="range"
+              min="1"
+              max="20"
+              step="1"
+              value="3"
+              class="mt-2.5 h-2 w-full cursor-pointer appearance-none rounded-lg bg-night accent-[#e8a33d]"
+            />
+            <div class="mt-1 flex justify-between text-[0.7rem] text-muted/70">
+              <span>1 persona</span>
+              <span>10 personas</span>
+              <span>20 personas</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between gap-4">
+              <label for="input-hours" class="text-sm font-medium text-ink">
+                3. Horas manuales perdidas por persona / semana
+              </label>
+              <span id="val-hours" class="rounded-lg bg-night/80 px-3 py-1 font-display text-sm font-semibold text-amber">
+                12 h/sem
+              </span>
+            </div>
+            <input
+              id="input-hours"
+              type="range"
+              min="2"
+              max="30"
+              step="1"
+              value="12"
+              class="mt-2.5 h-2 w-full cursor-pointer appearance-none rounded-lg bg-night accent-[#e8a33d]"
+            />
+            <div class="mt-1 flex justify-between text-[0.7rem] text-muted/70">
+              <span>2 h/sem</span>
+              <span>15 h/sem</span>
+              <span>30 h/sem</span>
+            </div>
+          </div>
+
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label for="input-salary" class="block text-sm font-medium text-ink">
+                4. Coste empresa mensual / empleado
+              </label>
+              <div class="relative mt-2">
+                <span
+                  id="currency-prefix"
+                  class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-semibold text-muted"
+                >
+                  €
+                </span>
+                <input
+                  id="input-salary"
+                  type="number"
+                  min="400"
+                  max="12000"
+                  step="50"
+                  value="2400"
+                  class="w-full rounded-xl border border-white/12 bg-night/80 py-2.5 pl-9 pr-4 text-sm font-medium text-ink focus:border-cyan focus:outline-none"
+                />
+              </div>
+              <p class="mt-1 text-[0.72rem] text-muted/80">
+                Incluye salario bruto + cargas sociales.
+              </p>
+            </div>
+
+            <div>
+              <label for="input-efficiency" class="block text-sm font-medium text-ink">
+                % de carga manual automatizable
+              </label>
+              <div class="relative mt-2">
+                <select
+                  id="input-efficiency"
+                  class="w-full rounded-xl border border-white/12 bg-night/80 px-3.5 py-2.5 text-sm font-medium text-ink focus:border-cyan focus:outline-none"
+                >
+                  <option value="0.65">Conservador (65 %)</option>
+                  <option value="0.80" selected>Estándar Orinoco (80 %)</option>
+                  <option value="0.85">Alto impacto documental (85 %)</option>
+                </select>
+              </div>
+              <p class="mt-1 text-[0.72rem] text-muted/80">
+                Basado en despliegues sobre 160 h/mes por FTE.
+              </p>
+            </div>
+          </div>
+
+          <!-- Toggle Escenario Cliente Fundador -->
+          <div class="flex items-center justify-between gap-4 rounded-xl border border-amber/25 bg-amber/5 px-4 py-3.5">
+            <div>
+              <p class="text-sm font-semibold text-ink">Simular Cupo Cliente Fundador (-62,8 % Setup)</p>
+              <p class="text-xs text-muted">
+                Solo 2 cupos/mes condicionados a caso de estudio y métricas verificables.
+              </p>
+            </div>
+            <label class="relative inline-flex cursor-pointer items-center">
+              <input id="input-founder" type="checkbox" class="peer sr-only" />
+              <div class="h-6 w-11 rounded-full bg-night border border-white/15 after:absolute after:left-[3px] after:top-[3px] after:h-4 after:w-4 after:rounded-full after:bg-muted after:transition-all peer-checked:bg-amber peer-checked:after:translate-x-5 peer-checked:after:bg-night"></div>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANEL DERECHO: DIAGNÓSTICO Y RESULTADOS -->
+      <div class="space-y-5">
+        <div class="rounded-2xl border border-cyan/30 bg-surface/90 p-6 sm:p-8 shadow-glow">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <span class="font-display text-xs font-medium uppercase tracking-[0.16em] text-cyan">
+              Tu diagnóstico en tiempo real
+            </span>
+            <span
+              id="severity-badge"
+              class="rounded-full border border-amber/40 bg-amber/15 px-3 py-1 text-xs font-semibold text-amber"
+            >
+              Fuga Alta de Margen
+            </span>
+          </div>
+
+          <!-- Coste de Inacción Principal -->
+          <div class="mt-5 border-b border-white/8 pb-6">
+            <p class="text-xs uppercase tracking-[0.12em] text-muted">
+              Coste anual de inacción (horas manuales)
+            </p>
+            <p id="out-annual-leak" class="mt-2 font-display text-4xl font-bold text-amber sm:text-5xl">
+              26.400 €
+            </p>
+            <p id="out-fte-note" class="mt-2 text-sm text-muted">
+              Equivale a <strong class="text-ink">156 h/mes</strong> (<strong class="text-ink">0,98 FTE</strong>) absorbidas en trabajo repetitivo.
+            </p>
+          </div>
+
+          <!-- 3 KPIs Clave -->
+          <div class="mt-6 grid gap-3 sm:grid-cols-3">
+            <div class="rounded-xl border border-white/8 bg-night/70 p-4">
+              <p class="text-[0.7rem] uppercase tracking-[0.1em] text-muted">Payback estimado</p>
+              <p id="out-payback" class="mt-1.5 font-display text-2xl font-bold text-cyan">2,7 meses</p>
+              <p id="out-setup-note" class="mt-1 text-[0.72rem] text-muted/80">Tarifa estándar</p>
+            </div>
+
+            <div class="rounded-xl border border-white/8 bg-night/70 p-4">
+              <p class="text-[0.7rem] uppercase tracking-[0.1em] text-muted">Ahorro neto Año 1</p>
+              <p id="out-net-year1" class="mt-1.5 font-display text-2xl font-bold text-ink">+11.332 €</p>
+              <p class="mt-1 text-[0.72rem] text-muted/80">Tras Setup + 12m MRR</p>
+            </div>
+
+            <div class="rounded-xl border border-white/8 bg-night/70 p-4">
+              <p class="text-[0.7rem] uppercase tracking-[0.1em] text-muted">ROI Año 1</p>
+              <p id="out-roi" class="mt-1.5 font-display text-2xl font-bold text-emerald-400">116 %</p>
+              <p class="mt-1 text-[0.72rem] text-muted/80">Retorno sobre inversión</p>
+            </div>
+          </div>
+
+          <!-- Recomendación MVP + Garantía -->
+          <div class="mt-6 rounded-xl border border-river/35 bg-night/60 p-4">
+            <p class="text-xs font-semibold uppercase tracking-[0.12em] text-cyan">
+              Sistema recomendado (<span id="out-mvp-tag">Despliegue &lt;14 días</span>)
+            </p>
+            <p id="out-mvp-title" class="mt-1 font-display text-base font-semibold text-ink">
+              MVP 1 — Agente Comercial y Soporte 24/7 (WhatsApp + CRM)
+            </p>
+            <p id="out-mvp-desc" class="mt-1.5 text-sm leading-6 text-muted">
+              Pasa de respuestas en horas a menos de 15 segundos 24/7, cualifica leads y agenda directo en tu CRM.
+            </p>
+            <p class="mt-3 border-t border-white/8 pt-3 text-xs leading-5 text-amber/90">
+              <strong>Garantía Modo Sombra (48 h):</strong> validamos el sistema en paralelo sobre 20 casos reales antes de activarlo en producción.
+            </p>
+          </div>
+
+          <!-- Acciones -->
+          <div class="mt-6 flex flex-col gap-3 sm:flex-row">
+            <a
+              href={cal.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-amber px-5 py-3 text-center text-sm font-semibold text-night transition-colors hover:bg-[#f2b65b]"
+            >
+              Validar en Auditoría (15 min)
+              <svg class="h-4 w-4" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3 8h9.5M8.5 3.5 13 8l-4.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+            <button
+              id="btn-copy-summary"
+              type="button"
+              class="inline-flex items-center justify-center gap-2 rounded-full border border-cyan/40 bg-night/70 px-5 py-3 text-sm font-medium text-ink transition-colors hover:border-cyan hover:text-cyan"
+            >
+              Copiar resumen
+            </button>
+          </div>
+          <p id="copy-feedback" class="mt-2 min-h-[1.25rem] text-center text-xs text-cyan" aria-live="polite"></p>
+        </div>
+
+        <!-- Transparencia de Fórmula CFO -->
+        <div class="card p-5 text-xs leading-6 text-muted">
+          <p class="font-display font-semibold uppercase tracking-[0.12em] text-ink">
+            Transparencia de cálculo (Precio Único Global)
+          </p>
+          <p id="out-pricing-footnote" class="mt-1.5">
+            Setup estándar: 3.606,68 € (45 h) · Póliza de Continuidad Operativa (MRR): 515,09 €/mes · Cupo Cliente Fundador: 1.341,96 €. Calculado sobre 4,33 semanas/mes y 160 h laborables/FTE.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const PRICING = {
+    ES: {
+      symbol: '€',
+      locale: 'es-ES',
+      setupStd: 3606.68,
+      setupFounder: 1341.96,
+      mrr: 515.09,
+      defaultSalary: 2400,
+    },
+    LATAM: {
+      symbol: '$',
+      locale: 'en-US',
+      setupStd: 3895.22,
+      setupFounder: 1449.32,
+      mrr: 556.30,
+      defaultSalary: 1100,
+    },
+  } as const;
+
+  const MVPS = {
+    mvp1: {
+      title: 'MVP 1 — Agente Comercial y Soporte 24/7 (WhatsApp + CRM)',
+      desc: 'Pasa de responder en horas a menos de 15 segundos 24/7, cualifica leads, actualiza tu CRM y emite presupuestos sin fricción manual.',
+    },
+    mvp2: {
+      title: 'MVP 2 — Operador Documental y Conciliación (Facturas → ERP)',
+      desc: 'Extrae datos estructurados de facturas PDF, cruza contra órdenes de compra (tolerancia 2 %) y frena sobrecostes antes del pago.',
+    },
+    mvp3: {
+      title: 'MVP 3 — Motor de Reactivación de Pipeline (CRM)',
+      desc: 'Detecta presupuestos estancados (≥7 días), envía seguimientos cortos personalizados (<45 palabras) y alerta al comercial al recibir respuesta.',
+    },
+  } as const;
+
+  type RegionKey = keyof typeof PRICING;
+  type MvpKey = keyof typeof MVPS;
+
+  let region: RegionKey = 'ES';
+  let mvp: MvpKey = 'mvp1';
+
+  const peopleEl = document.getElementById('input-people') as HTMLInputElement;
+  const hoursEl = document.getElementById('input-hours') as HTMLInputElement;
+  const salaryEl = document.getElementById('input-salary') as HTMLInputElement;
+  const effEl = document.getElementById('input-efficiency') as HTMLSelectElement;
+  const founderEl = document.getElementById('input-founder') as HTMLInputElement;
+
+  const valPeople = document.getElementById('val-people')!;
+  const valHours = document.getElementById('val-hours')!;
+  const currencyPrefix = document.getElementById('currency-prefix')!;
+  const severityBadge = document.getElementById('severity-badge')!;
+  const outAnnualLeak = document.getElementById('out-annual-leak')!;
+  const outFteNote = document.getElementById('out-fte-note')!;
+  const outPayback = document.getElementById('out-payback')!;
+  const outSetupNote = document.getElementById('out-setup-note')!;
+  const outNetYear1 = document.getElementById('out-net-year1')!;
+  const outRoi = document.getElementById('out-roi')!;
+  const outMvpTitle = document.getElementById('out-mvp-title')!;
+  const outMvpDesc = document.getElementById('out-mvp-desc')!;
+  const outPricingFootnote = document.getElementById('out-pricing-footnote')!;
+  const copyBtn = document.getElementById('btn-copy-summary')!;
+  const copyFeedback = document.getElementById('copy-feedback')!;
+
+  let lastSummaryText = '';
+
+  function fmtMoney(amount: number, reg: RegionKey): string {
+    const rounded = Math.round(amount);
+    const formatted = Math.abs(rounded).toLocaleString('es-ES');
+    const sign = rounded < 0 ? '-' : '';
+    return reg === 'ES' ? `${sign}${formatted} €` : `${sign}$${formatted} USD`;
+  }
+
+  function update() {
+    const cfg = PRICING[region];
+    const people = Number(peopleEl.value) || 1;
+    const hoursPerPersonWeek = Number(hoursEl.value) || 1;
+    const salary = Math.max(200, Number(salaryEl.value) || cfg.defaultSalary);
+    const eff = Number(effEl.value) || 0.8;
+    const isFounder = founderEl.checked;
+
+    valPeople.textContent = people === 1 ? '1 persona' : `${people} personas`;
+    valHours.textContent = `${hoursPerPersonWeek} h/sem`;
+    currencyPrefix.textContent = cfg.symbol;
+
+    const monthlyManualHours = people * hoursPerPersonWeek * 4.33;
+    const hourlyCost = salary / 160;
+    const monthlyLeak = monthlyManualHours * hourlyCost;
+    const annualLeak = monthlyLeak * 12;
+    const fteEq = monthlyManualHours / 160;
+
+    const grossMonthlySavings = monthlyLeak * eff;
+    const netMonthlySavings = grossMonthlySavings - cfg.mrr;
+    const setup = isFounder ? cfg.setupFounder : cfg.setupStd;
+    const totalYear1Cost = setup + cfg.mrr * 12;
+    const annualGrossSavings = grossMonthlySavings * 12;
+    const netYear1Savings = annualGrossSavings - totalYear1Cost;
+    const roiYear1 = (netYear1Savings / totalYear1Cost) * 100;
+
+    outAnnualLeak.textContent = fmtMoney(annualLeak, region);
+    outFteNote.innerHTML = `Equivale a <strong class="text-ink">${Math.round(monthlyManualHours)} h/mes</strong> (<strong class="text-ink">${fteEq.toFixed(2).replace('.', ',')} FTE</strong>) absorbidas en trabajo repetitivo.`;
+
+    if (netMonthlySavings <= 0) {
+      outPayback.textContent = '>12 meses';
+      outPayback.className = 'mt-1.5 font-display text-2xl font-bold text-amber';
+      severityBadge.textContent = 'Volumen bajo · No priorizar aún';
+      severityBadge.className = 'rounded-full border border-white/15 bg-night/80 px-3 py-1 text-xs font-semibold text-muted';
+    } else {
+      const paybackMonths = setup / netMonthlySavings;
+      outPayback.textContent = `${paybackMonths.toFixed(1).replace('.', ',')} meses`;
+      outPayback.className = 'mt-1.5 font-display text-2xl font-bold text-cyan';
+
+      if (paybackMonths <= 2.5) {
+        severityBadge.textContent = 'Fuga Crítica · Payback Rápido';
+        severityBadge.className = 'rounded-full border border-red-400/40 bg-red-500/15 px-3 py-1 text-xs font-semibold text-red-300';
+      } else if (paybackMonths <= 5) {
+        severityBadge.textContent = 'Fuga Alta de Margen';
+        severityBadge.className = 'rounded-full border border-amber/40 bg-amber/15 px-3 py-1 text-xs font-semibold text-amber';
+      } else {
+        severityBadge.textContent = 'Fuga Moderada · Evaluar Fase 1';
+        severityBadge.className = 'rounded-full border border-cyan/40 bg-cyan/15 px-3 py-1 text-xs font-semibold text-cyan';
+      }
+    }
+
+    outSetupNote.textContent = isFounder ? 'Cupo Cliente Fundador' : 'Tarifa estándar';
+    outNetYear1.textContent = `${netYear1Savings >= 0 ? '+' : ''}${fmtMoney(netYear1Savings, region)}`;
+    outRoi.textContent = `${Math.round(roiYear1)} %`;
+    outRoi.className = roiYear1 >= 0
+      ? 'mt-1.5 font-display text-2xl font-bold text-emerald-400'
+      : 'mt-1.5 font-display text-2xl font-bold text-red-300';
+
+    outMvpTitle.textContent = MVPS[mvp].title;
+    outMvpDesc.textContent = MVPS[mvp].desc;
+
+    if (region === 'ES') {
+      outPricingFootnote.textContent =
+        'Setup estándar: 3.606,68 € (45 h) · Póliza de Continuidad Operativa (MRR): 515,09 €/mes · Cupo Cliente Fundador: 1.341,96 €. Calculado sobre 4,33 sem/mes y 160 h/FTE.';
+    } else {
+      outPricingFootnote.textContent =
+        'Setup estándar: $3.895,22 USD (45 h) · Póliza de Continuidad Operativa (MRR): $556,30 USD/mes · Cupo Cliente Fundador: $1.449,32 USD. Calculado sobre 4,33 sem/mes y 160 h/FTE.';
+    }
+
+    lastSummaryText = [
+      `Diagnóstico de Fuga Operativa — Orinoco AI Solutions`,
+      `• Foco: ${MVPS[mvp].title}`,
+      `• Carga manual: ${Math.round(monthlyManualHours)} h/mes (${people} pers. × ${hoursPerPersonWeek} h/sem) → ${fmtMoney(annualLeak, region)}/año`,
+      `• Payback estimado (${isFounder ? 'Cliente Fundador' : 'Estándar'}): ${outPayback.textContent} | Ahorro neto Año 1: ${outNetYear1.textContent} (ROI ${Math.round(roiYear1)} %)`,
+      `• Siguiente paso: Auditoría Operativa (15 min) → https://orinocoaisolutions.com/calculadora-roi/`,
+    ].join('\n');
+  }
+
+  document.querySelectorAll<HTMLButtonElement>('.region-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const next = btn.dataset.region as RegionKey;
+      if (next === region) return;
+      region = next;
+      salaryEl.value = String(PRICING[region].defaultSalary);
+      document.querySelectorAll<HTMLButtonElement>('.region-btn').forEach((b) => {
+        const active = b.dataset.region === region;
+        b.className = active
+          ? 'region-btn rounded-full bg-amber px-4 py-1.5 text-xs font-semibold text-night transition-colors'
+          : 'region-btn rounded-full px-4 py-1.5 text-xs font-semibold text-muted transition-colors hover:text-ink';
+      });
+      update();
+    });
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('.mvp-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      mvp = btn.dataset.mvp as MvpKey;
+      document.querySelectorAll<HTMLButtonElement>('.mvp-btn').forEach((b) => {
+        const active = b.dataset.mvp === mvp;
+        b.className = active
+          ? 'mvp-btn rounded-xl border border-cyan/60 bg-cyan/10 p-3.5 text-left transition-all'
+          : 'mvp-btn rounded-xl border border-white/10 bg-night/50 p-3.5 text-left transition-all hover:border-river/50';
+        const tag = b.querySelector('span');
+        if (tag) tag.className = active ? 'block text-xs font-semibold text-cyan' : 'block text-xs font-semibold text-muted';
+      });
+      update();
+    });
+  });
+
+  [peopleEl, hoursEl, salaryEl, effEl, founderEl].forEach((el) => {
+    el.addEventListener('input', update);
+    el.addEventListener('change', update);
+  });
+
+  copyBtn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(lastSummaryText);
+      copyFeedback.textContent = 'Resumen copiado. Puedes pegarlo directo en tu equipo o por DM.';
+      setTimeout(() => {
+        copyFeedback.textContent = '';
+      }, 3500);
+    } catch {
+      copyFeedback.textContent = 'No se pudo copiar automáticamente; selecciona el resultado en pantalla.';
+    }
+  });
+
+  update();
+</script>
