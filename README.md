@@ -68,14 +68,15 @@ docs/
 worker/
   index.ts                API del formulario (/api/contacto), aviso Resend y bandeja protegida
 src/
-  assets/                 Ilustraciones propias (hero, servicios, blog)
-  components/             Header, footer, tarjetas, formulario, embed de Cal.com, SEO...
+  assets/                 Ilustraciones propias (hero, servicios, blog) y posters de demos (demos/)
+  components/             Header, footer, MobileStickyCta, DemoVideoCard, tarjetas, formulario, Cal.com, SEO...
   content/
     blog/                 Artículos en Markdown
     servicios/            Servicios en Markdown
   content.config.ts       Esquemas Zod de las colecciones
   data/
     categories.ts         Categorías del blog
+    demos.ts              Registro tipado de vídeos demo y posters optimizados
     site.ts               Nombre, email, redes, navegación
   layouts/                BaseLayout y LegalLayout
   lib/
@@ -84,12 +85,14 @@ src/
     contact-form-machine.ts   Estados explícitos del formulario de contacto
     content.ts            Consultas y orden de las colecciones
     format.ts             Fechas, tiempo de lectura
-    jsonld.ts             Schemas de Organization, Service, Article, FAQ...
-  pages/                  Rutas del sitio
-  styles/global.css       Tokens de diseño y estilos globales
+    jsonld.ts             Schemas de Organization/ProfessionalService, Service, Article, FAQ, WebPage, VideoObject...
+  pages/                  Rutas del sitio (Home, /servicios/, /agencia-automatizacion-n8n/, /calculadora-roi/, /blog/, /contacto/...)
+  styles/global.css       Tokens de diseño, motion CSS puro (@view-transition, .reveal-up) y estilos globales
 public/
   _headers                Cabeceras de seguridad y caché para Workers static assets
+  llms.txt                Resumen estructurado GEO/AEO para agentes y motores de IA
   robots.txt
+  videos/                 Demostraciones MP4 optimizadas (preload="none" bajo fachada click-to-play)
   og-image.png
   favicons
 scripts/
@@ -236,6 +239,7 @@ El archivo `.nvmrc` fija Node `22.23.4`. Si Cloudflare usa otra versión, define
 - `X-Permitted-Cross-Domain-Policies: none`.
 - Caché inmutable de un año para los assets con hash de `/_astro/*`.
 - Caché de una hora para `/rss.xml`.
+- Caché de 30 días (`stale-while-revalidate` 24 h) para `/videos/*` y de 7 días para `/og-image.png`.
 
 Las respuestas de `/api/*` las genera el Worker, así que `_headers` no se aplica a ellas: el propio código añade `Cache-Control: no-store` y `X-Content-Type-Options: nosniff`.
 
@@ -245,14 +249,14 @@ La CSP de scripts y estilos se genera en build con `security.csp` de Astro (`ast
 
 ## SEO técnico
 
-- `lang="es"` en todas las páginas.
+- `lang="es"` en todas las páginas, `og:locale` (`es_ES`) y `og:locale:alternate` (`es_419`).
 - Título, descripción, canonical y Open Graph por página.
 - `og:image` absoluta; las imágenes de blog y servicios usan sus dimensiones reales.
-- JSON-LD: `Organization`, `WebSite`, `BreadcrumbList`, `Service`, `FAQPage`, `Article` y `Person`.
-- Sitemap generado por `@astrojs/sitemap` en `/sitemap-index.xml`.
-- `robots.txt` con referencia al sitemap.
+- JSON-LD: `Organization` / `ProfessionalService`, `WebSite`, `WebPage` (`dateModified`), `BreadcrumbList`, `Service`, `FAQPage`, `Article`, `Person`, `WebApplication` y `VideoObject`.
+- Sitemap jerarquizado generado por `@astrojs/sitemap` en `/sitemap-index.xml`.
+- `robots.txt` habilitado para rastreo SEO y bots de IA + `public/llms.txt` para GEO/AEO.
 - `/gracias/` y `/404` con `noindex, nofollow` y excluidos del sitemap.
-- Imágenes optimizadas con `<Image>` de Astro y formatos WebP.
+- Imágenes optimizadas con `<Image>` / `<Picture>` de Astro en formatos AVIF/WebP (incluyendo fachada Zero-CLS diferida para los 3 vídeos demo).
 - Fuentes autoalojadas con Fontsource y precarga de los subsets latinos.
 
 ## Assets de marca

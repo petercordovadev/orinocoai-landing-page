@@ -37,8 +37,7 @@ Si falta un dato real, deja un texto explícito de pendiente o pregunta al propi
 - Ubicación: Ciudad Bolívar, Venezuela.
 - Email: `hola@orinocoaisolutions.com` (centralizado en `src/data/site.ts`).
 - Mercados: Latinoamérica y España.
-- Redes: Instagram, Threads, X y LinkedIn personal de `petercordovadev`.
-- La página de empresa de LinkedIn está pendiente. Cuando exista, añádela en `site.linkedinCompany`.
+- Redes activas: X y LinkedIn personal de `petercordovadev`, más página de empresa en LinkedIn (`site.linkedinCompany`). Instagram y Threads fueron retirados del sitio.
 
 ## 4. Reglas de SEO
 
@@ -53,11 +52,15 @@ Cada página nueva debe cumplir:
 - Enlaces internos con ruta absoluta y barra final: `/servicios/`, `/blog/`, `/contacto/`.
 - Texto alternativo descriptivo en todas las imágenes. No repitas el título si no aporta contexto.
 - JSON-LD cuando corresponda:
-  - `Organization` y `WebSite`: globales, ya están en `SEO.astro`.
-  - `Service` y `FAQPage`: páginas de servicio.
+  - `Organization` / `ProfessionalService` y `WebSite`: globales, ya están en `SEO.astro`.
+  - `Service` y `FAQPage`: páginas de servicio y landings comerciales.
+  - `WebPage` (`dateModified`): páginas BOFU como `/agencia-automatizacion-n8n/`.
+  - `VideoObject`: tarjetas de demostración en `DemoVideoCard.astro`.
+  - `WebApplication`: herramienta interactiva `/calculadora-roi/`.
   - `Article`: artículos del blog.
-  - `BreadcrumbList`: lo genera `Breadcrumbs.astro`.
+  - `BreadcrumbList`: lo genera `Breadcrumbs.astro` (no duplicar manualmente en `jsonLd`).
   - `Person`: página Sobre Orinoco.
+- GEO/AEO: `public/robots.txt` abierto a bots IA + `public/llms.txt` sincronizado con la oferta confirmada.
 - `noindex, nofollow` solo en `/gracias/` y en la página 404.
 - Excluir `/gracias/` y `/404` del sitemap en `astro.config.mjs`.
 - No crear rutas en inglés, con guiones bajos ni con mayúsculas.
@@ -104,6 +107,13 @@ El slug sale del nombre del archivo. Usa kebab-case y sin guiones bajos.
 - El verde primario no se usa para texto normal sobre fondo oscuro (contraste insuficiente). El ámbar se usa para CTA y enlaces clave, con texto oscuro.
 - Verifica contraste AA antes de añadir combinaciones nuevas. No uses texto atenuado con opacidades inferiores al 80 % sobre superficies.
 - Respeta `prefers-reduced-motion`.
+
+### Páginas interactivas y activos CRO
+
+- Al añadir lógica cliente en nuevas rutas interactivas (como `/calculadora-roi/`), ubicar los scripts dentro del `body` de `BaseLayout` con inicialización segura en `DOMContentLoaded` (convención verificada en producción en `13effe6`).
+- Antes de desplegar cualquier ruta nueva o activo CRO, auditar obligatoriamente:
+  1. **Copy:** lenguaje directo, conversacional y sin adornos corporativos (referencia estilística Romuald Fons / Isra Bravo).
+  2. **UX *user-first*:** cero fricciones de comprensión o uso para que cualquier decisor utilice la herramienta en segundos sin instrucciones adicionales.
 
 ### Cal.com
 
@@ -208,3 +218,7 @@ Comprueba además:
 - [x] Contraste AA.
 - [x] Sin datos inventados.
 - [x] Sin secretos en el repositorio.
+
+## Regla de cierre documental
+
+> **Regla de cierre documental:** Cada vez que modifiques, renombres o muevas archivos `.md` o cambies la estructura de directorios en este proyecto, ejecuta `/home/peterjcm/.local/bin/vault_guard.py` al finalizar para verificar si alguna nota del Obsidian Vault quedó rota o desactualizada.

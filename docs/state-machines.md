@@ -121,10 +121,15 @@ Cada `<details>` es una máquina nativa de dos estados (`abierto`/`cerrado`). No
 
 Hay dos caminos y no comparten estado en el cliente:
 
-- Formulario: el éxito se muestra en `/contacto/`; no redirige, por requisito del proyecto.
-- Cal.com: la redirección posterior a la reserva se configura en Cal.com hacia `/gracias/`, que es `noindex, nofollow`.
+- Formulario: el éxito se muestra en `/contacto/`; no redirige, por requisito del proyecto. Acepta un parámetro opcional `?resumen=...` (p. ej. desde `/calculadora-roi/`) para pre-rellenar el campo de mensaje y ofrece chips rápidos opcionales de proceso.
+- Cal.com: la redirección posterior a la reserva se configura en Cal.com hacia `/gracias/`, que es `noindex, nofollow`. Desde `/calculadora-roi/` se adjunta `?notes=...` al enlace de agenda con el resumen calculado (y cuando `netMonthlySavings <= 0`, el CTA principal redirige a `/contacto/?resumen=...` en lugar de empujar a Cal.com).
 
 No unificar ambos caminos sin revisar el contrato del formulario y la configuración de Cal.com.
+
+## Fachada de vídeos demo y barra móvil
+
+- `src/components/DemoVideoCard.astro`: fachada Zero-CLS con `<Picture>` diferido; al pulsar Play monta `<video controls autoplay playsinline>` bajo demanda y pausa otros vídeos activos en la página (con fallback `<noscript>`).
+- `src/components/MobileStickyCta.astro`: barra fija solo en móvil (`<768 px`) que aparece tras `scrollY > 360` con `inert`/`aria-hidden` cuando está oculta; se desactiva automáticamente en `/contacto/`, `/gracias/` y `/calculadora-roi/`.
 
 ## Contenido y build
 
