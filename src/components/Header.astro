@@ -12,7 +12,10 @@ function isActive(href: string): boolean {
 }
 ---
 
-<header class="sticky top-0 z-50 border-b border-river/20 bg-night/88 backdrop-blur-xl">
+<header
+  data-site-header
+  class="sticky top-0 z-50 border-b border-river/20 bg-night/88 backdrop-blur-md backdrop-saturate-150"
+>
   <div class="h-[2px] w-full bg-gradient-to-r from-transparent via-river/70 to-amber/60" aria-hidden="true"></div>
   <div class="container-page flex h-[4.5rem] items-center justify-between gap-6">
     <Wordmark />
@@ -39,12 +42,12 @@ function isActive(href: string): boolean {
 
     <div class="flex items-center gap-3">
       <div class="hidden md:block">
-        <Button href={cal.href} size="sm">Solicitar auditoría (15 min)</Button>
+        <Button href={cal.href} size="sm">Auditoría (15 min)</Button>
       </div>
 
       <details class="group relative lg:hidden" data-machine="mobile-menu" data-state="closed">
         <summary
-          class="flex h-10 w-10 cursor-pointer list-none items-center justify-center rounded-full border border-white/10 text-ink transition-colors hover:border-cyan/50 hover:text-cyan [&::-webkit-details-marker]:hidden"
+          class="flex h-11 w-11 cursor-pointer list-none items-center justify-center rounded-full border border-white/10 text-ink transition-colors hover:border-cyan/50 hover:text-cyan [&::-webkit-details-marker]:hidden"
         >
           <span class="sr-only group-open:hidden">Abrir menú de navegación</span>
           <span class="sr-only hidden group-open:inline">Cerrar menú de navegación</span>

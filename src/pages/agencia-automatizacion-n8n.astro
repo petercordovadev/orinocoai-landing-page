@@ -5,7 +5,7 @@ import Faq from '../components/Faq.astro';
 import PageHero from '../components/PageHero.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { cal } from '../lib/cal';
-import { breadcrumbSchema, faqSchema, serviceSchema } from '../lib/jsonld';
+import { faqSchema, serviceSchema, webPageSchema } from '../lib/jsonld';
 
 const comparisonRows = [
   {
@@ -34,21 +34,21 @@ const architectures = [
   {
     tag: 'Ventas y Soporte',
     title: 'Agente Comercial 24/7 (WhatsApp + CRM + PDF)',
-    metric: 'FRT <15 s · +25–40 % agendamientos',
+    metric: 'FRT <15 s · escalado humano',
     text: 'Responde texto y voz en WhatsApp, consulta tarifas reales en base de datos, cualifica al prospecto, actualiza el CRM y genera presupuestos en PDF al instante.',
     href: '/servicios/chatbots-y-agentes-de-ia/',
   },
   {
     tag: 'Administración y Finanzas',
     title: 'Operador Documental y Conciliación (Facturas → ERP)',
-    metric: '85 % menos carga manual · tolerancia 2 %',
+    metric: 'Cruce PDF vs. OC · tolerancia 2 %',
     text: 'Extrae datos estructurados de facturas y albaranes PDF, cruza importes contra órdenes de compra y dispara alerta ejecutiva por WhatsApp/Telegram ante cualquier sobrecoste.',
     href: '/servicios/automatizacion-de-procesos/',
   },
   {
     tag: 'Pipeline Comercial',
     title: 'Motor de Reactivación de Presupuestos CRM',
-    metric: 'Recupera 10–18 % de propuestas dormidas',
+    metric: 'Disparo a los 7 días · control anti-spam',
     text: 'Detecta oportunidades sin respuesta tras 7 días, redacta seguimientos breves (<45 palabras) con bloqueo anti-spam y avisa al comercial solo cuando el cliente contesta.',
     href: '/servicios/integraciones-entre-herramientas/',
   },
@@ -83,17 +83,19 @@ const faqs = [
 ];
 
 const jsonLd = [
+  webPageSchema({
+    url: '/agencia-automatizacion-n8n/',
+    name: 'Agencia de Automatización n8n Self-Hosted B2B | Orinoco AI Solutions',
+    description:
+      'Implementación de n8n 3.0 self-hosted en Docker para empresas B2B (15–150 empleados) en España y LATAM. Coste plano, despliegue <14 días y validación Modo Sombra 48 h.',
+    dateModified: '2027-01-02',
+  }),
   serviceSchema({
     name: 'Agencia de Automatización con n8n Self-Hosted para Empresas B2B',
     description:
       'Implementación, auditoría y operación continua de sistemas agénticos en n8n 3.0 self-hosted (Docker) para empresas B2B de 15 a 150 empleados en España y Latinoamérica.',
     url: '/agencia-automatizacion-n8n/',
   }),
-  breadcrumbSchema([
-    { name: 'Inicio', url: '/' },
-    { name: 'Servicios', url: '/servicios/' },
-    { name: 'Agencia de Automatización n8n', url: '/agencia-automatizacion-n8n/' },
-  ]),
   faqSchema(faqs),
 ];
 ---
@@ -112,7 +114,7 @@ const jsonLd = [
 >
   <PageHero
     eyebrow="Agencia de Automatización n8n · Infraestructura Soberana"
-    title="Automatización B2B con n8n self-hosted: coste plano, datos tuyos y despliegue en <14 días."
+    title="Agencia de automatización n8n self-hosted: coste plano y datos tuyos."
     description="Diseñamos, desplegamos y operamos sistemas agénticos sobre n8n 3.0 en Docker para empresas de 15 a 150 empleados en España y Latinoamérica. Sin peajes por tarea ni cajas negras."
     breadcrumbs={[
       { label: 'Inicio', href: '/' },
@@ -146,6 +148,10 @@ const jsonLd = [
         <p class="mt-1 text-xs leading-5 text-muted">España (~1,9 m) · LATAM (~3,6 m).</p>
       </div>
     </div>
+
+    <p class="mt-6 text-xs text-muted">
+      Actualizado: <time datetime="2027-01-02">enero 2027</time>
+    </p>
   </PageHero>
 
   <section class="container-page py-16 md:py-24">
@@ -207,12 +213,16 @@ const jsonLd = [
           n8n Self-Hosted vs. Make y Zapier en operaciones B2B reales.
         </h2>
         <p class="mt-4 text-base leading-7 text-muted">
-          Make y Zapier son útiles para prototipos iniciales. Cuando procesas miles de mensajes de WhatsApp, facturas y
-          actualizaciones de CRM cada mes, el modelo de cobro por operación castiga tu crecimiento.
+          Diferencias técnicas, de propiedad y de estructura de costes al operar con miles de ejecuciones mensuales.
         </p>
       </div>
 
-      <div class="card mt-10 overflow-x-auto p-2 md:p-4">
+      <div
+        class="card mt-10 overflow-x-auto p-2 md:p-4"
+        role="region"
+        aria-label="Comparativa n8n self-hosted frente a Make y Zapier"
+        tabindex="0"
+      >
         <table class="table-orinoco min-w-[640px]">
           <thead>
             <tr>

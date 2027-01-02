@@ -12,9 +12,10 @@ interface Props {
   description: string;
   breadcrumbs?: Crumb[];
   align?: 'left' | 'center';
+  compact?: boolean;
 }
 
-const { eyebrow, title, description, breadcrumbs = [], align = 'left' } = Astro.props;
+const { eyebrow, title, description, breadcrumbs = [], align = 'left', compact = false } = Astro.props;
 ---
 
 <section class="relative overflow-hidden border-b border-river/20">
@@ -45,12 +46,39 @@ const { eyebrow, title, description, breadcrumbs = [], align = 'left' } = Astro.
     />
   </svg>
 
-  <div class="container-page relative pb-14 pt-10 md:pb-20 md:pt-14">
+  <div
+    class:list={[
+      'container-page relative',
+      compact ? 'pb-8 pt-6 md:pb-10 md:pt-8' : 'pb-14 pt-10 md:pb-20 md:pt-14',
+    ]}
+  >
     {breadcrumbs.length > 0 && <Breadcrumbs items={breadcrumbs} />}
-    <div class:list={['mt-10 max-w-3xl', align === 'center' && 'mx-auto text-center']}>
+    <div
+      class:list={[
+        'max-w-3xl',
+        compact ? 'mt-5' : 'mt-10',
+        align === 'center' && 'mx-auto text-center',
+      ]}
+    >
       {eyebrow && <p class="eyebrow">{eyebrow}</p>}
-      <h1 class="mt-5 text-4xl font-semibold text-ink sm:text-5xl md:text-6xl">{title}</h1>
-      <p class="mt-5 max-w-2xl text-base leading-7 text-muted md:text-lg">{description}</p>
+      <h1
+        class:list={[
+          'font-semibold text-ink',
+          compact
+            ? 'mt-3 text-3xl sm:text-4xl md:text-5xl'
+            : 'mt-5 text-4xl sm:text-5xl md:text-6xl',
+        ]}
+      >
+        {title}
+      </h1>
+      <p
+        class:list={[
+          'max-w-2xl text-base leading-7 text-muted',
+          compact ? 'mt-3' : 'mt-5 md:text-lg',
+        ]}
+      >
+        {description}
+      </p>
       <slot />
     </div>
   </div>

@@ -65,6 +65,32 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY?.trim() ?? ''
 
   <div class="mt-5">
     <label for="message" class="mb-2 block text-sm font-medium text-ink">¿Qué quieres resolver? <span class="text-amber">*</span></label>
+    <div class="mb-3 flex flex-wrap gap-2" role="group" aria-label="Plantillas rápidas opcionales">
+      <button
+        type="button"
+        data-quick-chip
+        data-template="Queremos responder y cualificar leads de WhatsApp en menos de 15 segundos. Nuestro equipo es de [X] personas y hoy usamos [CRM / herramientas]."
+        class="rounded-full border border-river/35 bg-night/60 px-3 py-1.5 text-xs text-cyan transition-colors hover:border-cyan hover:bg-cyan/10 hover:text-ink"
+      >
+        WhatsApp comercial &lt;15 s
+      </button>
+      <button
+        type="button"
+        data-quick-chip
+        data-template="Queremos automatizar la conciliación de facturas con proveedores y detectar sobrecostes. Procesamos unas [X] facturas al mes con [ERP / herramientas]."
+        class="rounded-full border border-river/35 bg-night/60 px-3 py-1.5 text-xs text-cyan transition-colors hover:border-cyan hover:bg-cyan/10 hover:text-ink"
+      >
+        Conciliación de facturas
+      </button>
+      <button
+        type="button"
+        data-quick-chip
+        data-template="Tenemos presupuestos enviados sin seguimiento en nuestro CRM ([herramienta]) y queremos reactivar esas oportunidades sin saturar al equipo comercial."
+        class="rounded-full border border-river/35 bg-night/60 px-3 py-1.5 text-xs text-cyan transition-colors hover:border-cyan hover:bg-cyan/10 hover:text-ink"
+      >
+        Reactivar presupuestos CRM
+      </button>
+    </div>
     <textarea
       id="message"
       name="message"
@@ -89,8 +115,8 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY?.trim() ?? ''
     />
     <div>
       <label for="privacy" class="text-xs leading-5 text-muted">
-        He leído y acepto la <a href="/privacidad/" class="link-inline">política de privacidad</a>. Uso estos datos
-        únicamente para responder a mi solicitud.
+        He leído y acepto la <a href="/privacidad/" class="link-inline">política de privacidad</a>. Acepto que
+        Orinoco AI Solutions use estos datos únicamente para responder a esta solicitud.
       </label>
       <p id="error-privacy" data-error-for="privacy" class="mt-2 hidden text-xs text-amber"></p>
     </div>
@@ -212,8 +238,8 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY?.trim() ?? ''
       name: 'Escribe tu nombre (entre 2 y 120 caracteres).',
       email: 'Escribe un correo válido, por ejemplo nombre@dominio.com.',
       company: 'El nombre de la empresa no puede superar los 120 caracteres.',
-      message: 'Cuéntame un poco más: entre 20 y 5000 caracteres.',
-      privacy: 'Necesito tu aceptación para poder responderte.',
+      message: 'Cuéntanos un poco más: entre 20 y 5000 caracteres.',
+      privacy: 'Necesitamos tu aceptación para poder responderte.',
       turnstile: 'Completa la verificación de seguridad antes de enviar.',
     };
 
@@ -338,14 +364,14 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY?.trim() ?? ''
           'message',
           messageValue.length > MAX_MESSAGE
             ? `El mensaje no puede superar los ${MAX_MESSAGE} caracteres.`
-            : 'Cuéntame un poco más: al menos 20 caracteres.',
+            : 'Cuéntanos un poco más: al menos 20 caracteres.',
         );
         valid = false;
         firstInvalid = firstInvalid ?? fields.message;
       }
 
       if (!fields.privacy?.checked) {
-        setError('privacy', 'Necesito tu aceptación para poder responderte.');
+        setError('privacy', 'Necesitamos tu aceptación para poder responderte.');
         valid = false;
         firstInvalid = firstInvalid ?? fields.privacy;
       }
@@ -380,6 +406,37 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY?.trim() ?? ''
       fields[key]?.addEventListener('input', () => handleFieldChange(key));
       fields[key]?.addEventListener('change', () => handleFieldChange(key));
     });
+
+    const quickChips = form.querySelectorAll<HTMLButtonElement>('[data-quick-chip]');
+    quickChips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        const template = chip.dataset.template?.trim();
+        if (!template || !fields.message) return;
+        fields.message.value = template.slice(0, MAX_MESSAGE);
+        handleFieldChange('message');
+        fields.message.focus();
+        fields.message.setSelectionRange(fields.message.value.length, fields.message.value.length);
+      });
+    });
+
+    let prefilledFromQuery = false;
+    const prefillFromQuery = () => {
+      if (prefilledFromQuery || !fields.message) return;
+      prefilledFromQuery = true;
+      const params = new URLSearchParams(window.location.search);
+      const resumen = params.get('resumen')?.trim();
+      if (!resumen) return;
+      if (!fields.message.value.trim()) {
+        fields.message.value = resumen.slice(0, MAX_MESSAGE);
+        handleFieldChange('message');
+      }
+    };
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', prefillFromQuery, { once: true });
+    } else {
+      prefillFromQuery();
+    }
 
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
@@ -486,7 +543,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY?.trim() ?? ''
         dispatch({ type: 'SUCCESS' });
         showStatus(
           'success',
-          'Mensaje recibido. Te escribiré al correo que indicaste para continuar la conversación.',
+          'Mensaje recibido. Te escribiremos al correo que indicaste para continuar la conversación.',
         );
       } catch {
         dispatch({ type: 'FAILURE' });

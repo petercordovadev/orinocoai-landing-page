@@ -29,6 +29,11 @@ const faqs = [
       'Trabajamos con Precio Único Global en USD y EUR. En España, liberar 1 FTE (2.400 €/mes coste empresa) amortiza la implementación en ~1,9 meses. En LATAM, liberar 1,5 FTE amortiza la inversión en ~3,6 meses. Lo calculamos con tus números exactos en la auditoría de 15 min.',
   },
   {
+    question: '¿Cómo funciona la Cláusula Modo Sombra 48 h antes de pasar a producción?',
+    answer:
+      'Antes de que el sistema responda a un cliente real o valide una factura en producción, corre 48 horas en paralelo sobre 20 casos reales de tu operación. Tu equipo revisa cada decisión y solo activamos producción cuando apruebas su comportamiento.',
+  },
+  {
     question: '¿La IA puede inventar precios o aprobar un pago erróneo?',
     answer:
       'Nunca. Separamos IA (lenguaje y contexto) de reglas deterministas (cálculos, tarifas y tolerancias). Si una factura desvía más de la tolerancia o un prospecto pide algo fuera de política, el sistema se bloquea y escala a tu equipo.',
@@ -54,32 +59,32 @@ const homeJsonLd = faqSchema(faqs);
 
 const problems = [
   {
+    number: '01',
     title: 'Leads que se enfrían en WhatsApp',
     text: 'Tardar horas en responder o cotizar te hace regalar ventas que ya pagaste en captación. Un sistema conectado responde y cualifica en <15 s.',
-    icon: 'repeat',
   },
   {
+    number: '02',
     title: 'Sobrecostes invisibles en facturas',
     text: 'Revisar PDFs a ojo entre administración y compras deja pasar desvíos de precio, pagos duplicados y horas hombre quemadas (28.800 €/año por FTE en España; $19.800 USD/año en LATAM).',
-    icon: 'nodes',
   },
   {
+    number: '03',
     title: 'Presupuestos muertos en el CRM',
     text: 'Oportunidades cotizadas que nadie vuelve a tocar porque el equipo comercial vive apagando fuegos. Dinero ya trabajado que se evapora en silencio.',
-    icon: 'compass',
   },
 ];
 
 const steps = [
   {
     number: '01',
-    title: 'Auditoría de Cuellos de Botella (15 min)',
-    text: 'Cuantificamos cuánto te cuesta hoy el proceso lento en EUR o USD y proyectamos tu payback antes de tocar una línea de código.',
+    title: 'Auditoría y Precio Único Global (15 min)',
+    text: 'Cuantificamos cuánto te cuesta hoy el proceso lento en EUR o USD, cerramos un Precio Único Global sin sorpresas y proyectamos tu payback antes de escribir una línea de código.',
   },
   {
     number: '02',
-    title: 'Construcción y pruebas de estrés (<14 días)',
-    text: 'Montamos el sistema sobre tus canales actuales (WhatsApp, CRM, ERP/facturación), lo rompemos en pruebas y fijamos alertas y freno de mano humano.',
+    title: 'Construcción y Modo Sombra 48 h (<14 días)',
+    text: 'Montamos el sistema sobre tus canales actuales (WhatsApp, CRM, ERP/facturación) y lo validamos 48 horas en Modo Sombra sobre 20 casos reales con freno de mano humano antes de salir a producción.',
   },
   {
     number: '03',
@@ -115,7 +120,7 @@ const steps = [
           <span class="text-xs font-medium text-muted">Empresas B2B · 15–150 personas</span>
         </div>
         <h1 class="mt-6 max-w-3xl text-5xl font-semibold leading-[1.02] text-ink sm:text-6xl lg:text-7xl">
-          Tu equipo no es lento. Está atrapado en procesos que te cuestan <span class="text-cyan">margen EBITDA</span>.
+          Tu equipo no es lento. Tus procesos manuales queman <span class="text-cyan">margen EBITDA</span>.
         </h1>
         <p class="mt-7 max-w-xl text-base leading-7 text-muted md:text-lg md:leading-8">
           Diseñamos e instalamos sistemas operativos con IA que responden WhatsApp en &lt;15 segundos, concilian
@@ -123,12 +128,12 @@ const steps = [
           humano.
         </p>
         <div class="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-          <Button href={cal.href} size="lg" class="whitespace-nowrap text-center">
-            Solicitar auditoría operativa (15 min)
+          <Button href={cal.href} size="lg">
+            Solicitar auditoría (15 min)
           </Button>
-          <Button href="#demos" variant="secondary" size="lg" class="whitespace-nowrap">Ver demos en vivo (58 s)</Button>
+          <Button href="#demos" variant="secondary" size="lg">Ver demos en vivo (58 s)</Button>
         </div>
-        <p class="mt-6 flex items-center gap-2 text-xs text-muted/85">
+        <p class="mt-6 flex items-center gap-2 text-xs text-muted">
           <span class="h-1.5 w-1.5 rounded-full bg-river" aria-hidden="true"></span>
           Solo para COOs, CFOs y CEOs con equipo activo (15–150 personas) y fricción operativa medible.
         </p>
@@ -142,24 +147,26 @@ const steps = [
             alt="Ilustración abstracta de líneas de río que representan procesos, datos y decisiones conectadas."
             width={760}
             height={760}
+            widths={[480, 768, 1024]}
+            sizes="(min-width: 1024px) 42vw, 100vw"
             format="webp"
             loading="eager"
             fetchpriority="high"
             class="h-auto w-full rounded-[1.6rem] object-cover"
           />
-          <div class="absolute inset-x-5 bottom-5 rounded-2xl border border-white/10 bg-night/85 p-4 backdrop-blur-md">
+          <div class="absolute inset-x-4 bottom-4 rounded-2xl border border-white/10 bg-night/90 p-4 backdrop-blur-md sm:inset-x-5 sm:bottom-5">
             <div class="grid grid-cols-3 gap-2 text-center">
               <div>
-                <span class="block font-display text-xs font-medium text-cyan">FRT &lt;15 s</span>
-                <span class="mt-1 block text-[0.65rem] uppercase tracking-[0.12em] text-muted/80">respuesta</span>
+                <span class="block font-display text-xl font-semibold tabular-nums text-cyan md:text-2xl">&lt;15 s</span>
+                <span class="mt-1 block text-xs text-muted">Respuesta</span>
               </div>
-              <div class="border-x border-white/10">
-                <span class="block font-display text-xs font-medium text-cyan">&lt;14 días</span>
-                <span class="mt-1 block text-[0.65rem] uppercase tracking-[0.12em] text-muted/80">despliegue</span>
+              <div class="border-x border-white/10 px-1">
+                <span class="block font-display text-xl font-semibold tabular-nums text-cyan md:text-2xl">&lt;14 días</span>
+                <span class="mt-1 block text-xs text-muted">Despliegue</span>
               </div>
               <div>
-                <span class="block font-display text-xs font-medium text-cyan">1,9–3,6 m</span>
-                <span class="mt-1 block text-[0.65rem] uppercase tracking-[0.12em] text-muted/80">payback</span>
+                <span class="block font-display text-xl font-semibold tabular-nums text-cyan md:text-2xl">1,9–3,6 m</span>
+                <span class="mt-1 block text-xs text-muted">Payback</span>
               </div>
             </div>
           </div>
@@ -182,37 +189,34 @@ const steps = [
           </p>
         </div>
 
-        <div class="grid gap-4 sm:grid-cols-3">
-          {
-            problems.map((problem) => (
-              <article class="card p-5">
-                <span class="flex h-10 w-10 items-center justify-center rounded-xl border border-river/35 bg-river/10 text-cyan">
-                  {problem.icon === 'repeat' && (
-                    <svg class="h-5 w-5" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                      <path d="M4 7a6 6 0 0 1 10.5-2M16 13A6 6 0 0 1 5.5 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
-                      <path d="M14 2v3h-3M6 18v-3h3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-                    </svg>
-                  )}
-                  {problem.icon === 'nodes' && (
-                    <svg class="h-5 w-5" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                      <circle cx="4" cy="5" r="1.8" stroke="currentColor" stroke-width="1.3" />
-                      <circle cx="16" cy="6" r="1.8" stroke="currentColor" stroke-width="1.3" />
-                      <circle cx="10" cy="16" r="1.8" stroke="currentColor" stroke-width="1.3" />
-                      <path d="m5.6 6.1 8.6-.1M5.2 6.6l3.9 7.6M14.9 7.5l-3.7 7" stroke="currentColor" stroke-width="1.3" />
-                    </svg>
-                  )}
-                  {problem.icon === 'compass' && (
-                    <svg class="h-5 w-5" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                      <circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="1.4" />
-                      <path d="m12.8 7.2-1.6 4-4 1.6 1.6-4 4-1.6Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" />
-                    </svg>
-                  )}
-                </span>
-                <h3 class="mt-5 font-display text-base font-semibold text-ink">{problem.title}</h3>
-                <p class="mt-2 text-sm leading-6 text-muted">{problem.text}</p>
-              </article>
-            ))
-          }
+        <div>
+          <ol class="divide-y divide-white/10 border-y border-white/10">
+            {
+              problems.map((problem) => (
+                <li class="grid gap-3 py-6 sm:grid-cols-[3.5rem_1fr] sm:items-baseline sm:gap-6 md:py-7">
+                  <span class="font-display text-2xl font-semibold tabular-nums tracking-[0.06em] text-amber md:text-3xl">
+                    {problem.number}
+                  </span>
+                  <div>
+                    <h3 class="font-display text-lg font-semibold text-ink md:text-xl">{problem.title}</h3>
+                    <p class="mt-2 text-sm leading-6 text-muted md:text-base md:leading-7">{problem.text}</p>
+                  </div>
+                </li>
+              ))
+            }
+          </ol>
+
+          <div class="mt-7 flex flex-col items-start justify-between gap-4 rounded-2xl border border-cyan/25 bg-night/55 p-5 sm:flex-row sm:items-center md:p-6">
+            <div>
+              <p class="font-display text-base font-semibold text-ink">¿Cuánto te cuesta esto al año?</p>
+              <p class="mt-1 text-sm text-muted">
+                Estima tu fuga operativa anual en EUR o USD antes de agendar.
+              </p>
+            </div>
+            <Button href="/calculadora-roi/" variant="secondary" size="md">
+              Calcúlalo en 60 segundos
+            </Button>
+          </div>
         </div>
       </div>
     </div>
@@ -238,7 +242,7 @@ const steps = [
     </div>
   </section>
 
-  <section id="demos" class="border-t border-white/5 bg-night/45">
+  <section id="demos" class="border-t border-white/5 bg-[#071216]">
     <div class="container-page py-20 md:py-28">
       <div class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
         <div class="max-w-2xl">
@@ -251,7 +255,7 @@ const steps = [
             subtítulos y el punto exacto donde entra el control humano.
           </p>
         </div>
-        <Button href={cal.href} variant="ghost" size="md">Solicitar Auditoría (15 min)</Button>
+        <Button href={cal.href} variant="ghost" size="md">Solicitar auditoría (15 min)</Button>
       </div>
 
       <div class="mt-10 space-y-6">
@@ -259,6 +263,19 @@ const steps = [
 
         <div class="grid gap-6 lg:grid-cols-2">
           {secondaryDemos.map((demo) => <DemoVideoCard demo={demo} headingLevel={3} />)}
+        </div>
+      </div>
+
+      <div class="mt-10 flex flex-col items-start justify-between gap-5 rounded-2xl border border-river/30 bg-surface/80 p-6 md:flex-row md:items-center md:p-8">
+        <div>
+          <p class="font-display text-xl font-semibold text-ink">¿Quieres ver cómo operaría en tu empresa?</p>
+          <p class="mt-1.5 text-sm leading-6 text-muted">
+            Revisamos tu flujo actual en 15 minutos y te mostramos dónde se recupera el margen primero.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3">
+          <Button href={cal.href} size="md">Solicitar auditoría (15 min)</Button>
+          <Button href="/calculadora-roi/" variant="secondary" size="md">Calcular mi fuga en 60 s</Button>
         </div>
       </div>
     </div>
@@ -290,7 +307,23 @@ const steps = [
         }
       </ol>
 
-      <div class="mt-8 grid gap-5 md:grid-cols-2">
+      <div class="mt-8 rounded-2xl border border-amber/30 bg-amber/5 p-6 md:p-7">
+        <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+          <div class="max-w-3xl">
+            <p class="font-display text-xs font-medium uppercase tracking-[0.16em] text-amber">
+              Cláusula Modo Sombra (48 h / 20 casos reales) · Precio Único Global
+            </p>
+            <p class="mt-2 text-sm leading-6 text-ink/90 md:text-base">
+              Ningún sistema toca a tus clientes ni aprueba pagos a ciegas. Antes de salir a producción corre 48 horas
+              en paralelo sobre 20 casos reales validados por tu equipo, con alcance cerrado y Precio Único Global en
+              EUR o USD.
+            </p>
+          </div>
+          <Button href={cal.href} variant="secondary" size="md">Solicitar auditoría (15 min)</Button>
+        </div>
+      </div>
+
+      <div class="mt-6 grid gap-5 md:grid-cols-2">
         <div class="rounded-2xl border border-river/30 bg-night/55 p-6">
           <p class="font-display text-xs font-medium uppercase tracking-[0.16em] text-cyan">SÍ es para ti si</p>
           <p class="mt-3 text-sm leading-6 text-muted">
@@ -304,6 +337,16 @@ const steps = [
             Buscas un "chatbot barato" de adorno, quieres probar IA por curiosidad sin dolor económico real o
             esperas despedir a todo tu equipo mañana.
           </p>
+        </div>
+      </div>
+
+      <div class="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6">
+        <p class="text-sm text-muted">
+          ¿Encaja con tu operación actual? Revisa tu impacto estimado o agenda 15 minutos directos.
+        </p>
+        <div class="flex flex-wrap items-center gap-3">
+          <Button href="/calculadora-roi/" variant="ghost" size="sm">Calcular mi fuga en 60 s</Button>
+          <Button href={cal.href} size="sm">Solicitar auditoría (15 min)</Button>
         </div>
       </div>
     </div>
@@ -337,13 +380,13 @@ const steps = [
         <h2 class="mt-5 text-3xl font-semibold text-ink md:text-4xl">Pensamiento sistémico, no parches de moda.</h2>
         <div class="mt-5 space-y-4 text-base leading-7 text-muted">
           <p>
-            Soy Peter Córdova, fundador de Orinoco AI Solutions. Vengo de la Agroecología —una disciplina que
-            estudia cómo funcionan los sistemas vivos completos, no piezas sueltas— y de operar entornos de alta
-            velocidad.
+            En Orinoco AI Solutions partimos de una base poco habitual: nuestro fundador, Peter Córdova, viene de la
+            Agroecología —una disciplina que estudia cómo funcionan los sistemas vivos completos, no piezas sueltas— y
+            de operar entornos de alta velocidad.
           </p>
           <p>
-            Esa base define mi regla de oficio: nunca vendo un sistema que no haya probado, roto y calibrado antes
-            en casa.
+            Esa base define nuestra regla de oficio: nunca instalamos un sistema que no hayamos probado, roto y
+            calibrado antes en casa.
           </p>
           <p>
             Cuando conectamos tu WhatsApp, tu CRM y tus facturas, diseñamos un sistema con límites claros,
@@ -384,7 +427,7 @@ const steps = [
     <div class="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
       <div>
         <p class="eyebrow">Preguntas frecuentes</p>
-        <h2 class="mt-5 text-3xl font-semibold text-ink md:text-5xl">Lo que suele preguntarse antes de empezar.</h2>
+        <h2 class="mt-5 text-3xl font-semibold text-ink md:text-5xl">Preguntas directas antes de agendar.</h2>
         <p class="mt-5 max-w-sm text-base leading-7 text-muted">
           Si tu duda no está aquí, escríbenos. Respondemos con claridad, aunque la respuesta sea “todavía no es el
           momento”.

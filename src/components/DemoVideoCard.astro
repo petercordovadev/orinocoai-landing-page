@@ -1,5 +1,7 @@
 ---
+import { Picture } from 'astro:assets';
 import type { DemoVideo } from '../data/demos';
+import JsonLd from './JsonLd.astro';
 
 interface Props {
   demo: DemoVideo;
@@ -16,6 +18,17 @@ const {
 } = Astro.props;
 
 const HeadingTag = headingLevel === 2 ? 'h2' : 'h3';
+const siteBase = Astro.site ?? Astro.url;
+const videoJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'VideoObject',
+  name: demo.title,
+  description: demo.summary,
+  duration: demo.durationIso,
+  contentUrl: new URL(demo.videoSrc, siteBase).toString(),
+  thumbnailUrl: new URL(demo.posterImage.src, siteBase).toString(),
+  uploadDate: '2026-12-06',
+};
 ---
 
 <article
@@ -26,21 +39,65 @@ const HeadingTag = headingLevel === 2 ? 'h2' : 'h3';
       : 'flex h-full flex-col p-5',
   ]}
 >
-  <div class="relative overflow-hidden rounded-xl border border-river/30 bg-night shadow-glow">
-    <video
-      controls
-      playsinline
-      preload="none"
-      poster={demo.posterSrc}
-      width={1920}
-      height={1080}
-      aria-label={demo.ariaLabel}
-      class="aspect-video h-auto w-full bg-night object-cover"
+  <JsonLd data={videoJsonLd} />
+
+  <div
+    class="relative aspect-video overflow-hidden rounded-xl border border-river/30 bg-night shadow-glow"
+    data-demo-player
+    data-video-src={demo.videoSrc}
+    data-video-label={demo.ariaLabel}
+    data-video-poster={demo.posterImage.src}
+  >
+    <button
+      type="button"
+      data-demo-trigger
+      aria-label={`Reproducir demo: ${demo.title}`}
+      class="group relative block h-full w-full cursor-pointer text-left focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-cyan"
     >
-      <source src={demo.videoSrc} type="video/mp4" />
-      Tu navegador no admite la reproducción de video HTML5. Puedes
-      <a href={demo.videoSrc} class="text-cyan underline">descargar la demostración en MP4</a>.
-    </video>
+      <Picture
+        src={demo.posterImage}
+        formats={['avif', 'webp']}
+        widths={[480, 768, 1280]}
+        sizes="(min-width: 1024px) 50vw, 100vw"
+        loading="lazy"
+        decoding="async"
+        alt={demo.ariaLabel}
+        class="h-full w-full object-cover transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.02]"
+      />
+      <span
+        class="pointer-events-none absolute inset-0 bg-gradient-to-t from-night/80 via-night/25 to-night/10 transition-colors duration-300 group-hover:from-night/70 group-hover:via-night/15"
+        aria-hidden="true"
+      ></span>
+      <span class="pointer-events-none absolute inset-0 flex items-center justify-center">
+        <span class="flex h-14 w-14 items-center justify-center rounded-full border border-cyan/50 bg-night/80 text-ink shadow-lg backdrop-blur-md transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105 group-hover:border-amber group-hover:bg-amber group-hover:text-night md:h-16 md:w-16">
+          <svg class="ml-0.5 h-6 w-6 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11.1-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z" />
+          </svg>
+        </span>
+      </span>
+      <span class="pointer-events-none absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-night/85 px-2.5 py-1 text-xs font-medium text-ink backdrop-blur-sm">
+        <span>{demo.duration}</span>
+        <span class="text-muted" aria-hidden="true">·</span>
+        <span class="text-muted">Con subtítulos</span>
+      </span>
+    </button>
+
+    <noscript>
+      <video
+        controls
+        playsinline
+        preload="none"
+        poster={demo.posterImage.src}
+        width={1920}
+        height={1080}
+        aria-label={demo.ariaLabel}
+        class="absolute inset-0 h-full w-full bg-night object-cover"
+      >
+        <source src={demo.videoSrc} type="video/mp4" />
+        Tu navegador no admite la reproducción de video HTML5. Puedes
+        <a href={demo.videoSrc} class="text-cyan underline">descargar la demostración en MP4</a>.
+      </video>
+    </noscript>
   </div>
 
   <div class:list={['flex flex-col', featured ? '' : 'mt-5 flex-1']}>
@@ -65,8 +122,8 @@ const HeadingTag = headingLevel === 2 ? 'h2' : 'h3';
     <ul class="mt-4 space-y-2 border-t border-white/8 pt-4">
       {
         demo.highlights.map((item) => (
-          <li class="flex gap-2.5 text-xs leading-5 text-muted">
-            <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-amber" aria-hidden="true"></span>
+          <li class="flex gap-2.5 text-sm leading-6 text-muted">
+            <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-amber" aria-hidden="true"></span>
             <span>{item}</span>
           </li>
         ))
@@ -78,7 +135,7 @@ const HeadingTag = headingLevel === 2 ? 'h2' : 'h3';
         <div class="mt-5 pt-1">
           <a
             href={`/servicios/${demo.serviceSlug}/`}
-            class="inline-flex items-center gap-1.5 text-sm font-medium text-amber hover:underline"
+            class="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-amber hover:underline"
           >
             <span>{demo.serviceLabel}</span>
             <span aria-hidden="true">&rarr;</span>
@@ -88,3 +145,42 @@ const HeadingTag = headingLevel === 2 ? 'h2' : 'h3';
     }
   </div>
 </article>
+
+<script>
+  const pauseOtherVideos = (current?: HTMLVideoElement) => {
+    document.querySelectorAll<HTMLVideoElement>('video').forEach((v) => {
+      if (v !== current && !v.paused) v.pause();
+    });
+  };
+
+  const initDemoPlayers = () => {
+    document.querySelectorAll<HTMLElement>('[data-demo-player]').forEach((container) => {
+      const trigger = container.querySelector<HTMLButtonElement>('[data-demo-trigger]');
+      if (!trigger || trigger.dataset.bound === 'true') return;
+      trigger.dataset.bound = 'true';
+      trigger.addEventListener('click', () => {
+        const src = container.dataset.videoSrc;
+        if (!src) return;
+        pauseOtherVideos();
+        const video = document.createElement('video');
+        video.controls = true;
+        video.autoplay = true;
+        video.playsInline = true;
+        video.preload = 'auto';
+        video.src = src;
+        if (container.dataset.videoPoster) video.poster = container.dataset.videoPoster;
+        if (container.dataset.videoLabel) video.setAttribute('aria-label', container.dataset.videoLabel);
+        video.className = 'h-full w-full bg-night object-cover';
+        video.addEventListener('play', () => pauseOtherVideos(video));
+        trigger.replaceWith(video);
+        video.focus();
+      });
+    });
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initDemoPlayers, { once: true });
+  } else {
+    initDemoPlayers();
+  }
+</script>

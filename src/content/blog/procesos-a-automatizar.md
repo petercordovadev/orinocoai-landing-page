@@ -52,7 +52,7 @@ Si el proceso depende de información que solo existe en la cabeza de una person
 - **Reportes periódicos.** Datos que ya existen se consolidan y se envían con el mismo formato cada semana o cada mes.
 - **Preparación de documentos.** Plantillas que se completan con datos aprobados y quedan listas para revisión humana.
 
-En todos estos casos hay algo en común: el trabajo manual no aporta criterio, solo consume tiempo.
+En todos estos casos hay algo en común: el trabajo manual no aporta criterio, solo consume tiempo. Puedes ver cómo abordamos estos flujos en nuestro servicio de [automatización de procesos](/servicios/automatizacion-de-procesos/) y por qué desplegamos sobre [n8n self-hosted](/agencia-automatizacion-n8n/) para evitar peajes por ejecución cuando el volumen crece.
 
 ## Ejemplos que conviene pensar dos veces
 
@@ -75,4 +75,4 @@ Empieza por un proceso con impacto claro, esfuerzo acotado y riesgo manejable. U
 
 El primer paso es mirar el proceso con honestidad: quién lo ejecuta, qué herramientas toca, dónde se pierde tiempo y qué decisiones requieren criterio. Con ese mapa se puede decidir si conviene automatizar, simplificar o dejar como está.
 
-Si quieres revisar tu caso, podemos empezar por una conversación corta. No hace falta tener claro qué herramienta pedir; hace falta entender qué está frenando la operación.
+Si quieres revisar tu caso, puedes estimar primero cuánto te cuesta hoy el trabajo repetitivo en la [calculadora de ROI](/calculadora-roi/) o empezar por una conversación corta. No hace falta tener claro qué herramienta pedir; hace falta entender qué está frenando la operación.

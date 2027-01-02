@@ -59,7 +59,7 @@ Un diseño razonable incluye:
 - **Idempotencia** para no duplicar registros si un evento llega dos veces.
 - **Una ruta de recuperación** para los casos que requieren intervención.
 
-También conviene definir qué se hace con los datos que quedaron a medio procesar. ¿Se reintentan? ¿Se marcan para revisión? ¿Se descartan? La respuesta debe estar escrita antes de que ocurra el primer incidente.
+También conviene definir qué se hace con los datos que quedaron a medio procesar. ¿Se reintentan? ¿Se marcan para revisión? ¿Se descartan? La respuesta debe estar escrita antes de que ocurra el primer incidente. Este es el estándar que aplicamos en nuestro servicio de [integraciones entre herramientas](/servicios/integraciones-entre-herramientas/) desplegado sobre [n8n self-hosted](/agencia-automatizacion-n8n/).
 
 ## No conectes más de lo necesario
 
@@ -105,4 +105,4 @@ Menos copiar y pegar. Menos versiones distintas del mismo dato. Menos decisiones
 
 Una buena integración no se nota: los datos aparecen donde deben, en el momento correcto y con el contexto necesario. Cuando algo falla, hay una alerta y un registro para entender qué pasó.
 
-Si quieres revisar qué se puede conectar en tu negocio, empecemos por el mapa y por el proceso que más fricción genera.
+Si quieres revisar qué se puede conectar en tu negocio, puedes estimar el coste de la fricción manual en nuestra [calculadora de ROI](/calculadora-roi/) y después empezamos por el mapa del proceso que más tiempo consume.

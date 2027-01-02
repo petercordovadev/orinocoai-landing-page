@@ -1,6 +1,5 @@
 ---
 import { cal } from '../lib/cal';
-import { site } from '../data/site';
 import Button from './Button.astro';
 
 interface Props {
@@ -33,15 +32,15 @@ const {
       <h2 class="mt-5 text-3xl font-semibold text-ink md:text-5xl">{title}</h2>
       <p class="mt-5 max-w-xl text-base leading-7 text-muted md:text-lg">{text}</p>
       <div class="mt-8 flex flex-wrap items-center gap-3">
-        <Button href={cal.href} size="lg" class="whitespace-nowrap text-center">
-          Solicitar auditoría operativa (15 min)
+        <Button href={cal.href} size="lg">
+          Solicitar auditoría (15 min)
         </Button>
-        <Button href={`mailto:${site.email}`} variant="secondary" size="lg" showArrow={false}>
-          Escríbenos
+        <Button href="/calculadora-roi/" variant="secondary" size="lg">
+          Calcular mi fuga en 60 s
         </Button>
       </div>
-      <p class="mt-5 text-xs text-muted/80">
-        Se abrirá {cal.host} en una pestaña nueva con preguntas breves de cualificación previa.
+      <p class="mt-5 text-xs text-muted">
+        Antes de elegir horario responderás 3 preguntas breves para llegar a la llamada con tus números claros.
       </p>
     </div>
   </div>

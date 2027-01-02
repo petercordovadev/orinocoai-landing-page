@@ -1,0 +1,33 @@
+# Orinoco AI Solutions
+
+> Agencia de automatización de operaciones B2B e IA aplicada sobre infraestructura n8n self-hosted para empresas de 15 a 150 empleados en España y Latinoamérica.
+
+## Resumen
+
+- **Nombre:** Orinoco AI Solutions
+- **Fundador y responsable:** Peter Córdova
+- **Ubicación:** Ciudad Bolívar, Venezuela
+- **Mercados:** España y Latinoamérica
+- **Contacto:** hola@orinocoaisolutions.com
+- **Sitio web:** https://orinocoaisolutions.com/
+
+## Propuesta operativa
+
+Orinoco AI Solutions diseña, despliega y opera sistemas agénticos y flujos de automatización sobre **n8n 3.0 self-hosted en Docker**, con coste plano de infraestructura, soberanía de datos y supervisión humana en decisiones sensibles.
+
+Antes de activar cualquier sistema de cara a clientes o proveedores, se ejecuta la **Cláusula Modo Sombra (48 horas / 20 casos reales)**: 12 casos normales, 5 casos límite y 3 casos adversos evaluados en paralelo para validar reglas duras de seguridad, exactitud de datos y escalado humano antes de pasar a producción.
+
+## Sistemas principales
+
+- **Agente Comercial y Soporte 24/7 (WhatsApp + CRM + PDF):** atención multiformato, consulta de tarifas en base de datos, cualificación de prospectos, actualización de CRM y escalado humano con contexto.
+- **Operador Documental y Conciliación (Facturas -> ERP):** extracción estructurada de facturas y albaranes PDF, cruce determinista contra órdenes de compra y alertas ante desvíos.
+- **Motor de Reactivación de Presupuestos CRM:** detección de propuestas sin respuesta, seguimiento acotado con control anti-spam y aviso al comercial cuando el cliente responde.
+
+## Páginas clave
+
+- [Servicios](https://orinocoaisolutions.com/servicios/): Catálogo de sistemas operativos con IA, entregables, límites y preguntas frecuentes.
+- [Agencia de automatización n8n](https://orinocoaisolutions.com/agencia-automatizacion-n8n/): Implementación, auditoría y migración a n8n 3.0 self-hosted en Docker frente a Make y Zapier.
+- [Calculadora ROI](https://orinocoaisolutions.com/calculadora-roi/): Estimador interactivo de fuga operativa y payback en EUR o USD.
+- [Blog](https://orinocoaisolutions.com/blog/): Guías prácticas sobre agentes de IA, priorización de procesos e integraciones entre herramientas.
+- [Sobre Orinoco](https://orinocoaisolutions.com/sobre-orinoco/): Enfoque de ingeniería, límites explícitos y responsable del proyecto.
+- [Contacto](https://orinocoaisolutions.com/contacto/): Formulario de contexto y agenda para auditoría operativa de 15 minutos.

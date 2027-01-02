@@ -101,10 +101,10 @@ Un primer alcance razonable sería un agente que:
 - Derive a una persona cualquier caso de reclamo, excepción o duda no documentada.
 - Registre cada conversación para revisión.
 
-No intentaría resolver todo el servicio de atención. Resolvería una parte medible y dejaría el resto en manos del equipo, con mejor contexto.
+No intentaría resolver todo el servicio de atención. Resolvería una parte medible y dejaría el resto en manos del equipo, con mejor contexto. Si quieres ver cómo estructuramos este tipo de despliegue con escalado humano y control de datos, revisa nuestro servicio de [chatbots y agentes de IA](/servicios/chatbots-y-agentes-de-ia/) o cómo los operamos sobre [n8n self-hosted](/agencia-automatizacion-n8n/).
 
 ## La pregunta que importa
 
 Antes de implementar un agente, pregúntate: “¿qué decisión no quiero que tome solo?”. La respuesta define los límites. Y los límites son lo que separa un asistente confiable de una máquina que improvisa.
 
-Si quieres revisar si un agente tiene sentido para tu operación, empecemos por el caso concreto y por lo que hoy consume tiempo a tu equipo.
+Si quieres revisar si un agente tiene sentido para tu operación, puedes empezar por estimar cuánto tiempo consume hoy la atención repetitiva en nuestra [calculadora de ROI](/calculadora-roi/) o revisar el caso concreto con tu equipo.

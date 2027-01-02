@@ -1,0 +1,75 @@
+---
+import { cal } from '../lib/cal';
+---
+
+<aside
+  data-mobile-sticky-cta
+  aria-label="Accesos rápidos"
+  aria-hidden="true"
+  inert
+  class="mobile-sticky-cta fixed inset-x-0 bottom-0 z-40 translate-y-full border-t border-river/30 bg-night/94 opacity-0 shadow-[0_-12px_36px_-18px_rgba(11,26,31,0.9)] backdrop-blur-md backdrop-saturate-150 transition-[transform,opacity] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] pointer-events-none md:hidden"
+>
+  <div class="container-page flex items-center gap-2 pt-3">
+    <a
+      href={cal.href}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="inline-flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-full bg-amber px-3.5 py-2.5 text-center text-[0.8125rem] font-medium whitespace-nowrap text-night shadow-[0_10px_28px_-14px_rgba(232,163,61,0.75)] transition-colors hover:bg-[#f2b65b] active:scale-[0.985]"
+    >
+      <span>Solicitar auditoría (15 min)</span>
+      <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <path
+          d="M3 8h9.5M8.5 3.5 13 8l-4.5 4.5"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+    </a>
+
+    <a
+      href="/calculadora-roi/"
+      class="inline-flex min-h-11 shrink-0 items-center justify-center rounded-full border border-cyan/40 bg-surface/85 px-3.5 py-2.5 text-[0.8125rem] font-medium whitespace-nowrap text-ink transition-colors hover:border-cyan hover:text-cyan active:scale-[0.985]"
+    >
+      ROI 60 s
+    </a>
+  </div>
+</aside>
+
+<style>
+  .mobile-sticky-cta {
+    padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+  }
+
+  .mobile-sticky-cta[data-visible='true'] {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+</style>
+
+<script>
+  const bar = document.querySelector<HTMLElement>('[data-mobile-sticky-cta]');
+
+  if (bar) {
+    const THRESHOLD = 360;
+    let visible = false;
+
+    const update = () => {
+      const shouldShow = window.scrollY > THRESHOLD;
+      if (shouldShow === visible) return;
+      visible = shouldShow;
+      bar.dataset.visible = visible ? 'true' : 'false';
+      bar.setAttribute('aria-hidden', visible ? 'false' : 'true');
+      if (visible) {
+        bar.removeAttribute('inert');
+      } else {
+        bar.setAttribute('inert', '');
+      }
+    };
+
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+  }
+</script>

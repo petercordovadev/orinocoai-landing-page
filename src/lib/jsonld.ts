@@ -10,7 +10,7 @@ export function absoluteUrl(path: string): string {
 export function organizationSchema() {
   return {
     '@context': 'https://schema.org',
-    '@type': 'Organization',
+    '@type': ['Organization', 'ProfessionalService'],
     '@id': organizationId,
     name: site.name,
     alternateName: site.shortName,
@@ -187,6 +187,48 @@ export function articleSchema(input: {
       name: site.founder,
       url: absoluteUrl('/sobre-orinoco/'),
     },
+    publisher: { '@id': organizationId },
+  };
+}
+
+export function webPageSchema(input: {
+  url: string;
+  name: string;
+  description: string;
+  dateModified: string;
+}) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    '@id': `${absoluteUrl(input.url)}#webpage`,
+    url: absoluteUrl(input.url),
+    name: input.name,
+    description: input.description,
+    inLanguage: 'es',
+    dateModified: input.dateModified,
+    isPartOf: { '@id': websiteId },
+    about: { '@id': organizationId },
+  };
+}
+
+export function videoObjectSchema(input: {
+  name: string;
+  description: string;
+  thumbnailUrl: string;
+  contentUrl: string;
+  duration: string;
+  uploadDate: string;
+}) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'VideoObject',
+    name: input.name,
+    description: input.description,
+    thumbnailUrl: [absoluteUrl(input.thumbnailUrl)],
+    contentUrl: absoluteUrl(input.contentUrl),
+    duration: input.duration,
+    uploadDate: input.uploadDate,
+    inLanguage: 'es',
     publisher: { '@id': organizationId },
   };
 }

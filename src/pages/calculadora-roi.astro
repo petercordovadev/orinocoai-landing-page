@@ -33,13 +33,14 @@ const calcJsonLd = {
   jsonLd={calcJsonLd}
 >
   <PageHero
+    compact
     eyebrow="Cuentas claras · 60 segundos · Sin registro"
     title="¿Cuánto dinero se te escapa cada mes haciendo a mano lo que ya debería ir solo?"
     description="No te voy a pedir el correo para darte un número. Mueve tres controles y mira cuánto te cuesta seguir como estás —y en cuántos meses se paga arreglarlo."
     breadcrumbs={[{ label: 'Inicio', href: '/' }, { label: 'Calculadora ROI' }]}
   />
 
-  <section class="container-page pb-28 pt-10 md:py-16">
+  <section class="container-page pb-28 pt-8 md:py-12">
     <div class="grid gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-start">
       <!-- PANEL IZQUIERDO: 3 PASOS SIMPLES -->
       <div class="card p-6 sm:p-8">
@@ -116,7 +117,7 @@ const calcJsonLd = {
               <label for="input-people" class="text-sm font-medium text-ink">
                 2. ¿Cuántas personas de tu equipo hacen esto cada semana?
               </label>
-              <span id="val-people" class="shrink-0 rounded-lg bg-night/80 px-3 py-1 font-display text-sm font-semibold text-amber">
+              <span id="val-people" class="shrink-0 rounded-lg bg-night/80 px-3 py-1 font-display text-sm font-semibold tabular-nums text-amber">
                 3 personas
               </span>
             </div>
@@ -129,7 +130,7 @@ const calcJsonLd = {
               value="3"
               class="mt-2.5 h-2 w-full cursor-pointer appearance-none rounded-lg bg-night accent-[#e8a33d]"
             />
-            <div class="mt-1 flex justify-between text-[0.7rem] text-muted/70">
+            <div class="mt-1 flex justify-between text-xs text-muted">
               <span>1 persona</span>
               <span>10 personas</span>
               <span>20 personas</span>
@@ -141,7 +142,7 @@ const calcJsonLd = {
               <label for="input-hours" class="text-sm font-medium text-ink">
                 3. ¿Cuántas horas a la semana pierde cada una en eso?
               </label>
-              <span id="val-hours" class="shrink-0 rounded-lg bg-night/80 px-3 py-1 font-display text-sm font-semibold text-amber">
+              <span id="val-hours" class="shrink-0 rounded-lg bg-night/80 px-3 py-1 font-display text-sm font-semibold tabular-nums text-amber">
                 12 h/sem
               </span>
             </div>
@@ -154,7 +155,7 @@ const calcJsonLd = {
               value="12"
               class="mt-2.5 h-2 w-full cursor-pointer appearance-none rounded-lg bg-night accent-[#e8a33d]"
             />
-            <div class="mt-1 flex justify-between text-[0.7rem] text-muted/70">
+            <div class="mt-1 flex justify-between text-xs text-muted">
               <span>2 h/sem</span>
               <span>15 h/sem</span>
               <span>30 h/sem</span>
@@ -180,7 +181,7 @@ const calcJsonLd = {
                 max="12000"
                 step="50"
                 value="2400"
-                class="w-full rounded-xl border border-white/12 bg-night/80 py-2.5 pl-9 pr-4 text-sm font-medium text-ink focus:border-cyan focus:outline-none"
+                class="w-full rounded-xl border border-white/12 bg-night/80 py-2.5 pl-9 pr-4 text-sm font-medium tabular-nums text-ink focus:border-cyan focus:outline-none"
               />
             </div>
           </div>
@@ -189,7 +190,7 @@ const calcJsonLd = {
           <details class="rounded-xl border border-white/8 bg-night/45 px-4 py-3 text-sm">
             <summary class="cursor-pointer list-none font-medium text-muted transition-colors hover:text-ink [&::-webkit-details-marker]:hidden">
               <span class="inline-flex items-center gap-2">
-                <span>Ajustes avanzados (suponemos 80 % automatizable)</span>
+                <span>Ajustes avanzados (parto de un 80 % automatizable)</span>
                 <span class="text-xs text-cyan">▾</span>
               </span>
             </summary>
@@ -230,7 +231,7 @@ const calcJsonLd = {
       </div>
 
       <!-- PANEL DERECHO: DIAGNÓSTICO CLARO EN 2 SEGUNDOS -->
-      <div id="diagnostico" class="space-y-5 scroll-mt-24">
+      <div id="diagnostico" class="space-y-5 scroll-mt-24 lg:sticky lg:top-24 lg:self-start">
         <div class="rounded-2xl border border-cyan/30 bg-surface/90 p-6 sm:p-8 shadow-glow">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <span class="font-display text-xs font-medium uppercase tracking-[0.16em] text-cyan">
@@ -249,11 +250,11 @@ const calcJsonLd = {
             <p class="text-xs uppercase tracking-[0.12em] text-muted">
               Lo que te cuesta al año seguir haciendo esto a mano
             </p>
-            <p id="out-annual-leak" class="mt-2 font-display text-4xl font-bold text-amber sm:text-5xl">
+            <p id="out-annual-leak" class="mt-2 font-display text-4xl font-bold tabular-nums text-amber sm:text-5xl">
               28.058 €
             </p>
             <p id="out-fte-note" class="mt-2 text-sm text-muted">
-              Son <strong class="text-ink">156 horas al mes</strong> tiradas en trabajo repetitivo (<strong class="text-ink">casi 1 sueldo completo</strong>).
+              Son <strong class="tabular-nums text-ink">156 horas al mes</strong> tiradas en trabajo repetitivo (<strong class="text-ink">casi 1 sueldo completo</strong>).
             </p>
 
             <!-- Barra visual comparativa de 2 segundos -->
@@ -261,7 +262,7 @@ const calcJsonLd = {
               <div>
                 <div class="flex justify-between text-xs">
                   <span class="text-muted">Coste anual de no hacer nada</span>
-                  <span id="bar-leak-label" class="font-semibold text-amber">28.058 €</span>
+                  <span id="bar-leak-label" class="font-semibold tabular-nums text-amber">28.058 €</span>
                 </div>
                 <div class="mt-1.5 h-2.5 w-full overflow-hidden rounded-full bg-white/8">
                   <div id="bar-leak" class="h-full rounded-full bg-amber transition-all duration-300" style="width: 100%"></div>
@@ -270,7 +271,7 @@ const calcJsonLd = {
               <div>
                 <div class="flex justify-between text-xs">
                   <span class="text-muted">Inversión Año 1 (montaje + soporte anual)</span>
-                  <span id="bar-cost-label" class="font-semibold text-cyan">9.788 €</span>
+                  <span id="bar-cost-label" class="font-semibold tabular-nums text-cyan">9.788 €</span>
                 </div>
                 <div class="mt-1.5 h-2.5 w-full overflow-hidden rounded-full bg-white/8">
                   <div id="bar-cost" class="h-full rounded-full bg-cyan transition-all duration-300" style="width: 35%"></div>
@@ -283,27 +284,27 @@ const calcJsonLd = {
           <div class="mt-6 grid gap-3 sm:grid-cols-3">
             <div class="rounded-xl border border-white/8 bg-night/70 p-4">
               <p class="text-[0.7rem] uppercase tracking-[0.1em] text-muted">Se paga solo en</p>
-              <p id="out-payback" class="mt-1.5 font-display text-2xl font-bold text-cyan">2,7 meses</p>
-              <p id="out-setup-note" class="mt-1 text-[0.72rem] text-muted/80">Tarifa estándar</p>
+              <p id="out-payback" class="mt-1.5 font-display text-2xl font-bold tabular-nums text-cyan">2,7 meses</p>
+              <p id="out-setup-note" class="mt-1 text-xs text-muted">Tarifa estándar</p>
             </div>
 
             <div class="rounded-xl border border-white/8 bg-night/70 p-4">
               <p class="text-[0.7rem] uppercase tracking-[0.1em] text-muted">Te queda libre Año 1</p>
-              <p id="out-net-year1" class="mt-1.5 font-display text-2xl font-bold text-ink">+12.659 €</p>
-              <p class="mt-1 text-[0.72rem] text-muted/80">Ya descontado todo</p>
+              <p id="out-net-year1" class="mt-1.5 font-display text-2xl font-bold tabular-nums text-ink">+12.659 €</p>
+              <p class="mt-1 text-xs text-muted">Ya descontado todo</p>
             </div>
 
             <div class="rounded-xl border border-white/8 bg-night/70 p-4">
               <p class="text-[0.7rem] uppercase tracking-[0.1em] text-muted">Retorno Año 1</p>
-              <p id="out-roi" class="mt-1.5 font-display text-2xl font-bold text-emerald-400">129 %</p>
-              <p class="mt-1 text-[0.72rem] text-muted/80">Sobre inversión total</p>
+              <p id="out-roi" class="mt-1.5 font-display text-2xl font-bold tabular-nums text-cyan">129 %</p>
+              <p class="mt-1 text-xs text-muted">Sobre inversión total</p>
             </div>
           </div>
 
           <!-- Recomendación directa + Garantía -->
           <div class="mt-6 rounded-xl border border-river/35 bg-night/60 p-4">
             <p class="text-xs font-semibold uppercase tracking-[0.12em] text-cyan">
-              Cómo lo arreglamos en menos de 14 días
+              Cómo lo arreglo en menos de 14 días
             </p>
             <p id="out-sol-title" class="mt-1 font-display text-base font-semibold text-ink">
               Sistema Comercial y Soporte 24/7 en tu WhatsApp + CRM
@@ -311,21 +312,23 @@ const calcJsonLd = {
             <p id="out-sol-desc" class="mt-1.5 text-sm leading-6 text-muted">
               Responde y cualifica en menos de 15 segundos a cualquier hora, actualiza tu CRM y evita que se enfríen ventas que ya pagaste.
             </p>
-            <p class="mt-3 border-t border-white/8 pt-3 text-xs leading-5 text-amber/90">
-              <strong>Sin fe ciega (Modo Sombra 48 h):</strong> antes de encenderlo frente a clientes, lo probamos en paralelo sobre 20 casos reales tuyos. Si no clava las métricas, seguimos ajustando sin coste extra.
+            <p class="mt-3 border-t border-white/8 pt-3 text-xs leading-5 text-amber">
+              <strong>Sin fe ciega (Modo Sombra 48 h):</strong> antes de encenderlo frente a clientes, lo pruebo en paralelo sobre 20 casos reales tuyos. Si no clava las métricas, sigo ajustando sin coste extra.
             </p>
           </div>
 
           <!-- Acciones -->
           <div class="mt-6 flex flex-col gap-3 sm:flex-row">
             <a
+              id="cta-primary"
               href={cal.href}
+              data-cal-base={cal.href}
               target="_blank"
               rel="noopener noreferrer"
               class="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-amber px-5 py-3 text-center text-sm font-semibold text-night transition-colors hover:bg-[#f2b65b]"
             >
-              Validar esto en 15 min
-              <svg class="h-4 w-4" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <span id="cta-primary-label">Validar esto en 15 min</span>
+              <svg class="h-4 w-4 shrink-0" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                 <path d="M3 8h9.5M8.5 3.5 13 8l-4.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
             </a>
@@ -337,6 +340,21 @@ const calcJsonLd = {
               Copiar para mi socio
             </button>
           </div>
+
+          <div class="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs">
+            <a id="cta-contact-fallback" href="/contacto/" class="link-inline">
+              Prefiero enviarte estos números por escrito
+            </a>
+            <span class="text-muted" aria-hidden="true">·</span>
+            <button
+              id="btn-copy-link"
+              type="button"
+              class="link-inline cursor-pointer bg-transparent p-0 text-xs"
+            >
+              Copiar enlace de este escenario
+            </button>
+          </div>
+
           <p id="copy-feedback" class="mt-2 min-h-[1.25rem] text-center text-xs text-cyan" aria-live="polite"></p>
         </div>
 
@@ -346,7 +364,7 @@ const calcJsonLd = {
             ¿De dónde salen estas cuentas?
           </p>
           <p id="out-pricing-footnote" class="mt-1.5">
-            Usamos nuestro Precio Único Global: 3.606,68 € de montaje único + 515,09 €/mes de continuidad y evolución (sobre 160 h/mes por persona). Si en tu caso no da retorno claro, te lo digo en los primeros 5 minutos y no gastas un euro.
+            Uso mi Precio Único Global: 3.606,68 € de montaje único + 515,09 €/mes de continuidad y evolución (sobre 160 h/mes por persona). Si en tu caso no da retorno claro, te lo digo en los primeros 5 minutos y no gastas un euro.
           </p>
         </div>
       </div>
@@ -361,7 +379,7 @@ const calcJsonLd = {
     <div class="mx-auto flex max-w-lg items-center justify-between gap-3">
       <div>
         <p class="text-[0.68rem] uppercase tracking-[0.1em] text-muted">Fuga anual · Payback</p>
-        <p class="font-display text-sm font-bold text-ink">
+        <p class="font-display text-sm font-bold tabular-nums text-ink">
           <span id="mob-leak" class="text-amber">28.058 €</span>
           <span class="mx-1.5 text-muted">·</span>
           <span id="mob-payback" class="text-cyan">2,7 meses</span>
@@ -413,6 +431,8 @@ const calcJsonLd = {
       type RegionKey = keyof typeof PRICING;
       type AreaKey = keyof typeof AREAS;
 
+      const ALLOWED_EFF = ['0.65', '0.80', '0.85'] as const;
+
       let region: RegionKey = 'ES';
       let area: AreaKey = 'whatsapp';
 
@@ -453,10 +473,114 @@ const calcJsonLd = {
       const barCostLabel = document.getElementById('bar-cost-label');
       const mobLeak = document.getElementById('mob-leak');
       const mobPayback = document.getElementById('mob-payback');
+      const ctaPrimary = document.getElementById('cta-primary') as HTMLAnchorElement | null;
+      const ctaPrimaryLabel = document.getElementById('cta-primary-label');
+      const ctaContactFallback = document.getElementById('cta-contact-fallback') as HTMLAnchorElement | null;
       const copyBtn = document.getElementById('btn-copy-summary');
+      const copyLinkBtn = document.getElementById('btn-copy-link');
       const copyFeedback = document.getElementById('copy-feedback');
 
+      const calBaseHref = ctaPrimary?.dataset.calBase || '';
+
       let lastSummaryText = '';
+      let feedbackTimer: number | undefined;
+
+      function showFeedback(message: string) {
+        if (!copyFeedback) return;
+        copyFeedback.textContent = message;
+        if (feedbackTimer) window.clearTimeout(feedbackTimer);
+        feedbackTimer = window.setTimeout(() => {
+          copyFeedback.textContent = '';
+        }, 3500);
+      }
+
+      function syncRegionButtons() {
+        document.querySelectorAll<HTMLButtonElement>('.region-btn').forEach((b) => {
+          const active = b.dataset.region === region;
+          b.className = active
+            ? 'region-btn rounded-full bg-amber px-4 py-1.5 text-xs font-semibold text-night transition-colors'
+            : 'region-btn rounded-full px-4 py-1.5 text-xs font-semibold text-muted transition-colors hover:text-ink';
+        });
+      }
+
+      function syncAreaButtons() {
+        document.querySelectorAll<HTMLButtonElement>('.area-btn').forEach((b) => {
+          const active = b.dataset.area === area;
+          b.className = active
+            ? 'area-btn rounded-xl border border-cyan/60 bg-cyan/10 p-3.5 text-left transition-all'
+            : 'area-btn rounded-xl border border-white/10 bg-night/50 p-3.5 text-left transition-all hover:border-river/50';
+          const tag = b.querySelector('span');
+          if (tag) tag.className = active ? 'block text-xs font-semibold text-cyan' : 'block text-xs font-semibold text-muted';
+        });
+      }
+
+      function parseClampedInt(raw: string | null, min: number, max: number): number | null {
+        if (raw === null || raw.trim() === '') return null;
+        const parsed = Number(raw);
+        if (!Number.isFinite(parsed)) return null;
+        return Math.min(max, Math.max(min, Math.round(parsed)));
+      }
+
+      function hydrateFromQueryParams() {
+        const rawRegion = params.get('r')?.trim().toUpperCase();
+        if (rawRegion === 'ES' || rawRegion === 'LATAM') {
+          region = rawRegion;
+          salaryEl!.value = String(PRICING[region].defaultSalary);
+        }
+
+        const rawArea = params.get('a')?.trim().toLowerCase();
+        if (rawArea === 'whatsapp' || rawArea === 'facturas' || rawArea === 'crm') {
+          area = rawArea;
+        }
+
+        const parsedPeople = parseClampedInt(params.get('p'), 1, 20);
+        if (parsedPeople !== null) peopleEl!.value = String(parsedPeople);
+
+        const parsedHours = parseClampedInt(params.get('h'), 2, 30);
+        if (parsedHours !== null) hoursEl!.value = String(parsedHours);
+
+        const parsedSalary = parseClampedInt(params.get('c'), 400, 12000);
+        if (parsedSalary !== null) salaryEl!.value = String(parsedSalary);
+
+        const rawEff = params.get('e')?.trim();
+        if (rawEff) {
+          const effNum = Number(rawEff);
+          if (Number.isFinite(effNum)) {
+            const normalized = effNum.toFixed(2);
+            if ((ALLOWED_EFF as readonly string[]).includes(normalized)) {
+              effEl!.value = normalized;
+            }
+          }
+        }
+
+        syncRegionButtons();
+        syncAreaButtons();
+      }
+
+      function buildShareUrl(): string {
+        const shareUrl = new URL(window.location.pathname, window.location.origin);
+        shareUrl.searchParams.set('r', region);
+        shareUrl.searchParams.set('a', area);
+        shareUrl.searchParams.set('p', String(peopleEl!.value));
+        shareUrl.searchParams.set('h', String(hoursEl!.value));
+        shareUrl.searchParams.set('c', String(salaryEl!.value));
+        shareUrl.searchParams.set('e', String(effEl!.value));
+        if (founderModeUnlocked && founderEl?.checked) {
+          shareUrl.searchParams.set('fundador', '1');
+        }
+        return shareUrl.toString();
+      }
+
+      function buildCalUrlWithNotes(notes: string): string {
+        if (!calBaseHref) return '#diagnostico';
+        try {
+          const url = new URL(calBaseHref);
+          url.searchParams.set('notes', notes);
+          return url.toString();
+        } catch {
+          return calBaseHref;
+        }
+      }
 
       function fmtMoney(amount: number, reg: RegionKey): string {
         const rounded = Math.round(amount);
@@ -500,11 +624,13 @@ const calcJsonLd = {
 
         const leakStr = fmtMoney(annualLeak, region);
         const costStr = fmtMoney(totalYear1Cost, region);
+        const salaryStr = fmtMoney(salary, region);
+        const netMonthlyStr = fmtMoney(netMonthlySavings, region);
 
         if (outAnnualLeak) outAnnualLeak.textContent = leakStr;
         if (mobLeak) mobLeak.textContent = leakStr;
         if (outFteNote) {
-          outFteNote.innerHTML = `Son <strong class="text-ink">${Math.round(monthlyManualHours)} horas al mes</strong> en tareas repetitivas (<strong class="text-ink">${fteHumanLabel(fteEq)}</strong>).`;
+          outFteNote.innerHTML = `Son <strong class="tabular-nums text-ink">${Math.round(monthlyManualHours)} horas al mes</strong> en tareas repetitivas (<strong class="text-ink">${fteHumanLabel(fteEq)}</strong>).`;
         }
 
         const maxVal = Math.max(annualLeak, totalYear1Cost, 1);
@@ -517,7 +643,7 @@ const calcJsonLd = {
         if (netMonthlySavings <= 0) {
           if (outPayback) {
             outPayback.textContent = pbText;
-            outPayback.className = 'mt-1.5 font-display text-2xl font-bold text-amber';
+            outPayback.className = 'mt-1.5 font-display text-2xl font-bold tabular-nums text-amber';
           }
           if (mobPayback) mobPayback.textContent = pbText;
           if (severityBadge) {
@@ -529,20 +655,20 @@ const calcJsonLd = {
           pbText = `${paybackMonths.toFixed(1).replace('.', ',')} meses`;
           if (outPayback) {
             outPayback.textContent = pbText;
-            outPayback.className = 'mt-1.5 font-display text-2xl font-bold text-cyan';
+            outPayback.className = 'mt-1.5 font-display text-2xl font-bold tabular-nums text-cyan';
           }
           if (mobPayback) mobPayback.textContent = pbText;
 
           if (severityBadge) {
             if (paybackMonths <= 2.5) {
               severityBadge.textContent = 'Fuga Crítica · Retorno Muy Rápido';
-              severityBadge.className = 'rounded-full border border-red-400/40 bg-red-500/15 px-3 py-1 text-xs font-semibold text-red-300';
+              severityBadge.className = 'rounded-full border border-amber/40 bg-amber/15 px-3 py-1 text-xs font-semibold text-amber';
             } else if (paybackMonths <= 5) {
               severityBadge.textContent = 'Fuga Alta de Margen';
               severityBadge.className = 'rounded-full border border-amber/40 bg-amber/15 px-3 py-1 text-xs font-semibold text-amber';
             } else {
               severityBadge.textContent = 'Fuga Moderada · Revisar prioridad';
-              severityBadge.className = 'rounded-full border border-cyan/40 bg-cyan/15 px-3 py-1 text-xs font-semibold text-cyan';
+              severityBadge.className = 'rounded-full border border-cyan/35 bg-cyan/15 px-3 py-1 text-xs font-semibold text-cyan';
             }
           }
         }
@@ -553,8 +679,8 @@ const calcJsonLd = {
         if (outRoi) {
           outRoi.textContent = `${Math.round(roiYear1)} %`;
           outRoi.className = roiYear1 >= 0
-            ? 'mt-1.5 font-display text-2xl font-bold text-emerald-400'
-            : 'mt-1.5 font-display text-2xl font-bold text-red-300';
+            ? 'mt-1.5 font-display text-2xl font-bold tabular-nums text-cyan'
+            : 'mt-1.5 font-display text-2xl font-bold tabular-nums text-amber';
         }
 
         if (outSolTitle) outSolTitle.textContent = AREAS[area].title;
@@ -564,11 +690,47 @@ const calcJsonLd = {
           if (region === 'ES') {
             outPricingFootnote.textContent = isFounder
               ? 'Calculado con Cupo Cliente Fundador (1.341,96 € de montaje + 515,09 €/mes de continuidad y evolución, sujeto a caso de estudio). Si en tu caso no da retorno claro, te lo digo en los primeros 5 minutos.'
-              : 'Usamos nuestro Precio Único Global: 3.606,68 € de montaje único + 515,09 €/mes de continuidad y evolución (sobre 160 h/mes por persona). Si en tu caso no da retorno claro, te lo digo en los primeros 5 minutos y no gastas un euro.';
+              : 'Uso mi Precio Único Global: 3.606,68 € de montaje único + 515,09 €/mes de continuidad y evolución (sobre 160 h/mes por persona). Si en tu caso no da retorno claro, te lo digo en los primeros 5 minutos y no gastas un euro.';
           } else {
             outPricingFootnote.textContent = isFounder
               ? 'Calculado con Cupo Cliente Fundador ($1.449,32 USD de montaje + $556,30/mes de continuidad y evolución, sujeto a caso de estudio). Si en tu caso no da retorno claro, te lo digo en los primeros 5 minutos.'
-              : 'Usamos nuestro Precio Único Global: $3.895,22 USD de montaje único + $556,30 USD/mes de continuidad y evolución (sobre 160 h/mes por persona). Si en tu caso no da retorno claro, te lo digo en los primeros 5 minutos y no gastas un dólar.';
+              : 'Uso mi Precio Único Global: $3.895,22 USD de montaje único + $556,30 USD/mes de continuidad y evolución (sobre 160 h/mes por persona). Si en tu caso no da retorno claro, te lo digo en los primeros 5 minutos y no gastas un dólar.';
+          }
+        }
+
+        const compactNotes = [
+          `Calculadora ROI (${region})`,
+          `Proceso: ${AREAS[area].title}`,
+          `Equipo: ${people} pers. × ${hoursPerPersonWeek} h/sem`,
+          `Coste/mes persona: ${salaryStr}`,
+          `Fuga anual: ${leakStr}`,
+          `Ahorro neto/mes: ${netMonthlyStr}`,
+          `Payback: ${pbText}`,
+        ].join(' | ');
+
+        const contactWithResumen = `/contacto/?resumen=${encodeURIComponent(compactNotes)}`;
+
+        if (ctaPrimary && ctaPrimaryLabel) {
+          if (netMonthlySavings <= 0) {
+            ctaPrimary.href = contactWithResumen;
+            ctaPrimary.removeAttribute('target');
+            ctaPrimary.removeAttribute('rel');
+            ctaPrimaryLabel.textContent = 'Guarda este diagnóstico o cuéntame si crece el volumen';
+          } else {
+            ctaPrimary.href = buildCalUrlWithNotes(compactNotes);
+            ctaPrimary.setAttribute('target', '_blank');
+            ctaPrimary.setAttribute('rel', 'noopener noreferrer');
+            ctaPrimaryLabel.textContent = 'Validar esto en 15 min';
+          }
+        }
+
+        if (ctaContactFallback) {
+          if (netMonthlySavings <= 0) {
+            ctaContactFallback.href = '/blog/';
+            ctaContactFallback.textContent = 'Leer guías para preparar el proceso antes de automatizar';
+          } else {
+            ctaContactFallback.href = contactWithResumen;
+            ctaContactFallback.textContent = 'Prefiero enviarte estos números por escrito';
           }
         }
 
@@ -577,7 +739,7 @@ const calcJsonLd = {
           `• Proceso: ${AREAS[area].title}`,
           `• Carga manual hoy: ${Math.round(monthlyManualHours)} h/mes (${people} pers. × ${hoursPerPersonWeek} h/sem) → ${leakStr}/año`,
           `• Se paga solo en: ${pbText} | Te queda libre Año 1: ${netStr} (ROI ${Math.round(roiYear1)} %)`,
-          `• Haz tu propia prueba en 60s: https://orinocoaisolutions.com/calculadora-roi/`,
+          `• Escenario interactivo: ${buildShareUrl()}`,
         ].join('\n');
       }
 
@@ -587,12 +749,7 @@ const calcJsonLd = {
           if (!next || next === region) return;
           region = next;
           salaryEl.value = String(PRICING[region].defaultSalary);
-          document.querySelectorAll<HTMLButtonElement>('.region-btn').forEach((b) => {
-            const active = b.dataset.region === region;
-            b.className = active
-              ? 'region-btn rounded-full bg-amber px-4 py-1.5 text-xs font-semibold text-night transition-colors'
-              : 'region-btn rounded-full px-4 py-1.5 text-xs font-semibold text-muted transition-colors hover:text-ink';
-          });
+          syncRegionButtons();
           update();
         });
       });
@@ -602,14 +759,7 @@ const calcJsonLd = {
           const next = btn.dataset.area as AreaKey;
           if (!next) return;
           area = next;
-          document.querySelectorAll<HTMLButtonElement>('.area-btn').forEach((b) => {
-            const active = b.dataset.area === area;
-            b.className = active
-              ? 'area-btn rounded-xl border border-cyan/60 bg-cyan/10 p-3.5 text-left transition-all'
-              : 'area-btn rounded-xl border border-white/10 bg-night/50 p-3.5 text-left transition-all hover:border-river/50';
-            const tag = b.querySelector('span');
-            if (tag) tag.className = active ? 'block text-xs font-semibold text-cyan' : 'block text-xs font-semibold text-muted';
-          });
+          syncAreaButtons();
           update();
         });
       });
@@ -623,19 +773,22 @@ const calcJsonLd = {
       copyBtn?.addEventListener('click', async () => {
         try {
           await navigator.clipboard.writeText(lastSummaryText);
-          if (copyFeedback) {
-            copyFeedback.textContent = 'Listo. Resumen copiado para enviar por WhatsApp, Slack o DM.';
-            setTimeout(() => {
-              copyFeedback.textContent = '';
-            }, 3500);
-          }
+          showFeedback('Listo. Resumen copiado para enviar por WhatsApp, Slack o DM.');
         } catch {
-          if (copyFeedback) {
-            copyFeedback.textContent = 'No se pudo copiar automáticamente; selecciona el resultado en pantalla.';
-          }
+          showFeedback('No se pudo copiar automáticamente; selecciona el resultado en pantalla.');
         }
       });
 
+      copyLinkBtn?.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(buildShareUrl());
+          showFeedback('Enlace copiado');
+        } catch {
+          showFeedback('No se pudo copiar el enlace automáticamente.');
+        }
+      });
+
+      hydrateFromQueryParams();
       update();
     }
 

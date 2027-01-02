@@ -23,7 +23,7 @@ const variants = {
   primary:
     'bg-amber text-night shadow-[0_10px_36px_-14px_rgba(232,163,61,0.7)] hover:bg-[#f2b65b]',
   secondary: 'border border-cyan/40 bg-transparent text-ink hover:border-cyan hover:bg-cyan/5',
-  ghost: 'border border-transparent bg-transparent text-ink hover:text-cyan',
+  ghost: 'border border-transparent bg-transparent text-cyan hover:text-ink',
 };
 
 const sizes = {
@@ -36,7 +36,7 @@ const sizes = {
 <a
   href={href}
   class:list={[
-    'group inline-flex items-center justify-center gap-2 rounded-full font-medium transition duration-200',
+    'group inline-flex items-center justify-center gap-2 rounded-full text-center font-medium transition duration-200 sm:whitespace-nowrap',
     variants[variant],
     sizes[size],
     className,
